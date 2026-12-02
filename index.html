@@ -3,33 +3,2035 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="Permissions-Policy" content="camera=(self), geolocation=(self), bluetooth=(self), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="no-referrer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>SIPILKADES</title>
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SIPILKADES%22%2C%22short_name%22%3A%22PILKADES%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
-  <link rel="stylesheet" href="./style.css?v=v6">
-  <script src="./db.js?v=v6" defer></script>
-  <script src="./ble.js?v=v6" defer></script>
-  <script src="./app.js?v=v6" defer></script>
+  <title>SIDESA ULTRA</title>
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SIDESA%20ULTRA%22%2C%22short_name%22%3A%22SIDESA%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
+  <style>
+:root{--g:4px;--h:44px;--primary:#111;--bg:#fff;--surface:#fff;--text:#111;--bd:#111;color-scheme:light}
+:root[data-theme=dark]{--primary:#f3f4f6;--bg:#09090b;--surface:#121215;--text:#f3f4f6;--bd:#3f3f46;color-scheme:dark}
+:root[data-theme=dark] :is(img,video){filter:invert(1)}
+:root[data-theme=dark] :is(#surat-paper,.fld-wrap,#bb) img{filter:none}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;border:0;outline:0}
+[hidden]{display:none!important}
+body{display:flex;flex-direction:column;gap:var(--g);min-height:100dvh;padding:var(--g);background:var(--bg);color:var(--text);font:14px/1.35 sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+img,video{display:block;max-width:100%;height:auto}
+header,footer,main,#tools,#box-form,#bb,#bn-ft,#box-dash>div:first-child{display:flex;flex-wrap:wrap;gap:var(--g);width:100%}
+main{flex:1 1 auto;align-content:flex-start}
+header,footer,#bn-ft{position:sticky;z-index:10;background:var(--surface);color:var(--text)}
+header{top:0;flex-wrap:nowrap;align-items:center;padding-top:env(safe-area-inset-top,0px)}
+footer,#bn-ft{bottom:0;margin-top:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+header>input{flex:1 1 auto;width:auto;min-width:100px}
+header>button{flex:0 0 clamp(36px,11vw,var(--h));width:clamp(36px,11vw,var(--h));padding:2px;line-height:1}
+footer>:is(button,select),#bn-ft>:is(button,select){flex:1 1 88px}
+button,[type=button],[type=submit],[type=reset],input,select,textarea{flex:1 1 130px;width:100%;height:var(--h);padding:0 10px;border:1px solid var(--bd);background:var(--surface);color:var(--text);font:inherit}
+button,[type=button],[type=submit],[type=reset],input,select{max-height:var(--h)}
+input[type=color]{padding:4px}
+input[type=date]{appearance:none;display:block}
+button,[type=button],[type=submit],[type=reset]{display:inline-flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;padding:2px 4px;font-size:13px;line-height:1.08;text-align:center;overflow:hidden;word-break:break-word;cursor:pointer}
+button[data-primary="1"]{background:var(--primary);color:var(--bg);border-color:var(--primary);font-weight:700}
+textarea{display:block;padding:10px;resize:vertical;min-height:84px;height:auto}
+textarea:is([data-col=hide],[data-col=konten],[data-col=template_isi],[data-col=isi_surat]){flex:1 1 100%;min-height:200px;font-family:monospace}
+#msg{display:block;padding:6px 4px;background:var(--primary);color:var(--bg);font-weight:700}
+#box-form>h3,#box-dash>div:nth-child(-n+2),#bb>div:first-child{flex:1 1 100%;grid-column:1/-1;color:var(--primary)}
+.fld-wrap,#bb>div:not(:first-child){flex:1 1 200px;display:flex;flex-direction:column;gap:var(--g)}
+.fld-wrap>div:empty{display:none}
+.fld-wrap>div>img,#bb img{background:#fff;padding:4px;border:1px solid var(--bd)}
+.pw-w{position:relative;display:flex;align-items:center}
+.pw-w>input{padding-right:var(--h)}
+.pw-w>button{position:absolute;right:0;top:0;flex:none;width:var(--h);height:var(--h);border:0;background:transparent}
+#box-dash,#list{display:grid;gap:var(--g);width:100%}
+#box-dash,body[data-grid="1"] #list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+#box-dash>div:nth-child(2),#bb>div:not(:first-child),#list>div{padding:4px}
+#box-dash>div:nth-child(2)>p+p{margin-top:8px}
+#box-dash>button{justify-content:space-between;gap:4px;padding:2px 6px;text-align:left}
+progress{width:100%;height:12px;accent-color:var(--primary)}
+#list{grid-template-columns:minmax(0,1fr)}
+#list>div{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:var(--h);padding:10px 4px}
+body[data-grid="1"] #list>div{flex-direction:column;align-items:flex-start;padding:4px}
+body[data-grid="1"] #list img{width:100%;height:90px;margin-bottom:4px;object-fit:contain;background:#fff}
+.sig-pad-box{padding:6px;display:flex;flex-direction:column;gap:4px;width:100%}
+.sig-pad-box canvas{width:100%;max-width:340px;height:120px;border:1px dashed var(--bd);background:#fff;touch-action:none;cursor:crosshair}
+.verif-card{padding:12px;width:100%;display:flex;flex-direction:column;gap:6px}
+#box-nota{flex-direction:column;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:var(--g);background:var(--bg);color:var(--text)}
+#box-nota[open]{display:flex}
+#nota-wrap{flex:1 1 auto;overflow-y:auto;padding:8px}
+#tape{white-space:pre-wrap;font:13px/1.35 monospace}
+#surat-paper{max-width:794px;margin:0 auto;padding:28px 36px;background:#fff;color:#000;font:12pt/1.5 'Times New Roman',Times,serif}
+.a4-page+.a4-page{margin-top:28px;padding-top:24px;border-top:2px dashed #999;page-break-before:always}
+.kop-surat{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:14px;text-align:center}
+.kop-logo{width:64px;height:64px;object-fit:contain;flex-shrink:0;background:#fff}
+.kop-teks{flex:1;padding:0 10px}
+.kop-teks h4{font-size:12pt;font-weight:700;text-transform:uppercase}
+.kop-teks h3{font-size:14pt;font-weight:700;text-transform:uppercase}
+.kop-teks p{font-size:10pt;font-style:italic}
+.judul-surat{text-align:center;margin:14px 0 18px}
+.judul-surat h4{text-decoration:underline;font-size:13pt;font-weight:700;text-transform:uppercase}
+.judul-surat p{font-size:11pt}
+.isi-surat-body{text-align:justify;white-space:pre-line}
+.tabel-biodata{width:100%;margin:10px 0;border-collapse:collapse}
+.tabel-biodata td{padding:2px 4px;vertical-align:top}
+.tabel-biodata td:first-child{width:170px}
+.tabel-biodata td:nth-child(2){width:12px}
+.tabel-grid{width:100%;margin:10px 0;border-collapse:collapse;font-size:10.5pt}
+.tabel-grid th,.tabel-grid td{border:1px solid #000;padding:4px 6px;text-align:left}
+.tabel-grid th{background:#f0f0f0;font-weight:700;text-align:center}
+.denah-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:420px;margin:14px auto;text-align:center;font-size:10pt}
+.denah-grid>div{border:1px solid #000;padding:6px}
+.denah-grid>.ctr{grid-column:2;font-weight:700;background:#f4f4f4}
+.ttd-wrap{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;gap:16px;page-break-inside:avoid}
+.ttd-box{width:260px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ttd-space{min-height:68px;margin:8px 0;display:flex;align-items:center;justify-content:center;width:100%}
+.ttd-space svg,.qr-verify svg{display:block;flex-shrink:0}
+.ttd-space svg{width:76px;height:76px}
+.ttd-img{max-height:62px;max-width:180px;object-fit:contain;margin:0 auto;background:#fff}
+.qr-verify{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.qr-verify svg{width:80px;height:80px}
+@media print{*{overflow:visible!important}body{display:block;min-height:0;padding:0;background:#fff;color:#000}header,footer,#tools,#msg,#bn-ft,main>:not(#box-nota){display:none!important}#box-nota{position:static;display:block!important;width:auto;height:auto;padding:0;background:#fff}#nota-wrap{padding:0}#tape{width:58mm!important;padding:0;font:12px/1.25 monospace}#surat-paper{width:100%!important;max-width:none!important;padding:0}.a4-page+.a4-page{border-top:0;margin-top:0;padding-top:0}}
+  </style>
 </head>
 <body>
-  <header id="h"><button type="button" data-a="menu" aria-label="Menu">≡</button><input type="search" id="q" placeholder="Cari..." autocomplete="off" spellcheck="false" maxlength="120"><button type="button" data-a="refresh" aria-label="Sinkronisasi">↻</button><button type="button" data-a="scan" aria-label="Pindai">⌕</button><button type="button" data-a="add" aria-label="Tambah">+</button></header>
+  <header id="h">
+    <button type="button" data-a="menu" aria-label="Menu">≡</button>
+    <input type="search" id="q" placeholder="Cari penduduk, NIK, surat, Pilkades, pajak, aset..." autocomplete="off" spellcheck="false" maxlength="120">
+    <button type="button" data-a="refresh" aria-label="Sinkronisasi">↻</button>
+    <button type="button" data-a="scan" aria-label="Pindai">⌕</button>
+    <button type="button" data-a="add" data-primary="1" aria-label="Tambah">+</button>
+  </header>
   <mark id="msg" data-a="closemsg" hidden></mark>
   <div id="sb" hidden><video id="sv" autoplay playsinline muted></video><button type="button" data-a="stop-scan">Tutup</button></div>
   <main>
     <div id="tools">
-      <select id="sh-sel" data-a="sh" aria-label="Tabel"></select><select id="st-sel" data-a="st" aria-label="Urutkan"></select><button type="button" data-a="dir">^</button><button type="button" data-a="grid">#</button>
-      <select id="act-sel" data-a="act" aria-label="Aksi"><option value="" disabled selected>Aksi</option><option value="edit">Ubah Massal</option><option value="tsv">Ekspor TSV</option><option value="imp">Impor TSV/CSV</option><option value="demo">Data Simulasi</option><option value="clear">Hapus Filter</option></select>
+      <select id="sh-sel" data-a="sh" aria-label="Tabel"></select>
+      <select id="st-sel" data-a="st" aria-label="Urutkan"></select>
+      <button type="button" data-a="dir">^</button>
+      <button type="button" data-a="grid">#</button>
+      <select id="act-sel" data-a="act" aria-label="Aksi">
+        <option value="" disabled selected>Aksi</option>
+        <option value="edit">Ubah Massal</option>
+        <option value="tsv">Ekspor TSV</option>
+        <option value="imp">Impor TSV/CSV</option>
+        <option value="rekap">Cetak Laporan</option>
+        <option value="mailmerge">Undangan Massal</option>
+        <option value="audit">Audit Data</option>
+        <option value="monografi">Monografi Desa</option>
+        <option value="demo">Data Simulasi</option>
+        <option value="clear">Hapus Filter</option>
+      </select>
     </div>
-    <div id="box-form"></div><div id="box-dash"></div><div id="bb" hidden></div>
-    <dialog id="box-nota"><pre id="tape"></pre><nav id="bn-ft"></nav></dialog>
+    <div id="box-form"></div>
+    <div id="box-dash"></div>
+    <div id="bb" hidden></div>
+    <dialog id="box-nota">
+      <div id="nota-wrap">
+        <pre id="tape" hidden></pre>
+        <div id="surat-paper" hidden></div>
+      </div>
+      <nav id="bn-ft"></nav>
+    </dialog>
     <div id="list"></div>
   </main>
   <footer id="ft"></footer>
-  <input id="fc" type="file" accept="image/*" hidden><input id="fi" type="file" accept=".tsv,.txt,.csv" hidden>
+  <input id="fc" type="file" accept="image/*" hidden>
+  <input id="fi" type="file" accept=".tsv,.txt,.csv" hidden>
+  <input id="fj" type="file" accept=".json" hidden>
+  <script>
+'use strict';
+
+const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwMgNHMVHV69CBnSh68cmjUiw7gKplrfbP0EBz0QbbLAgB6n2WeBi1Lrw_Q-D5MTd7SfA/exec',dukcapil:''};
+const DESA_DEF={kode_desa:'36.01.15.2004',nama:'PEMERINTAH DESA CILILITAN',kec:'KECAMATAN PICUNG',kab:'KABUPATEN PANDEGLANG',prov:'PROVINSI BANTEN',alamat:'Jl. Raya Picung - Munjul Km. 04, Kode Pos 42275',kades:'H. AHMAD FAUZI, S.Pd',nip_kades:'19750412 200501 1 008',sekdes:'DEDI SUPRIYADI, S.IP',logo:'',ttd_kades_foto:'',footer:'Dokumen Sah Pemerintah Desa - Dicetak melalui SIDESA ULTRA'};
+
+const DB_DEF={
+  penduduk:['nik,no_kk,nama,jk,tempat_lahir,tgl_lahir,agama,pendidikan,pekerjaan,status_kawin,shdk,nama_ayah,nama_ibu,dusun,rt_rw,gol_darah,disabilitas,status_penduduk,tps_pilkades,status_pilih,jam_hadir,hp,foto','nama,nik,dusun,tps_pilkades,status_pilih,status_penduduk','','jk:penduduk:jk,agama:penduduk:agama,pendidikan:penduduk:pendidikan,status_kawin:penduduk:status_kawin,shdk:penduduk:shdk,dusun:wilayah:dusun,rt_rw:wilayah:rt_rw,gol_darah:penduduk:gol_darah,disabilitas:penduduk:disabilitas,status_penduduk:penduduk:status_penduduk,tps_pilkades:pilkades_tps:kode_tps,status_pilih:penduduk:status_pilih','nik:number,no_kk:number,tgl_lahir:date,hp:tel'],
+  keluarga:['no_kk,kepala_keluarga,nik_kk,dusun,rt_rw,alamat,jml_anggota,kategori_sejahtera,status_kk','no_kk,kepala_keluarga,dusun,rt_rw,jml_anggota,kategori_sejahtera','','dusun:wilayah:dusun,rt_rw:wilayah:rt_rw,kategori_sejahtera:keluarga:kategori_sejahtera,status_kk:keluarga:status_kk','no_kk:number,nik_kk:number,jml_anggota:number'],
+  surat_layanan:['idsurat,no_surat,tanggal,kode_jenis,nama_jenis,nik_pemohon,nama_pemohon,keperluan,data_tambahan,isi_surat,penandatangan,jabatan_ttd,mode_ttd,tte_hash,status,petugas','no_surat,nama_jenis,nama_pemohon,tanggal,status','idsurat,no_surat,tanggal,kode_jenis,nik_pemohon,nama_pemohon,keperluan,data_tambahan,isi_surat,jabatan_ttd,penandatangan,mode_ttd,tte_hash,status','kode_jenis:surat_template:kode_jenis,nik_pemohon:penduduk:nik,mode_ttd:surat_layanan:mode_ttd,status:surat_layanan:status,jabatan_ttd:perangkat:jabatan,penandatangan:perangkat:nama','tanggal:date,nik_pemohon:number,keperluan:textarea,data_tambahan:textarea,isi_surat:textarea'],
+  surat_template:['kode_jenis,nama_jenis,klasifikasi,format_nomor,template_isi,syarat_dokumen,aktif','kode_jenis,nama_jenis,klasifikasi,format_nomor,aktif','','aktif:surat_template:aktif','template_isi:textarea,syarat_dokumen:textarea'],
+  surat_agenda:['idagenda,jenis_agenda,no_agenda,no_surat,tgl_surat,tgl_terima_kirim,pengirim_tujuan,perihal,disposisi,lampiran_foto,status','jenis_agenda,no_surat,tgl_surat,pengirim_tujuan,perihal','','jenis_agenda:surat_agenda:jenis_agenda,status:surat_agenda:status','tgl_surat:date,tgl_terima_kirim:date,perihal:textarea,disposisi:textarea'],
+  pilkades_calon:['idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status','nourut,nama,panggilan,pendidikan,status','','status:pilkades_calon:status','nourut:number,nik:number,visi_misi:textarea'],
+  pilkades_tps:['idtps,kode_tps,dusun,lokasi_tps,ketua_kpps,hp_kpps,target_dpt,koordinat,status','kode_tps,dusun,lokasi_tps,ketua_kpps,target_dpt,status','','dusun:wilayah:dusun,status:pilkades_tps:status','hp_kpps:tel,target_dpt:number'],
+  pilkades_suara:['idsuara,tps,dusun,idcalon,nourut,namacalon,jenis,waktu,petugas,hash','tps,nourut,namacalon,jenis,waktu','','tps:pilkades_tps:kode_tps,dusun:wilayah:dusun,idcalon:pilkades_calon:idcalon,jenis:pilkades_suara:jenis','nourut:number'],
+  pilkades_rekap:['idrekap,tps,dusun,dpt_hadir,suara_sah,suara_tidak_sah,total_surat,sisa_surat,saksi_ok,koordinat,foto_c1,status,waktu','tps,dusun,suara_sah,suara_tidak_sah,status','','tps:pilkades_tps:kode_tps,dusun:wilayah:dusun,status:pilkades_rekap:status','dpt_hadir:number,suara_sah:number,suara_tidak_sah:number,total_surat:number,sisa_surat:number'],
+  pilkades_saksi:['idsaksi,nama,nik,hp,idcalon,tps,mandat_no,hadir,foto','nama,idcalon,tps,hadir','','nik:penduduk:nik,idcalon:pilkades_calon:idcalon,tps:pilkades_tps:kode_tps,hadir:pilkades_saksi:hadir','nik:number,hp:tel'],
+  peraturan_desa:['idperdes,jenis_produk,nomor,tahun,tgl_penetapan,tentang,uraian_ringkas,tgl_diundangkan,no_lembaran_desa,status,dokumen_foto','jenis_produk,nomor,tahun,tentang,status','','jenis_produk:peraturan_desa:jenis_produk,status:peraturan_desa:status','tahun:number,tgl_penetapan:date,tgl_diundangkan:date,tentang:textarea,uraian_ringkas:textarea'],
+  mutasi_penduduk:['idmutasi,tanggal,jenis_mutasi,nik,nama,no_kk,dusun_asal_tujuan,alamat_asal_tujuan,alasan,no_surat_terkait,keterangan','tanggal,jenis_mutasi,nama,nik,alasan','','jenis_mutasi:mutasi_penduduk:jenis_mutasi,nik:penduduk:nik,no_kk:keluarga:no_kk','tanggal:date,nik:number,no_kk:number,keterangan:textarea'],
+  wilayah:['idwilayah,dusun,rt_rw,ketua_rt_rw,hp_ketua,luas_ha,koordinat,keterangan','dusun,rt_rw,ketua_rt_rw,hp_ketua','','','hp_ketua:tel,luas_ha:number,keterangan:textarea'],
+  perangkat:['idperangkat,nama,nik,nip_niap,jabatan,pendidikan,no_sk,tgl_sk,masa_jabatan,hp,status,foto,ttd_foto','nama,jabatan,nip_niap,status','','status:perangkat:status','nik:number,tgl_sk:date,masa_jabatan:date,hp:tel'],
+  lembaga_desa:['idlembaga,nama_lembaga,singkatan,ketua,sekretaris,bendahara,jml_anggota,no_sk,tgl_sk,masa_bakti,dusun,hp_ketua,program_kerja,status','singkatan,nama_lembaga,ketua,jml_anggota,status','','singkatan:lembaga_desa:singkatan,dusun:wilayah:dusun,status:lembaga_desa:status','jml_anggota:number,tgl_sk:date,masa_bakti:date,hp_ketua:tel,program_kerja:textarea'],
+  apbdes:['idapbdes,tahun,tanggal,bidang,jenis_transaksi,kode_rekening,uraian,anggaran_pagu,realisasi_masuk,realisasi_keluar,sumber_dana,pj,bukti_foto','tanggal,bidang,uraian,realisasi_masuk,realisasi_keluar','','bidang:apbdes:bidang,jenis_transaksi:apbdes:jenis_transaksi,sumber_dana:apbdes:sumber_dana','tahun:number,tanggal:date,anggaran_pagu:number,realisasi_masuk:number,realisasi_keluar:number,uraian:textarea'],
+  bumdes:['idbumdes,nama_unit,jenis_usaha,pengelola,modal_awal,omzet_bulanan,laba_bersih,pad_desa,tgl_laporan,status,keterangan','nama_unit,jenis_usaha,pengelola,omzet_bulanan,pad_desa','','status:bumdes:status','modal_awal:number,omzet_bulanan:number,laba_bersih:number,pad_desa:number,tgl_laporan:date,keterangan:textarea'],
+  pajak_pbb:['idpbb,nop,tahun,nik_wp,nama_wp,dusun,luas_bumi_m2,luas_bangunan_m2,ketetapan_pbb,jatuh_tempo,tgl_bayar,status_bayar,kolektor,bukti_foto','nop,nama_wp,dusun,ketetapan_pbb,status_bayar','','nik_wp:penduduk:nik,dusun:wilayah:dusun,status_bayar:pajak_pbb:status_bayar','tahun:number,nik_wp:number,luas_bumi_m2:number,luas_bangunan_m2:number,ketetapan_pbb:number,jatuh_tempo:date,tgl_bayar:date'],
+  pertanahan:['idtanah,no_persil,no_kohir_c,nik_pemilik,nama_pemilik,dusun,jenis_tanah,luas_m2,batas_utara,batas_timur,batas_selatan,batas_barat,status_hak,koordinat,foto','no_persil,nama_pemilik,jenis_tanah,luas_m2,status_hak','','nik_pemilik:penduduk:nik,dusun:wilayah:dusun,jenis_tanah:pertanahan:jenis_tanah,status_hak:pertanahan:status_hak','nik_pemilik:number,luas_m2:number'],
+  bansos:['idbansos,program_bantuan,tahun,nik_penerima,nama_penerima,no_kk,dusun,nominal,tgl_salur,status_salur,keterangan,bukti_foto','program_bantuan,nama_penerima,dusun,nominal,status_salur','','program_bantuan:bansos:program_bantuan,nik_penerima:penduduk:nik,dusun:wilayah:dusun,status_salur:bansos:status_salur','tahun:number,nik_penerima:number,no_kk:number,nominal:number,tgl_salur:date,keterangan:textarea'],
+  posyandu:['idposyandu,tgl_periksa,pos_posyandu,sasaran,nik,nama,dusun,usia_bulan,berat_kg,tinggi_cm,status_gizi,tindakan,kader','tgl_periksa,sasaran,nama,status_gizi,tindakan','','sasaran:posyandu:sasaran,nik:penduduk:nik,dusun:wilayah:dusun,status_gizi:posyandu:status_gizi','tgl_periksa:date,nik:number,usia_bulan:number,berat_kg:number,tinggi_cm:number,tindakan:textarea'],
+  aset_desa:['idaset,kode_barang,nama_aset,kategori,tahun_perolehan,asal_usul,nilai_aset,kondisi,lokasi,koordinat,foto','kode_barang,nama_aset,kategori,kondisi,nilai_aset','','kategori:aset_desa:kategori,asal_usul:aset_desa:asal_usul,kondisi:aset_desa:kondisi','tahun_perolehan:number,nilai_aset:number'],
+  pembangunan:['idproyek,nama_kegiatan,bidang,lokasi_dusun,volume,anggaran,sumber_dana,pelaksana,tgl_mulai,tgl_selesai,progres_persen,koordinat,foto','nama_kegiatan,lokasi_dusun,anggaran,progres_persen','','lokasi_dusun:wilayah:dusun,sumber_dana:apbdes:sumber_dana','anggaran:number,tgl_mulai:date,tgl_selesai:date,progres_persen:number'],
+  siskamling:['idronda,tanggal,pos_ronda,dusun,regu,koordinator,anggota_jaga,kejadian_situasi,status_aman,foto','tanggal,pos_ronda,dusun,koordinator,status_aman','','dusun:wilayah:dusun,status_aman:siskamling:status_aman','tanggal:date,anggota_jaga:textarea,kejadian_situasi:textarea'],
+  buku_tamu:['idtamu,tanggal,jam,nama_tamu,instansi_asal,nik,hp,tujuan_pejabat,keperluan,ttd_tamu_foto,foto','tanggal,jam,nama_tamu,instansi_asal,tujuan_pejabat','','tujuan_pejabat:perangkat:jabatan','tanggal:date,nik:number,hp:tel,keperluan:textarea'],
+  presensi:['idpresensi,tanggal,nama_kegiatan,nik,nama,jabatan_unsur,jam_hadir,keterangan','tanggal,nama_kegiatan,nama,jabatan_unsur,jam_hadir','','nik:penduduk:nik','tanggal:date,nik:number'],
+  zakat_sosial:['idzakat,tahun,tanggal,jenis_transaksi,jenis_dana,nama_warga,nik,dusun,beras_kg,uang_rp,kategori_mustahik,petugas','tanggal,jenis_transaksi,jenis_dana,nama_warga,uang_rp','','dusun:wilayah:dusun,jenis_transaksi:zakat_sosial:jenis_transaksi,jenis_dana:zakat_sosial:jenis_dana','tahun:number,tanggal:date,nik:number,beras_kg:number,uang_rp:number'],
+  pengaduan:['idpengaduan,tanggal,nik_pelapor,nama_pelapor,hp,dusun,kategori,isi_laporan,bukti_foto,status,tindak_lanjut','tanggal,nama_pelapor,kategori,status','','nik_pelapor:penduduk:nik,dusun:wilayah:dusun,kategori:pengaduan:kategori,status:pengaduan:status','tanggal:date,nik_pelapor:number,hp:tel,isi_laporan:textarea,tindak_lanjut:textarea'],
+  audit_log:['idlog,waktu,user,aksi,tabel,id_data,ringkasan','waktu,user,aksi,tabel,id_data','','',''],
+  users:['user,password,role,nik,nama,jabatan,dusun,tps,hp,aktif','user,nama,role,dusun,tps,aktif','','role:roles:role,nik:penduduk:nik,dusun:wilayah:dusun,tps:pilkades_tps:kode_tps,aktif:users:aktif','password:password,nik:number,hp:tel'],
+  roles:['role,hide,validasi,keterangan','role,hide,validasi','','','hide:textarea,validasi:textarea,keterangan:textarea'],
+  desa:['id,kode_desa,nama,kec,kab,prov,alamat,kades,nip_kades,sekdes,logo,ttd_kades_foto,footer','nama,kec,kab,kades','','','alamat:textarea'],
+  printer:['idprinter,nama,role,aktif','idprinter,nama,role,aktif','','role:roles:role,aktif:printer:aktif',''],
+  thema:['idthema,nama,mode,primary,bg,surface,text,aktif','nama,mode,primary,aktif','','mode:thema:mode,aktif:thema:aktif','primary:color,bg:color,surface:color,text:color'],
+  skema:['sheet,kolom,visual,form,datalist,type','sheet,visual,kolom','','','kolom:textarea,visual:textarea,form:textarea,datalist:textarea,type:textarea']
+};
+
+const TPL_SURAT_DEF=[
+  ['SKU','SURAT KETERANGAN USAHA','500','500/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nBerdasarkan pengamatan dan keterangan Ketua RT/RW setempat, nama tersebut di atas benar-benar penduduk {{NAMA_DESA}} dan memiliki usaha yang berjalan lancar dengan rincian:\n\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini diberikan untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat keterangan usaha ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.','Fotokopi KTP, Fotokopi KK, Pengantar RT/RW','ya'],
+  ['SKTM','SURAT KETERANGAN TIDAK MAMPU','401','401/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nNama tersebut di atas adalah benar warga {{NAMA_DESA}} yang tergolong keluarga kurang mampu / Pra-Sejahtera.\nKeterangan Kondisi Keluarga: {{DATA_TAMBAHAN}}\n\nSurat keterangan ini diterbitkan untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat keterangan ini dibuat agar pihak yang berkepentingan maklum dan dapat membantu seperlunya.','Fotokopi KTP, Fotokopi KK, Terdaftar DTKS','ya'],
+  ['SKD','SURAT KETERANGAN DOMISILI','470','470/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa:\n\n[BIODATA_PEMOHON]\n\nAdalah benar-benar penduduk yang berdomisili dan bertempat tinggal tetap di alamat tersebut di atas dalam wilayah {{NAMA_DESA}}.\nKeterangan Domisili: {{DATA_TAMBAHAN}}\n\nSurat keterangan domisili ini dibuat untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat keterangan ini dibuat dipergunakan sebagaimana mestinya.','Fotokopi KTP, Fotokopi KK','ya'],
+  ['SKDU','SURAT KETERANGAN DOMISILI USAHA / PERUSAHAAN','503','503/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa penanggung jawab di bawah ini:\n\n[BIODATA_PEMOHON]\n\nBenar memiliki/mengelola badan usaha/lembaga yang berdomisili di wilayah {{NAMA_DESA}} dengan data usaha:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan domisili usaha ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP Pimpinan, Akta Pendirian/NIB, Bukti Kepemilikan Tempat','ya'],
+  ['SKCK_P','SURAT PENGANTAR CATATAN KEPOLISIAN','300','300/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa:\n\n[BIODATA_PEMOHON]\n\nSepanjang pengetahuan kami, nama tersebut di atas berkelakuan baik, tidak pernah tersangkut perkara pidana/kriminal, dan tidak sedang dalam proses hukum.\n\nSurat pengantar ini diberikan untuk keperluan: {{KEPERLUAN}} ({{DATA_TAMBAHAN}}).\n\nDemikian surat pengantar ini dibuat untuk dapat dipergunakan sebagaimana mestinya.','Fotokopi KTP, Fotokopi KK, Akta Kelahiran','ya'],
+  ['SKK','SURAT KETERANGAN KEMATIAN','472.12','472.12/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa telah meninggal dunia warga kami:\n\n[BIODATA_PEMOHON]\n\nRincian Hari/Tanggal, Tempat & Penyebab Kematian:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan kematian ini dibuat berdasarkan laporan keluarga untuk keperluan: {{KEPERLUAN}}.','KTP Almarhum, KK Asli, Surat Keterangan Medis / RT','ya'],
+  ['SKL','SURAT KETERANGAN KELAHIRAN','472.11','472.11/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa berdasarkan laporan dari:\n\n[BIODATA_PEMOHON]\n\nTelah lahir seorang anak dengan data lengkap sebagai berikut:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan kelahiran ini dibuat untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.','KTP Orang Tua, KK Asli, Buku Nikah, Surat Ket. Bidan/RS','ya'],
+  ['SKPWNI','SURAT KETERANGAN PINDAH DATANG WNI','471.21','471.21/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan permohonan pindah penduduk atas nama:\n\n[BIODATA_PEMOHON]\n\nRincian Alamat Tujuan/Asal Pindah & Anggota Keluarga yang Ikut:\n{{DATA_TAMBAHAN}}\n\nSusunan Anggota Keluarga Terdaftar:\n[DATA_KELUARGA]\n\nSurat keterangan ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP Asli, KK Asli, Pengantar RT/RW','ya'],
+  ['SKBM','SURAT KETERANGAN BELUM MENIKAH','474.2','474.2/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nBerdasarkan catatan administrasi kependudukan desa dan keterangan RT/RW setempat, nama tersebut di atas berstatus BELUM PERNAH MENIKAH (Jejaka/Perawan) sampai dengan surat ini diterbitkan.\nCatatan: {{DATA_TAMBAHAN}}\n\nSurat keterangan ini diberikan untuk keperluan: {{KEPERLUAN}}.','Fotokopi KTP, Fotokopi KK, Surat Pernyataan Bermeterai','ya'],
+  ['SKPN','SURAT PENGANTAR NIKAH (MODEL N1-N4)','474.2','474.2/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa calon mempelai:\n\n[BIODATA_PEMOHON]\n\nBenar berstatus belum menikah / duda / janda dan akan melangsungkan pernikahan dengan calon pasangan:\n{{DATA_TAMBAHAN}}\n\nSurat pengantar nikah ini dibuat untuk keperluan: {{KEPERLUAN}} di Kantor Urusan Agama (KUA).','KTP, KK, Akta Kelahiran, Ijazah, Pas Foto 2x3 & 3x4','ya'],
+  ['SKJD','SURAT KETERANGAN JANDA / DUDA','474.2','474.2/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nAdalah benar warga {{NAMA_DESA}} yang berstatus JANDA / DUDA (Cerai Hidup / Cerai Mati) berdasarkan:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini diberikan untuk keperluan: {{KEPERLUAN}}.','Fotokopi KTP, KK, Akta Cerai / Akta Kematian Pasangan','ya'],
+  ['SKBI','SURAT KETERANGAN BEDA IDENTITAS','470','470/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa pemilik identitas di bawah ini:\n\n[BIODATA_PEMOHON]\n\nAdalah benar-benar ORANG YANG SAMA dengan identitas yang tercantum pada dokumen pembanding sebagai berikut:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan beda identitas ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, KK, Dokumen Pembanding (Ijazah/Buku Nikah/BPJS)','ya'],
+  ['SKPO','SURAT KETERANGAN PENGHASILAN ORANG TUA','401','401/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nNama tersebut di atas adalah benar warga {{NAMA_DESA}} yang memiliki penghasilan rata-rata per bulan sebesar:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini diberikan untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.','Fotokopi KTP, Fotokopi KK, Kartu Pelajar/Mahasiswa','ya'],
+  ['SPIK','SURAT PENGANTAR IZIN KERAMAIAN','300','300/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, memberikan rekomendasi/pengantar izin keramaian kepada:\n\n[BIODATA_PEMOHON]\n\nUntuk menyelenggarakan kegiatan/acara dengan rincian waktu, tempat, dan jenis hiburan:\n{{DATA_TAMBAHAN}}\n\nKeperluan acara: {{KEPERLUAN}}. Penanggung jawab wajib menjaga ketertiban, keamanan, dan norma masyarakat setempat.','Fotokopi KTP Penanggung Jawab, Pengantar RT/RW','ya'],
+  ['SKAW','SURAT KETERANGAN AHLI WARIS','474.3','474.3/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa pemohon di bawah ini:\n\n[BIODATA_PEMOHON]\n\nAdalah benar Ahli Waris yang sah dari Almarhum/Almarhumah sesuai rincian silsilah waris berikut:\n{{DATA_TAMBAHAN}}\n\nDaftar Anggota Keluarga dalam Kartu Keluarga:\n[DATA_KELUARGA]\n\nSurat keterangan ahli waris ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP Semua Ahli Waris, KK, Akta Kematian, Buku Nikah','ya'],
+  ['SKT','SURAT KETERANGAN KEPEMILIKAN TANAH','593','593/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa:\n\n[BIODATA_PEMOHON]\n\nMenguasai/memiliki sebidang tanah darat/sawah yang terletak di wilayah {{NAMA_DESA}} dengan rincian luas, nomor SPPT/Girik, dan batas-batas tanah:\n{{DATA_TAMBAHAN}}\n\nTanah tersebut tidak dalam sengketa dengan pihak mana pun. Surat ini dibuat untuk keperluan: {{KEPERLUAN}}.','Fotokopi KTP, SPPT PBB Tahun Berjalan, Bukti Perolehan','ya'],
+  ['SPORADIK','SURAT PERNYATAAN PENGUASAAN FISIK BIDANG TANAH','593.2','593.2/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya di hadapan {{JABATAN_TTD}} {{NAMA_DESA}}:\n\n[BIODATA_PEMOHON]\n\nBahwa saya dengan itikad baik telah menguasai secara fisik sebidang tanah dengan rincian letak, luas, riwayat perolehan, dan batas-batas:\n{{DATA_TAMBAHAN}}\n\nSurat pernyataan penguasaan fisik bidang tanah (Sporadik) ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, KK, SPPT PBB, Bukti Segel/Girik/Akta, Saksi Batas','ya'],
+  ['SKHT','SURAT KETERANGAN HARGA TAKSIRAN TANAH','593.8','593.8/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa sebidang tanah milik:\n\n[BIODATA_PEMOHON]\n\nBerdasarkan harga pasaran umum tanah dan NJOP di wilayah {{NAMA_DESA}}, rincian objek dan nilai taksiran tanah adalah:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan taksiran harga tanah ini diterbitkan untuk keperluan: {{KEPERLUAN}}.','Fotokopi Sertifikat/Girik, SPPT PBB Terbaru, KTP','ya'],
+  ['SPK','SURAT PENGANTAR KETERANGAN KEHILANGAN','331','331/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa telah datang melapor:\n\n[BIODATA_PEMOHON]\n\nMelaporkan telah kehilangan barang/dokumen berharga dengan rincian tempat dan kronologi kejadian:\n{{DATA_TAMBAHAN}}\n\nSurat pengantar ini diberikan untuk keperluan: {{KEPERLUAN}} di Kepolisian Sektor setempat.','Fotokopi KTP, Fotokopi Dokumen yang Hilang (jika ada)','ya'],
+  ['SKJLN','SURAT KETERANGAN BEPERGIAN / JALAN','470','470/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa penduduk kami:\n\n[BIODATA_PEMOHON]\n\nAkan melakukan perjalanan / bepergian sementara waktu dengan rincian tujuan, lama perjalanan, dan pengikut:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan jalan ini diberikan untuk keperluan: {{KEPERLUAN}}.','Fotokopi KTP, Fotokopi KK','ya'],
+  ['SKIM','SURAT PENGANTAR IZIN MENDIRIKAN BANGUNAN (PBG)','648','648/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, tidak keberatan dan memberikan rekomendasi permohonan Persetujuan Bangunan Gedung (PBG) kepada:\n\n[BIODATA_PEMOHON]\n\nRincian Lokasi, Jenis Bangunan, Luas & Persetujuan Tetangga:\n{{DATA_TAMBAHAN}}\n\nSurat rekomendasi ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, Bukti Kepemilikan Tanah, Gambar Denah, Izin Tetangga','ya'],
+  ['SKKTP','SURAT PENGANTAR PEREKAMAN KTP-EL & KK','471.13','471.13/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa penduduk kami:\n\n[BIODATA_PEMOHON]\n\nBenar merupakan warga yang terdaftar dalam database kependudukan {{NAMA_DESA}} dan sedang mengajukan penerbitan/perubahan dokumen kependudukan:\n{{DATA_TAMBAHAN}}\n\nSurat pengantar ini diberikan untuk keperluan: {{KEPERLUAN}} di Dinas Dukcapil.','KK Asli, Akta Kelahiran / Ijazah, Formulir F-1.01','ya'],
+  ['SKBANSOS','SURAT REKOMENDASI PENERIMA BANTUAN SOSIAL','460','460/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, berdasarkan hasil Musyawarah Desa Khusus (Musdesus), merekomendasikan warga:\n\n[BIODATA_PEMOHON]\n\nUntuk diusulkan sebagai Keluarga Penerima Manfaat (KPM) program bantuan sosial dengan rincian:\n{{DATA_TAMBAHAN}}\n\nSurat rekomendasi ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, KK, Foto Kondisi Rumah, Berita Acara Musdesus','ya'],
+  ['SKUASA','SURAT KUASA KHUSUS WARGA','180','180/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini selaku Pemberi Kuasa:\n\n[BIODATA_PEMOHON]\n\nDengan ini memberikan kuasa penuh kepada Penerima Kuasa beserta rincian wewenang sebagai berikut:\n{{DATA_TAMBAHAN}}\n\nSurat kuasa ini dibuat untuk keperluan: {{KEPERLUAN}}.\n\nDemikian surat kuasa ini dibuat dalam keadaan sadar tanpa paksaan dari pihak mana pun untuk dipergunakan sebagaimana mestinya.','KTP Pemberi Kuasa, KTP Penerima Kuasa, Meterai 10.000','ya'],
+  ['UNDANGAN','SURAT UNDANGAN RAPAT / MUSYAWARAH DESA','005','005/{NO}/DS-CLT/{BLN}/{THN}','Kepada Yth.\nBapak/Ibu/Saudara/i: {{DATA_TAMBAHAN}}\nDi Tempat\n\nDengan hormat,\nSehubungan dengan akan dilaksanakannya kegiatan pemerintahan dan pembangunan {{NAMA_DESA}}, kami mengharap kehadiran Bapak/Ibu/Saudara/i pada:\n\n{{KEPERLUAN}}\n\nDemikian surat undangan ini kami sampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.','Daftar Penerima Undangan','ya'],
+  ['SKBBM','SURAT REKOMENDASI PEMBELIAN BBM SUBSIDI (PERTANIAN/NELAYAN)','520','520/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, memberikan rekomendasi pembelian Jenis BBM Tertentu (Solar/Pertalite) kepada:\n\n[BIODATA_PEMOHON]\n\nRincian Alat Mesin Pertanian / Kapal Nelayan, Luas Lahan & Kebutuhan Kuota:\n{{DATA_TAMBAHAN}}\n\nRekomendasi ini diterbitkan untuk keperluan: {{KEPERLUAN}} di SPBU penyalur resmi.','KTP, KK, Kartu Tani / Bukti Kepemilikan Alat Mesin','ya'],
+  ['SKBMR','SURAT KETERANGAN BELUM MEMILIKI RUMAH','648.1','648.1/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa:\n\n[BIODATA_PEMOHON]\n\nBerdasarkan pendataan aset dan keterangan Ketua RT/RW setempat, nama tersebut di atas benar-benar BELUM MEMILIKI RUMAH sendiri dan masih menumpang/mengontrak di:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini diberikan untuk keperluan: {{KEPERLUAN}}.','KTP, KK, Surat Pernyataan Bermeterai, Pengantar RT/RW','ya'],
+  ['SKTST','SURAT KETERANGAN TIDAK SENGKETA TANAH','593.3','593.3/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan dengan sesungguhnya bahwa sebidang tanah milik:\n\n[BIODATA_PEMOHON]\n\nDengan rincian Nomor Persil/SPPT, Luas & Batas Tanah:\n{{DATA_TAMBAHAN}}\n\nBenar-benar dalam penguasaan fisik yang sah, tidak sedang dalam sengketa batas/kepemilikan, dan tidak sedang dijaminkan kepada pihak lain. Dipergunakan untuk: {{KEPERLUAN}}.','KTP, SPPT PBB, Bukti Kepemilikan, Saksi Sempadan','ya'],
+  ['SKJBT','SURAT KETERANGAN RIWAYAT JUAL BELI / HIBAH TANAH','593.4','593.4/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan riwayat peralihan hak atas sebidang tanah antara:\n\n[BIODATA_PEMOHON]\n\nDengan rincian Pihak Kedua, Objek Tanah, Luas, Nilai Transaksi & Saksi-saksi:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP Penjual & Pembeli, KK, SPPT PBB, Bukti Tanah Asal','ya'],
+  ['SKPMI','SURAT IZIN KELUARGA & PENGANTAR PEKERJA MIGRAN (PMI)','560','560/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa warga kami:\n\n[BIODATA_PEMOHON]\n\nTelah mendapatkan izin resmi dari orang tua/wali/pasangan untuk bekerja sebagai Pekerja Migran Indonesia (PMI) dengan rincian negara tujuan dan penjamin keluarga:\n{{DATA_TAMBAHAN}}\n\nSurat pengantar ini diberikan untuk keperluan: {{KEPERLUAN}}.','KTP, KK, Akta Kelahiran, Ijazah, Surat Izin Keluarga Bermeterai','ya'],
+  ['SKITP','SURAT IZIN PENEBANGAN / PENGANGKUTAN KAYU RAKYAT','522','522/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa:\n\n[BIODATA_PEMOHON]\n\nBenar menebang/mengangkut hasil kayu budidaya rakyat dari lahan milik sendiri (bukan kawasan hutan lindung/negara) dengan rincian jenis kayu, jumlah batang & tujuan angkut:\n{{DATA_TAMBAHAN}}\n\nSurat keterangan ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, SPPT PBB Lahan, Pengantar RT/RW','ya'],
+  ['SKAWB','SURAT KETERANGAN AHLI WARIS PENCAIRAN BANK / ASURANSI','474.3','474.3/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa pemohon:\n\n[BIODATA_PEMOHON]\n\nAdalah ahli waris yang sah dan ditunjuk mewakili keluarga untuk mengurus pencairan dana perbankan/asuransi/pensiun dengan rincian:\n{{DATA_TAMBAHAN}}\n\nDaftar Anggota Keluarga:\n[DATA_KELUARGA]\n\nKeperluan: {{KEPERLUAN}}.','KTP Ahli Waris, KK, Akta Kematian, Buku Tabungan/Polis','ya'],
+  ['SKNIB','SURAT PENGANTAR PEMBUATAN NIB / IZIN USAHA MIKRO (OSS)','503.1','503.1/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, memberikan pengantar pendaftaran Nomor Induk Berusaha (NIB) kepada pelaku UMKM:\n\n[BIODATA_PEMOHON]\n\nRincian Nama Usaha, Bidang KBLI, Modal Usaha & Lokasi:\n{{DATA_TAMBAHAN}}\n\nSurat pengantar ini dibuat untuk keperluan: {{KEPERLUAN}}.','KTP, KK, NPWP (jika ada), Foto Tempat Usaha','ya'],
+  ['SKPKK','SURAT KETERANGAN PERUBAHAN DATA KARTU KELUARGA','471.11','471.11/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan permohonan pembaruan elemen data Kartu Keluarga atas nama:\n\n[BIODATA_PEMOHON]\n\nRincian Perubahan Elemen Data (Pendidikan/Pekerjaan/Status Kawin/Gol. Darah):\n{{DATA_TAMBAHAN}}\n\nSusunan Keluarga Saat Ini:\n[DATA_KELUARGA]\n\nKeperluan: {{KEPERLUAN}}.','KK Asli, KTP, Dokumen Dasar Perubahan (Ijazah/Buku Nikah)','ya'],
+  ['SKBPD','SURAT KETERANGAN BERKELAKUAN BAIK LINGKUNGAN DESA','300.1','300.1/{NO}/DS-CLT/{BLN}/{THN}','Yang bertanda tangan di bawah ini {{JABATAN_TTD}} {{NAMA_DESA}} {{KECAMATAN}} {{KABUPATEN}}, menerangkan bahwa warga kami:\n\n[BIODATA_PEMOHON]\n\nAdalah warga yang taat aturan masyarakat, aktif dalam kegiatan sosial kemasyarakatan, dan berkelakuan baik di lingkungan {{NAMA_DESA}}.\nKeterangan Tambahan: {{DATA_TAMBAHAN}}\n\nSurat keterangan ini diterbitkan untuk keperluan: {{KEPERLUAN}}.','Fotokopi KTP, Fotokopi KK, Pengantar RT/RW','ya']
+];
+
+const THEMA_DEF=[
+  ['TH01','Terang Standar','light','','','','','ya'],
+  ['TH02','Gelap Standar','dark','#f3f4f6','#09090b','#121215','#f3f4f6','tidak'],
+  ['TH03','Hijau Zamrud Desa','light','#0f5132','#f4faf7','#ffffff','#102a1e','tidak'],
+  ['TH04','Biru Samudra Resmi','light','#0d3b66','#f2f6fa','#ffffff','#0b1f33','tidak'],
+  ['TH05','Merah Marun Nusantara','light','#7f1d1d','#fef7f7','#ffffff','#2b0a0a','tidak'],
+  ['TH06','Ungu Royal Pemerintahan','light','#4c1d95','#f8f5ff','#ffffff','#1e0b3b','tidak']
+];
+
+const L=localStorage,$=id=>document.getElementById(id),Q=(s,p=document)=>p.querySelector(s);
+const D={h:$('h'),q:$('q'),msg:$('msg'),tl:$('tools'),sb:$('sb'),sv:$('sv'),fc:$('fc'),fi:$('fi'),fj:$('fj'),sh:$('sh-sel'),st:$('st-sel'),act:$('act-sel'),fb:$('box-form'),db:$('box-dash'),bb:$('bb'),ls:$('list'),ft:$('ft'),bnft:$('bn-ft'),tp:$('tape'),sp:$('surat-paper'),bn:$('box-nota')};
+const QA=(s,p=D.fb)=>[...p.querySelectorAll(s)];
+const K={u:L.u||'',tok:L.sp_tok||'',cur:'penduduk',v:'dash',idx:null,page:1,sort:0,dir:1,grid:0,conf:null,raw:'',suratDoc:null,suratDocs:null,waInfo:null,notaMode:'surat',slice:'',bilikIdx:null,pickBilik:0,kiosk:0,verifInput:'',df:{dusun:'',tps:''},db:{}};
+
+let SHS=Object.keys(DB_DEF),COLS={},VIS={},FORMS={},DLS={},TYPES={},CASCADE={},seq=0,prevCols={};
+
+const S=(v,l)=>{const s=String(v??'').trim();return l?s.toLowerCase():s};
+const N=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isFinite(n)&&n>0?n:0};
+const IMG_RE=/^(https?:\/\/|data:image\/(png|jpe?g|webp|gif|bmp);base64,)/i,PIC_RE=/foto|bukti|logo|ttd_/i;
+const dl=(c,f,m='text/plain;charset=utf-8')=>{const u=URL.createObjectURL(new Blob([c],{type:m})),a=Object.assign(document.createElement('a'),{href:u,download:f});document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},300)};
+const ci=(s,k)=>(COLS[s]||[]).indexOf(k);
+const cv=(r,s,k)=>{const i=ci(s,k);return r&&i>-1&&r[i]!==undefined?String(r[i]):''};
+const gid=(p=K.cur.slice(0,3).toUpperCase()+'-')=>p+Date.now().toString(36).slice(-4).toUpperCase()+(++seq).toString(36).padStart(2,'0').slice(-2).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
+const fmt=n=>N(n).toLocaleString('id-ID');
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const nowTime=()=>new Date().toTimeString().slice(0,8);
+const tglIndo=iso=>{if(!iso||!/^\d{4}-\d{2}-\d{2}/.test(iso))return iso||'-';const bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],[y,m,d]=iso.slice(0,10).split('-');return`${+d} ${bln[+m-1]||m} ${y}`};
+const romawiBln=m=>['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][(+m||1)-1]||'I';
+const isExpired=dt=>{const s=S(dt);return s&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&s<today()};
+const desa=()=>{const r=K.db.desa?.[0]||[];return Object.fromEntries(Object.keys(DESA_DEF).map(k=>[k,cv(r,'desa',k)||DESA_DEF[k]]))};
+const repTpl=(str,map)=>String(str||'').replace(/\{\{([A-Z0-9_]+)\}\}/gi,(_,k)=>map[k.toUpperCase()]??`{{${k}}}`);
+
+async function sha256Hex(str){
+  const buf=new TextEncoder().encode(String(str));
+  if(crypto?.subtle){
+    const h=await crypto.subtle.digest('SHA-256',buf);
+    return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+  let x=2166136261;for(let i=0;i<buf.length;i++)x=Math.imul(x^buf[i],16777619);
+  return(x>>>0).toString(16).padStart(8,'0').toUpperCase();
+}
+
+const signSuratRow=async row=>(await sha256Hex([desa().kode_desa,...['no_surat','tanggal','kode_jenis','nik_pemohon','penandatangan'].map(k=>cv(row,'surat_layanan',k))].join('|'))).slice(0,16);
+
+const QRGen=(()=>{
+  const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+  for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const gfMul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const polyMul=(p,q)=>{const r=new Uint8Array(p.length+q.length-1);for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]^=gfMul(p[i],q[j]);return r};
+  const rsRem=(data,ecLen)=>{let g=new Uint8Array([1]);for(let i=0;i<ecLen;i++)g=polyMul(g,new Uint8Array([1,EXP[i]]));const res=new Uint8Array(data.length+ecLen);res.set(data);for(let i=0;i<data.length;i++){const c=res[i];if(c)for(let j=0;j<g.length;j++)res[i+j]^=gfMul(g[j],c)}return res.slice(data.length)};
+  const VERS=[null,{sz:21,cap:17,ec:7,al:[]},{sz:25,cap:32,ec:10,al:[6,18]},{sz:29,cap:53,ec:15,al:[6,22]},{sz:33,cap:78,ec:20,al:[6,26]},{sz:37,cap:106,ec:26,al:[6,30]},{sz:41,cap:134,ec:18,al:[6,34],blk:2}];
+
+  function toSvg(text){
+    const bytes=new TextEncoder().encode(String(text||'SIDESA').slice(0,130));
+    let v=1;while(v<6&&bytes.length>VERS[v].cap)v++;
+    const cfg=VERS[v],sz=cfg.sz,totData=cfg.cap+2,bits=[];
+    const pushB=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+    pushB(4,4);pushB(bytes.length,8);bytes.forEach(b=>pushB(b,8));
+    pushB(0,Math.min(4,totData*8-bits.length));
+    while(bits.length%8)bits.push(0);
+    const cw=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b)}
+    for(let i=0;cw.length<totData;i++)cw.push(i%2?17:236);
+    const dataArr=new Uint8Array(cw);
+    let stream;
+    if(cfg.blk===2){
+      const half=dataArr.length>>1,d1=dataArr.slice(0,half),d2=dataArr.slice(half),e1=rsRem(d1,cfg.ec),e2=rsRem(d2,cfg.ec);
+      stream=[];for(let i=0;i<half;i++)stream.push(d1[i],d2[i]);for(let i=0;i<cfg.ec;i++)stream.push(e1[i],e2[i]);
+    }else stream=[...dataArr,...rsRem(dataArr,cfg.ec)];
+
+    const m=Array.from({length:sz},()=>new Int8Array(sz)),fn=Array.from({length:sz},()=>new Uint8Array(sz));
+    const setF=(r,c,val)=>{if(r>=0&&c>=0&&r<sz&&c<sz){m[r][c]=val?1:0;fn[r][c]=1}};
+    const finder=(r0,c0)=>{for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){const in7=r>=0&&r<=6&&c>=0&&c<=6,on=in7&&(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4));setF(r0+r,c0+c,on?1:0)}};
+    finder(0,0);finder(0,sz-7);finder(sz-7,0);
+    for(let i=8;i<sz-8;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+    if(cfg.al.length){const p=cfg.al[1];for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++)setF(p+r,p+c,Math.max(Math.abs(r),Math.abs(c))!==1)}
+    setF(sz-8,8,1);
+    for(let i=0;i<9;i++){if(!fn[8][i])fn[8][i]=1;if(!fn[i][8])fn[i][8]=1}
+    for(let i=0;i<8;i++){fn[8][sz-1-i]=1;fn[sz-1-i][8]=1}
+
+    let bIdx=0,dir=-1;
+    for(let col=sz-1;col>0;col-=2){
+      if(col===6)col--;
+      for(let step=0;step<sz;step++){
+        const r=dir<0?sz-1-step:step;
+        for(let dc=0;dc<2;dc++){
+          const c=col-dc;
+          if(!fn[r][c]){const bit=bIdx<stream.length*8?((stream[bIdx>>3]>>>(7-(bIdx&7)))&1):0;bIdx++;m[r][c]=((r+c)%2===0)?bit^1:bit}
+        }
+      }
+      dir=-dir;
+    }
+
+    const fmtBits=0b111011111000100;
+    for(let i=0;i<15;i++){
+      const bit=(fmtBits>>>(14-i))&1;
+      if(i<6)m[i][8]=bit;else if(i<8)m[i+1][8]=bit;else m[sz-15+i][8]=bit;
+      if(i<8)m[8][sz-1-i]=bit;else if(i<9)m[8][15-i]=bit;else m[8][14-i]=bit;
+    }
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),bg=document.createElementNS(ns,'rect'),p=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox',`0 0 ${sz+4} ${sz+4}`);
+    bg.setAttribute('width',String(sz+4));bg.setAttribute('height',String(sz+4));bg.setAttribute('fill','#fff');
+    let d='';for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)if(m[r][c])d+=`M${c+2},${r+2}h1v1h-1z`;
+    p.setAttribute('d',d);p.setAttribute('fill','#000');
+    svg.append(bg,p);
+    return svg;
+  }
+  return{toSvg};
+})();
+
+const parsePairs=str=>Object.fromEntries(String(str||'').split(',').map(x=>x.indexOf(':')>0?[x.slice(0,x.indexOf(':')).trim(),x.slice(x.indexOf(':')+1).trim()]:null).filter(Boolean));
+const seedSkemaRows=()=>Object.entries(DB_DEF).map(([sh,[k,v,f,d,t]])=>[sh,k,v,f,d,t]);
+const cloneThemaRows=()=>THEMA_DEF.map(r=>r.slice());
+
+const applySchema=()=>{
+  const defs={},skRows=K.db.skema||[];
+  if(!skRows.length)Object.assign(defs,DB_DEF);
+  else{
+    skRows.forEach(r=>{
+      const t=S(r?.[0],1);if(!/^[a-z0-9_]+$/.test(t))return;
+      const is6=r.length>=4||(String(r?.[1]??'').includes(',')&&String(r?.[1]??'').split(',').length>=String(r?.[2]??'').split(',').length);
+      const c=S(is6?r?.[1]:r?.[2]);if(!c)return;
+      defs[t]=[c,S(is6?r?.[2]:r?.[1])||c.split(',').slice(0,4).join(','),is6?S(r?.[3]):'',is6?S(r?.[4]):(DB_DEF[t]?.[3]||''),is6?S(r?.[5]):(DB_DEF[t]?.[4]||'')];
+    });
+    for(const[t,cfg]of Object.entries(DB_DEF))if(!defs[t])defs[t]=cfg;
+  }
+  const oldCols={...prevCols};
+  SHS=Object.keys(defs);COLS={};VIS={};FORMS={};DLS={};TYPES={};
+  SHS.forEach(s=>{
+    const[c,v,f,dlv,tp]=defs[s],nextC=c.split(',').map(x=>x.trim()).filter(Boolean),oldC=oldCols[s];
+    if(oldC?.length&&K.db[s]?.length&&(oldC.length!==nextC.length||oldC.some((x,i)=>x!==nextC[i]))){
+      const idxMap=new Map(oldC.map((col,i)=>[col.toLowerCase(),i]));
+      K.db[s]=K.db[s].map(r=>nextC.map((col,i)=>{const j=idxMap.get(col.toLowerCase());return j!==undefined?(r[j]??''):(i<r.length&&!oldC[i]?r[i]:'')}));
+    }
+    COLS[s]=nextC;prevCols[s]=nextC.slice();
+    VIS[s]=v.split(',').map(x=>x.trim()).filter(Boolean);
+    FORMS[s]=f?f.split(',').map(x=>x.trim()).filter(Boolean):[];
+    DLS[s]=parsePairs(dlv);TYPES[s]=parsePairs(tp);
+    K.db[s]=K.db[s]||[];
+  });
+  for(const k of Object.keys(K.db))if(!SHS.includes(k))delete K.db[k];
+  CASCADE=Object.fromEntries(['penduduk','surat_template','pilkades_calon','pilkades_tps'].map(p=>[p,SHS.filter(s=>s!==p&&s!=='pilkades_suara').flatMap(s=>COLS[s].map((c,i)=>((p==='penduduk'&&['nik','nik_pemohon','nik_penerima','nik_wp','nik_pemilik'].includes(c))||(p==='surat_template'&&c==='kode_jenis')||(p==='pilkades_calon'&&c==='idcalon')||(p==='pilkades_tps'&&c==='tps'))?[s,i]:null)).filter(Boolean)]));
+  if(D.sh)D.sh.dataset.s='';if(D.st)D.st.dataset.c='';
+};
+
+applySchema();
+
+const paintThema=(mode='light',row=null)=>{
+  const m=mode==='dark'?'dark':'light',root=document.documentElement;
+  L.theme=root.dataset.theme=m;
+  let hasPri=false,hasBg=false;
+  for(const[cssVar,col]of[['--primary','primary'],['--bg','bg'],['--surface','surface'],['--text','text']]){
+    const val=row?S(cv(row,'thema',col)):'';
+    if(/^#[0-9a-f]{6}$/i.test(val)){root.style.setProperty(cssVar,val);if(col==='primary')hasPri=true;if(col==='bg')hasBg=true}
+    else root.style.removeProperty(cssVar);
+  }
+  hasPri?root.style.setProperty('--bd',S(cv(row,'thema','primary'))):root.style.removeProperty('--bd');
+  if(document.body){
+    document.body.style.backgroundColor=hasBg?S(cv(row,'thema','bg')):(m==='dark'?'#09090b':'#fff');
+    document.body.style.color=row&&/^#[0-9a-f]{6}$/i.test(S(cv(row,'thema','text')))?S(cv(row,'thema','text')):(m==='dark'?'#f3f4f6':'#111');
+  }
+};
+const applyActiveThema=()=>{const list=K.db.thema||[],actRow=list.find(r=>S(cv(r,'thema','aktif'),1)==='ya')||list[0];paintThema(actRow?S(cv(actRow,'thema','mode'),1):(L.theme||'light'),actRow)};
+const activateThemaRow=targetRow=>{const ia=ci('thema','aktif');if(ia>-1&&targetRow)(K.db.thema||[]).forEach(r=>{const nv=r===targetRow?'ya':'tidak';if(r[ia]!==nv){r[ia]=nv;save(r,'thema',1)}})};
+
+let db=null,syncing=0,needSync=0,stmr=null,_k='',_full=0,_sig='';
+const _ac=new Map();
+const resetAcDom=()=>{const old=$('_ac');if(old)old.remove();_k='';_full=0;QA('input[list="_ac"]',document).forEach(el=>el.removeAttribute('list'))};
+const clearAcCache=()=>{_ac.clear();resetAcDom()};
+const resolveRef=col=>({nik:'penduduk',nik_pemohon:'penduduk',nik_penerima:'penduduk',nik_pelapor:'penduduk',nik_wp:'penduduk',nik_pemilik:'penduduk',no_kk:'keluarga',kode_jenis:'surat_template',dusun:'wilayah',role:'roles',jabatan_ttd:'perangkat',penandatangan:'perangkat',idcalon:'pilkades_calon',tps:'pilkades_tps',tps_pilkades:'pilkades_tps'}[col]||'');
+
+const idb=(st,m,fn,fb=null)=>new Promise(res=>{if(!db)return res(fb);try{const tx=db.transaction(st,m),r=fn(tx.objectStore(st));if(!r){tx.oncomplete=()=>res(1);tx.onerror=()=>res(fb);return}r.onsuccess=()=>res(r.result??fb);r.onerror=()=>res(fb)}catch{res(fb)}});
+const save=(r,tn=K.cur,y=2)=>{idb('mut','readwrite',s=>s.put({i:`${Date.now().toString(36).padStart(9,'0')}_${(++seq).toString(36).padStart(5,'0')}`,tn,y,r:r.slice()}));clearTimeout(stmr);stmr=setTimeout(()=>syn(),200)};
+
+const logAudit=(aksi,tabel,idData,ringkasan)=>{
+  if(tabel==='audit_log'||!SHS.includes('audit_log'))return;
+  const row=[gid('LOG-'),`${today()} ${nowTime()}`,K.u||'sistem',aksi,tabel,String(idData||'-'),String(ringkasan||'-').slice(0,120)];
+  (K.db.audit_log=K.db.audit_log||[]).unshift(row);
+  if(K.db.audit_log.length>300)K.db.audit_log.length=300;
+  save(row,'audit_log',2);
+};
+
+const recalcAnggotaKK=noKk=>{
+  const target=S(noKk,1),kkRow=target&&K.db.keluarga?.find(r=>S(cv(r,'keluarga','no_kk'),1)===target);
+  if(!kkRow)return;
+  const cnt=(K.db.penduduk||[]).filter(p=>S(cv(p,'penduduk','no_kk'),1)===target&&!['meninggal','pindah'].includes(S(cv(p,'penduduk','status_penduduk'),1))).length;
+  const jIdx=ci('keluarga','jml_anggota');
+  if(jIdx>-1&&String(kkRow[jIdx])!==String(cnt)){kkRow[jIdx]=String(cnt);save(kkRow,'keluarga',1)}
+};
+
+const resetPemilihBySuara=sr=>{
+  if(!sr||!K.db.penduduk?.length)return;
+  const tps=S(cv(sr,'pilkades_suara','tps'),1),dus=S(cv(sr,'pilkades_suara','dusun'),1),jam=S(cv(sr,'pilkades_suara','waktu'),1);
+  const ciSt=ci('penduduk','status_pilih'),ciJm=ci('penduduk','jam_hadir');
+  const cands=K.db.penduduk.filter(u=>S(u[ciSt],1)==='sudah'&&(!tps||S(cv(u,'penduduk','tps_pilkades'),1)===tps)&&(!dus||S(cv(u,'penduduk','dusun'),1)===dus));
+  let u=jam?cands.find(x=>{const j=S(x[ciJm],1);return j&&(j===jam||j.slice(0,5)===jam.slice(0,5))}):null;
+  if(!u&&cands.length===1)u=cands[0];
+  if(u){u[ciSt]='belum';if(ciJm!==-1)u[ciJm]='';save(u,'penduduk',1)}
+};
+
+const delRow=(tn,row,seen=new Set())=>{
+  const id=S(row?.[0],1);if(!id||seen.has(`${tn}\x1f${id}`))return;
+  seen.add(`${tn}\x1f${id}`);
+  if(tn==='pilkades_suara')resetPemilihBySuara(row);
+  const oldKk=tn==='penduduk'?cv(row,'penduduk','no_kk'):'';
+  if(tn==='printer'&&row[0])PrinterBLE.hapus(row[0]);
+  K.db[tn]=(K.db[tn]||[]).filter(r=>r!==row);
+  save(row,tn,0);
+  if(oldKk)recalcAnggotaKK(oldKk);
+  if(tn==='thema'&&S(cv(row,'thema','aktif'),1)==='ya'&&K.db.thema?.length)activateThemaRow(K.db.thema[0]);
+  const refs=CASCADE[tn];if(!refs?.length)return;
+  const keys=new Set([id]);
+  if(tn==='pilkades_tps'){const kc=S(cv(row,'pilkades_tps','kode_tps'),1);if(kc)keys.add(kc)}
+  refs.forEach(([cSh,cIdx])=>(K.db[cSh]||[]).filter(cr=>keys.has(S(cr[cIdx],1))).forEach(cr=>delRow(cSh,cr,seen)));
+};
+
+const persist=()=>{
+  const before=Object.fromEntries(SHS.map(s=>[s,(COLS[s]||[]).join(',')]));
+  applySchema();
+  SHS.forEach(s=>{const after=(COLS[s]||[]).join(',');if(before[s]&&before[s]!==after&&K.db[s]?.length)K.db[s].forEach(r=>save(r,s,1))});
+  applyActiveThema();clearAcCache();
+  try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df,kiosk:K.kiosk});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}
+};
+
+const dedupMut=q=>{
+  const m=new Map();
+  for(const x of q){
+    const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);
+    if(!p){m.set(k,{...x,r:x.r.slice()});continue}
+    if(x.y===0)p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice());
+    else if(p.y!==0){if(x.y===2)p.y=2;p.r=x.r.slice()}
+  }
+  return[...m.values()];
+};
+
+const getSyncTok=()=>S(K.tok||L.sp_tok);
+const setSyncTok=t=>{K.tok=S(t);K.tok?L.sp_tok=K.tok:delete L.sp_tok};
+
+async function req(p={}){
+  const tok=getSyncTok();
+  p.u=L.u||K.u||'admin';if(tok)p.token=tok;
+  for(const[u,ct,tag]of[[API.d1,'application/json','d1'],[API.gas,'text/plain;charset=utf-8','gas']]){
+    if(!u)continue;
+    try{
+      const hdr={'Content-Type':ct};
+      if(tag==='d1'&&tok)hdr['X-Auth-Token']=tok;
+      const r=await fetch(u,{method:'POST',headers:hdr,body:JSON.stringify(p),signal:AbortSignal.timeout?.(tag==='d1'?2500:15e3)});
+      if(r.status===401||r.status===403)return{ok:0,auth:1};
+      const j=await r.json();
+      if(j?.ok)return{...j,_via:tag};
+      if(j?.auth)return{ok:0,auth:1};
+    }catch{}
+  }
+  return{ok:0};
+}
+
+async function syn(force=0){
+  if((!API.d1&&!API.gas)||!navigator.onLine||!db)return 0;
+  if(syncing){needSync=Math.max(needSync,force?2:1);return 0}
+  syncing=1;
+  try{
+    if(force)L.vs='[]';
+    const ver=JSON.parse(L.vs||'[]');let q=await idb('mut','readonly',s=>s.getAll(),[]);
+    if(q.length){
+      q.sort((a,b)=>a.i<b.i?-1:a.i>b.i?1:0);
+      const batch=dedupMut(q);
+      if(batch.length){
+        const pr=await req({a:'push',m:batch,tn:SHS,cols:COLS,gasUrl:API.gas});
+        if(pr.auth)msg('Token sinkronisasi tidak valid / wajib diisi di Menu (≡).');
+        if(!pr.ok)throw 0;
+        if(pr._via==='gas'&&API.d1)L.d1_dirty='1';
+      }
+      await idb('mut','readwrite',s=>{q.forEach(x=>s.delete(x.i))});
+      q=await idb('mut','readonly',s=>s.getAll(),[]);
+    }
+    if(L.d1_dirty&&API.d1){
+      const h=await req({a:'push',m:SHS.flatMap(tn=>(K.db[tn]||[]).map(r=>({tn,y:2,r}))),tn:SHS,cols:COLS,gasUrl:''});
+      if(h._via==='d1')delete L.d1_dirty;
+    }
+    let m=force?await req({a:'sync_gas',tn:SHS,cols:COLS,gasUrl:API.gas}):null;
+    if(m?.auth){msg('Token sinkronisasi tidak valid / wajib diisi di Menu (≡).');throw 0}
+    if(!m?.v)m=await req({a:'manifest',tn:SHS,cols:COLS});
+    if(m?.auth){msg('Token sinkronisasi tidak valid / wajib diisi di Menu (≡).');throw 0}
+    if(!m?.v)throw 0;
+    const pull=SHS.map((_,i)=>force||(m.v[i]&&m.v[i]!==ver[i])?{t:i}:null).filter(Boolean);
+    if(pull.length&&!q.length){
+      const b=await req({a:'pull_batch',reqs:pull,tn:SHS,cols:COLS});
+      if(b.ok&&b.results){
+        const skRes=b.results.find(x=>SHS[x?.t]==='skema');
+        if(skRes){ver[skRes.t]=skRes.v;K.db.skema=skRes.r||[];applySchema()}
+        b.results.forEach(x=>{const n=SHS[x?.t];if(n&&x?.v&&n!=='skema'){ver[x.t]=x.v;K.db[n]=x.r||[]}});
+        L.vs=JSON.stringify(ver);persist();
+        if(b.results.some(x=>SHS[x?.t]==='printer'))syncPrinterRows();
+        if(K.u&&K.idx===null&&K.v!=='edit')render();
+      }
+    }
+  }catch{}
+  syncing=0;const nx=needSync;needSync=0;if(nx)setTimeout(()=>syn(nx===2),0);
+}
+
+const seed=async()=>{
+  const yr=new Date().getFullYear(),bln=romawiBln(new Date().getMonth()+1),td=today();
+  const demoSurat=['SRT-001',`500/001/DS-CLT/${bln}/${yr}`,td,'SKU','SURAT KETERANGAN USAHA','3601010101900001','Agus Salim','Pengajuan KUR Bank BRI Unit Picung','Jenis Usaha: Toko Sembako & Hasil Bumi "Berkah Mandiri"\nAlamat Usaha: Dusun Cibagolo RT 001/001 Desa Cililitan',TPL_SURAT_DEF[0][4],'H. Ahmad Fauzi, S.Pd','Kepala Desa','Goresan + QR','','selesai','admin'];
+  demoSurat[13]=await signSuratRow(demoSurat);
+  Object.assign(K.db,{
+    desa:[['DS01',DESA_DEF.kode_desa,DESA_DEF.nama,DESA_DEF.kec,DESA_DEF.kab,DESA_DEF.prov,DESA_DEF.alamat,DESA_DEF.kades,DESA_DEF.nip_kades,DESA_DEF.sekdes,'','',DESA_DEF.footer]],
+    roles:[['admin','','','Akses penuh seluruh sistem, Pilkades & skema'],['kades','roles,skema,del,clear','','Monitoring, Perdes & tanda tangan surat'],['sekdes','roles,skema','','Koordinator administrasi, APBDes & persuratan'],['kaur_pelayanan','roles,skema,apbdes,aset_desa,del,clear','','Pelayanan surat, kependudukan & posyandu'],['kpps','roles,skema,apbdes,aset_desa,peraturan_desa,del,clear','','Petugas KPPS TPS Pilkades & Bilik Suara'],['kadus','roles,skema,apbdes,aset_desa,del,edit,imp,clear','','Pendataan warga dusun, PBB & siskamling'],['warga','all','','Layanan mandiri surat, pengaduan & hak pilih Pilkades']],
+    wilayah:[['WL01','Dusun Cibagolo','001/001','Budi Santoso','081234567801','45.5','-6.375200,105.984100','Pusat Pemerintahan Desa'],['WL02','Dusun Tunasjaya','002/001','Siti Aminah','081234567802','62.0','-6.376800,105.985900','Sentra Pertanian'],['WL03','Dusun Mekarsari','001/002','Ujang Hermawan','081234567803','38.2','-6.378100,105.987200','Pemukiman Timur']],
+    pilkades_tps:[['TPS01','TPS-01','Dusun Cibagolo','Balai Desa Cililitan','Budi Santoso','081234567801','2','-6.375200,105.984100','aktif'],['TPS02','TPS-02','Dusun Tunasjaya','SDN Cililitan 02','Siti Aminah','081234567802','2','-6.376800,105.985900','aktif']],
+    pilkades_calon:[['CL01','1','Badru Tamim','Pak Tamim','3601011001750001','SLTA/Sederajat','Wiraswasta','Mewujudkan Desa Cililitan Mandiri, Transparan & Digital','','sah'],['CL02','2','Heri Suhendar, M.Pd','Pak Heri','3601015504800002','Strata II','Guru / Dosen','Penguatan Ekonomi Kerakyatan, Pertanian & Layanan Kesehatan Gratis','','sah']],
+    pilkades_suara:[['SR001','TPS-01','Dusun Cibagolo','CL01','1','Badru Tamim','sah','08:16:00','admin','HSH01'],['SR002','TPS-02','Dusun Tunasjaya','CL02','2','Heri Suhendar, M.Pd','sah','08:46:00','admin','HSH02']],
+    pilkades_saksi:[['SK01','Ujang Hermawan','3601011212900001','081311112222','CL01','TPS-01','MND-01/2026','hadir',''],['SK02','Asep Saepudin','3601011404850002','081311113333','CL02','TPS-01','MND-02/2026','hadir','']],
+    perangkat:[['PR01','H. Ahmad Fauzi, S.Pd','3601011001750001','19750412 200501 1 008','Kepala Desa','S1 Pendidikan','SK-141/01/2022','2022-01-15','2030-01-15','081211110001','aktif','',''],['PR02','Dedi Supriyadi, S.IP','3601010505880005','19880505 201402 1 003','Sekretaris Desa','S1 Ilmu Pemerintahan','SK-141/02/2022','2022-02-01','2032-02-01','081211110002','aktif','',''],['PR03','Rina Marlina, S.Kom','3601014202920002','NIAP-003/2022','Kaur Pelayanan & Umum','S1 Sistem Informasi','SK-141/03/2022','2022-02-01','2032-02-01','081211110003','aktif','','']],
+    lembaga_desa:[['LMB-01','Badan Permusyawaratan Desa','BPD','H. Endang Suhendi','Asep Saepudin','Hj. Rohmah','7','SK-BUP/141/2022','2022-03-01','2030-03-01','Dusun Cibagolo','081244440001','Pengawasan Kinerja & Legislasi Desa','aktif'],['LMB-02','Pemberdayaan Kesejahteraan Keluarga','PKK','Hj. Nurhayati','Siti Aminah','Rina Marlina','25','SK-141/10/2022','2022-04-01','2029-04-01','Dusun Cibagolo','081244440002','Posyandu, Dasawisma & Ketahanan Pangan Keluarga','aktif'],['LMB-03','Karang Taruna Tunas Karya','Karang Taruna','Rizki Ramadhan','Fajar Nugraha','Dewi Lestari','32','SK-141/11/2022','2022-05-01','2028-05-01','Dusun Tunasjaya','081244440003','Kepemudaan, Olahraga & UMKM Digital','aktif']],
+    penduduk:[['3601010101900001','3601010101001','Agus Salim','L','Pandeglang','1990-01-01','Islam','SLTA/Sederajat','Wiraswasta','Kawin','Kepala Keluarga','H. Maman','Hj. Siti','Dusun Cibagolo','001/001','O','Tidak','Tetap','TPS-01','sudah','08:15:00','081311112221',''],['3601014202920002','3601010101001','Rina Marlina','P','Pandeglang','1992-02-02','Islam','Diploma IV/Strata I','Perangkat Desa','Kawin','Istri','Karim','Aminah','Dusun Cibagolo','001/001','A','Tidak','Tetap','TPS-01','belum','','081311112222',''],['3601010303650003','3601010101002','Mbah Karto','L','Serang','1965-03-03','Islam','SD/Sederajat','Petani/Pekebun','Cerai Mati','Kepala Keluarga','Sastro','Karsih','Dusun Tunasjaya','002/001','B','Lansia','Tetap','TPS-02','sudah','08:45:00','081311112223',''],['3601010505880005','3601010101003','Dedi Supriyadi, S.IP','L','Pandeglang','1988-05-05','Islam','Diploma IV/Strata I','Perangkat Desa','Kawin','Kepala Keluarga','H. Hasan','Maimunah','Dusun Mekarsari','001/002','AB','Tidak','Tetap','TPS-02','belum','','081311112224',''],['3601011508240001','3601010101001','Muhammad Alfatih','L','Pandeglang','2024-08-15','Islam','Tidak/Belum Sekolah','Belum/Tidak Bekerja','Belum Kawin','Anak','Agus Salim','Rina Marlina','Dusun Cibagolo','001/001','O','Tidak','Tetap','','','','081311112221','']],
+    keluarga:[['3601010101001','Agus Salim','3601010101900001','Dusun Cibagolo','001/001','Kp. Cibagolo RT 001/001','3','Sejahtera Mandiri','Aktif'],['3601010101002','Mbah Karto','3601010303650003','Dusun Tunasjaya','002/001','Kp. Tunasjaya RT 002/001','1','Pra-Sejahtera (DTKS)','Aktif'],['3601010101003','Dedi Supriyadi, S.IP','3601010505880005','Dusun Mekarsari','001/002','Kp. Mekarsari RT 001/002','1','Sejahtera Mandiri','Aktif']],
+    surat_template:TPL_SURAT_DEF.map(r=>r.slice()),
+    surat_layanan:[demoSurat],
+    surat_agenda:[['AGD-01','Surat Masuk','001/SM/2026','140/45/Kec.Pcg/2026',td,td,'Camat Picung','Undangan Musrenbang Tingkat Kecamatan','Sekdes & Kaur Perencanaan harap hadir','','ditindaklanjuti']],
+    peraturan_desa:[['PRD-01','Peraturan Desa (Perdes)','01',String(yr),td,'Anggaran Pendapatan dan Belanja Desa (APBDes) Tahun Anggaran '+yr,'Penetapan struktur pendapatan, belanja, dan pembiayaan desa hasil kesepakatan BPD dan Pemerintah Desa.',td,'LD-01/'+yr,'berlaku','']],
+    mutasi_penduduk:[['MTS-01',td,'Pindah Datang','3601010101900001','Agus Salim','3601010101001','Kec. Menes, Kab. Pandeglang','Kp. Cibagolo RT 001/001','Mengikuti pekerjaan keluarga','','Surat Pindah Resmi']],
+    apbdes:[['APB-01',String(yr),td,'Pendapatan Desa','Penerimaan','4.1.2.01','Dana Desa (DD) Tahap I','850000000','425000000','0','APBN (Dana Desa)','Kaur Keuangan',''],['APB-02',String(yr),td,'Pelaksanaan Pembangunan','Belanja','5.2.1.01','Pembangunan Rabat Beton Jalan Dusun Tunasjaya','220000000','0','115000000','APBN (Dana Desa)','TPK Desa','']],
+    bumdes:[['BMD-01','Unit Perdagangan Sarana Pertanian & Agen BRILink','Jasa Keuangan & Saprotan','Ujang Hermawan','75000000','42000000','8500000','3000000',td,'aktif','Penyaluran pupuk bersubsidi dan layanan transaksi warga']],
+    pajak_pbb:[['PBB-01','36.01.150.004.001-0124.0',String(yr),'3601010101900001','Agus Salim','Dusun Cibagolo','250','90','85000',`${yr}-09-30`,td,'lunas','Budi Santoso',''],['PBB-02','36.01.150.004.002-0089.0',String(yr),'3601010303650003','Mbah Karto','Dusun Tunasjaya','420','60','62000',`${yr}-09-30`,'','belum_lunas','Siti Aminah','']],
+    pertanahan:[['TNH-01','045/S.II','C-112','3601010101900001','Agus Salim','Dusun Cibagolo','Tanah Darat / Pekarangan','250','Jalan Desa','Tanah H. Maman','Tanah Siti Aminah','Saluran Irigasi','Letter C / Girik','-6.375300,105.984300','']],
+    bansos:[['BNS-01','BLT Dana Desa',String(yr),'3601010303650003','Mbah Karto','3601010101002','Dusun Tunasjaya','300000',td,'tersalurkan','Penyaluran Tahap I Tunai di Balai Desa','']],
+    posyandu:[['PSY-01',td,'Posyandu Melati I','Balita (0-59 Bulan)','3601011508240001','Muhammad Alfatih','Dusun Cibagolo','27','12.8','89.5','Gizi Baik (Normal)','Pemberian Vitamin A & PMT Pemulihan','Hj. Nurhayati']],
+    aset_desa:[['AST-01','01.01.01.001','Tanah & Gedung Kantor Balai Desa Cililitan','Tanah & Bangunan','2015','APBDes / Hibah','650000000','Baik','Dusun Cibagolo','-6.375200,105.984100','']],
+    pembangunan:[['PRJ-01','Rabat Beton Jalan Poros Dusun Tunasjaya','Infrastruktur Jalan','Dusun Tunasjaya','P: 350m x L: 3m x T: 0.15m','220000000','APBN (Dana Desa)','TPK Desa Cililitan',td,td,'65','-6.376800,105.985900','']],
+    siskamling:[['RND-01',td,'Pos Ronda 01 Cibagolo','Dusun Cibagolo','Regu Malam Rabu','Budi Santoso','Agus Salim, Dedi Supriyadi, Karim','Situasi lingkungan aman terkendali, patroli pukul 01.30 WIB','aman','']],
+    buku_tamu:[['TMU-01',td,'09:30:00','Drs. Hendra Wijaya','Kecamatan Picung','','081344445555','Kepala Desa','Monitoring & Evaluasi Administrasi Pemerintahan Desa','','']],
+    presensi:[['PRS-01',td,'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes)','3601010101900001','Agus Salim','Perwakilan Tokoh Masyarakat','08:45:00','Hadir tepat waktu']],
+    zakat_sosial:[['ZKT-01',String(yr),td,'Penerimaan','Zakat Fitrah','Agus Salim','3601010101900001','Dusun Cibagolo','5','0','','admin']],
+    pengaduan:[['ADU-01',td,'3601010101900001','Agus Salim','081311112221','Dusun Cibagolo','Infrastruktur & PJU','Lampu Penerangan Jalan Umum (PJU) di pertigaan Cibagolo padam sejak 3 hari lalu.','','diproses','Sudah dijadwalkan perbaikan oleh teknisi desa']],
+    audit_log:[],
+    users:[['admin','admin','admin','','Administrator Utama','Operator Sistem Desa','Dusun Cibagolo','','081200000001','ya'],['kades','123','kades','3601011001750001','H. Ahmad Fauzi, S.Pd','Kepala Desa','Dusun Cibagolo','','081211110001','ya'],['pelayanan','123','kaur_pelayanan','3601014202920002','Rina Marlina, S.Kom','Kaur Pelayanan','Dusun Cibagolo','','081211110003','ya'],['kpps1','123','kpps','','Budi Santoso (KPPS 01)','Ketua KPPS TPS-01','Dusun Cibagolo','TPS-01','081234567801','ya'],['warga1','123','warga','3601010101900001','Agus Salim','Warga Desa','Dusun Cibagolo','TPS-01','081311112221','ya'],['warga2','123','warga','3601014202920002','Rina Marlina','Warga Desa','Dusun Cibagolo','TPS-01','081311112222','ya']],
+    printer:K.db.printer||[],
+    thema:cloneThemaRows(),
+    skema:seedSkemaRows()
+  });
+  applySchema();SHS.forEach(s=>K.db[s].forEach(r=>save(r,s,2)));persist();
+};
+
+const initDB=onReady=>{
+  const rq=indexedDB.open('sidesa_ultra_db',1);
+  rq.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('mut'))d.createObjectStore('mut',{keyPath:'i'})};
+  rq.onsuccess=async e=>{
+    db=e.target.result;const m=await idb('kv','readonly',s=>s.get('mat'));
+    if(m)Object.assign(K.db,m);
+    for(const[k,fn]of[['skema',seedSkemaRows],['thema',cloneThemaRows],['surat_template',()=>TPL_SURAT_DEF.map(r=>r.slice())]])if(!K.db[k]?.length){K.db[k]=fn();K.db[k].forEach(r=>save(r,k,2))}
+    applySchema();applyActiveThema();syncPrinterRows();
+    onReady();syn(0);
+  };
+  rq.onerror=()=>onReady();
+};
+
+const PrinterBLE=(()=>{
+  const UUIDS=['000018f0-0000-1000-8000-00805f9b34fb','49535343-fe7d-4ae5-8fa9-9fafd205e455','e7810a71-73ae-499d-8c15-faa9aef0c3f2'],M=new Map(),bt=()=>navigator.bluetooth;
+  let aktifId='',isPrinting=false,initSeq=0,onChange=()=>{};
+
+  const snap=(status='',error=null)=>({status,error,aktifId,isPrinting,printers:[...M.values()].map(({id,name,device,char})=>({id,name,hasSession:!!device,connected:!!(device?.gatt?.connected&&char)}))});
+  const emit=(status,error=null)=>onChange(snap(status,error));
+  const stop=(e,drop)=>{if(!e)return;e.wAc?.abort();e.wAc=null;if(drop){e.dAc?.abort();e.dAc=null;e.device=e.char=e.conn=null}};
+  const abortWatchers=()=>M.forEach(e=>stop(e));
+
+  const upsert=(id,name,dev=null,keepName=false)=>{
+    if(!id)return null;
+    const e=M.get(id)||{id,name:name||`Printer (${String(id).slice(0,6)})`,device:null,char:null,conn:null,wAc:null,dAc:null};
+    if(name&&(!keepName||!e.name))e.name=name;
+    if(dev&&e.device!==dev){
+      stop(e,1);e.device=dev;
+      dev.addEventListener('gattserverdisconnected',()=>{
+        if(e.device!==dev)return;
+        e.char=e.conn=null;
+        if(e.id===aktifId&&M.has(id))emit(`Koneksi ${e.name} terputus.`);
+      },{signal:(e.dAc=new AbortController()).signal});
+    }
+    return M.set(id,e),e;
+  };
+
+  const matchSaved=async e=>{
+    if(!e||e.device)return e?.device||null;
+    const devs=await bt()?.getDevices?.().catch(()=>[])||[];
+    const d=devs.find(x=>x.id===e.id||(e.name&&x.name&&S(x.name,1)===S(e.name,1)));
+    return d?upsert(e.id,d.name||e.name,d,true).device:null;
+  };
+
+  const hubungkanGATT=async e=>{
+    if(!e?.device)throw new Error('Sesi perangkat belum aktif. Lakukan aktivasi ulang.');
+    if(e.device.gatt?.connected&&e.char)return e.char;
+    if(e.conn)return e.conn;
+    const dev=e.device,p=(async()=>{
+      try{
+        const srv=await dev.gatt.connect();
+        if(!M.has(e.id)||e.device!==dev)throw new Error('Perangkat dibatalkan.');
+        for(const svc of await srv.getPrimaryServices()){
+          const c=(await svc.getCharacteristics()).find(x=>x.properties.writeWithoutResponse||x.properties.write);
+          if(c)return(e.char=c);
+        }
+        throw new Error('Karakteristik tulis printer tidak ditemukan.');
+      }catch{
+        throw new Error(`Gagal terhubung ke ${e.name} (pastikan printer menyala/dekat).`);
+      }finally{if(e.conn===p)e.conn=null}
+    })();
+    return(e.conn=p);
+  };
+
+  const pantauDanSambungkan=async e=>{
+    if(!e?.device)return;
+    stop(e);
+    const ac=(e.wAc=new AbortController());
+    const go=async()=>{
+      if(!M.has(e.id)||ac.signal.aborted)return;
+      if(e.id===aktifId)emit(`Menghubungkan ke ${e.name}...`);
+      await hubungkanGATT(e);
+      if(e.id===aktifId&&M.has(e.id)&&!ac.signal.aborted)emit(`Terhubung ke ${e.name}.`);
+    };
+    if(typeof e.device.watchAdvertisements==='function'){
+      e.device.addEventListener('advertisementreceived',()=>{stop(e);go().catch(()=>{})},{once:true,signal:ac.signal});
+      try{await e.device.watchAdvertisements({signal:ac.signal});if(e.id===aktifId)emit(`Menunggu sinyal ${e.name}...`);return}
+      catch(err){if(err?.name==='AbortError'||ac.signal.aborted)return}
+    }
+    try{await go()}catch{if(e.id===aktifId&&M.has(e.id)&&!ac.signal.aborted)emit(`${e.name} belum merespons.`)}
+  };
+
+  const init=async(listener,rows=[])=>{
+    const seq=++initSeq;
+    if(typeof listener==='function')onChange=listener;
+    abortWatchers();
+    const list=Array.isArray(rows)?rows.filter(p=>p?.id):[],valid=new Set(list.map(p=>p.id));
+    M.forEach((e,id)=>{if(!valid.has(id)){stop(e,1);M.delete(id)}});
+    list.forEach(p=>upsert(p.id,p.name));
+    aktifId=list.find(p=>p.aktif&&M.has(p.id))?.id||'';
+    const b=bt();
+    if(!b)return emit('Browser tidak mendukung Web Bluetooth.',new Error('UNSUPPORTED'));
+    if(typeof b.getDevices==='function'){
+      try{
+        const devs=await b.getDevices();if(seq!==initSeq)return;
+        const ids=new Set(devs.map(d=>d.id));
+        M.forEach(e=>{if(!ids.has(e.id))stop(e,1)});
+        devs.forEach(d=>M.has(d.id)&&upsert(d.id,d.name,d,true));
+      }catch(err){if(seq===initSeq)emit('Gagal membaca perangkat tersimpan.',err)}
+    }
+    if(!M.size)return emit('Belum ada printer Bluetooth.');
+    if(!aktifId)return emit('Tidak ada printer aktif.');
+    M.forEach(e=>e.device&&pantauDanSambungkan(e));
+    const aktif=M.get(aktifId);
+    emit(aktif?.device?'Siap.':`"${aktif?.name||aktifId}" butuh aktivasi ulang.`);
+  };
+
+  const tambah=async(targetId='')=>{
+    const b=bt();if(!b)throw new Error('Web Bluetooth tidak tersedia.');
+    emit('Mencari perangkat Bluetooth...');
+    const dev=await b.requestDevice({acceptAllDevices:true,optionalServices:UUIDS});
+    const id=targetId||dev.id,existed=M.has(id),e=upsert(id,existed?'':dev.name,dev,existed);
+    stop(e);if(!existed)aktifId=id;
+    emit(`Menghubungkan ke ${e.name}...`);
+    await hubungkanGATT(e);
+    if(M.has(id))emit(id===aktifId?`Terhubung dengan ${e.name}.`:`Sesi ${e.name} aktif.`);
+    return e;
+  };
+
+  const pilih=async id=>{
+    aktifId=id||'';
+    const e=M.get(aktifId);if(!e)return emit('Tidak ada printer dipilih.'),null;
+    await matchSaved(e);
+    if(!e.device)return emit(`"${e.name}" butuh aktivasi ulang.`),e;
+    emit(`Menghubungkan ke ${e.name}...`);
+    await hubungkanGATT(e);
+    if(aktifId===e.id)emit(`Aktif: ${e.name}`);
+    return e;
+  };
+
+  const hapus=(id=aktifId)=>{
+    if(!id)return false;
+    const e=M.get(id);
+    if(e){stop(e,1);e.device?.gatt?.connected&&e.device.gatt.disconnect();M.delete(id)}
+    if(id===aktifId)aktifId='';
+    return emit('Printer dihapus.'),true;
+  };
+
+  const cetak=async(payload,chunkSize=32,rawEscPos=false)=>{
+    if(isPrinting)throw new Error('Proses cetak sedang berjalan.');
+    const e=M.get(aktifId);if(!e)throw new Error('Pilih atau tambahkan printer dahulu.');
+    await matchSaved(e);
+    if(!e.device)throw new Error(`Sesi "${e.name}" belum aktif. Lakukan aktivasi ulang.`);
+    const char=await hubungkanGATT(e),isBytes=payload instanceof Uint8Array;
+    const enc=isBytes?payload:new TextEncoder().encode(String(payload??''));
+    const data=isBytes||rawEscPos?enc:new Uint8Array([0x1b,0x40,...enc,0x0a,0x0a,0x0a]);
+    const step=Math.max(1,+chunkSize||32),noRsp=!!(char.properties.writeWithoutResponse&&typeof char.writeValueWithoutResponse==='function');
+    isPrinting=true;emit(`Mencetak ke ${e.name}...`);
+    try{
+      for(let i=0;i<data.length;i+=step)await(noRsp?char.writeValueWithoutResponse(data.slice(i,i+step)):char.writeValue(data.slice(i,i+step)));
+      emit(`Berhasil dicetak ke ${e.name}.`);
+    }catch(err){emit('Gagal mencetak.',err);throw err}finally{isPrinting=false}
+  };
+
+  const cetakTeksOtomatis=async(teks,chunkSize=32)=>{
+    if(!teks)return;
+    const e=M.get(aktifId);if(e)await matchSaved(e);
+    if(!M.get(aktifId)?.device)await tambah(aktifId);
+    await cetak('\x1b@'+String(teks)+'\r\n\r\n\r\n',chunkSize,1);
+  };
+
+  addEventListener('beforeunload',abortWatchers);
+  return{init,tambah,pilih,hapus,cetak,cetakTeksOtomatis,abortWatchers,getState:snap};
+})();
+
+const mkEl=(tag,attrs={},kids=[])=>{
+  const el=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs)){
+    if(k==='text')el.textContent=v;
+    else if(k==='dataset')Object.assign(el.dataset,v);
+    else if(v!==false&&v!=null)el.setAttribute(k,v===true?'':String(v));
+  }
+  for(const kd of kids)if(kd)el.appendChild(kd);
+  return el;
+};
+
+const generateNomorSurat=kodeJenis=>{
+  const tpl=(K.db.surat_template||[]).find(r=>S(cv(r,'surat_template','kode_jenis'),1)===S(kodeJenis,1));
+  const fmtNo=tpl?cv(tpl,'surat_template','format_nomor'):'470/{NO}/DS/{BLN}/{THN}';
+  const sameKind=(K.db.surat_layanan||[]).filter(r=>S(cv(r,'surat_layanan','kode_jenis'),1)===S(kodeJenis,1));
+  let maxNo=sameKind.length;
+  sameKind.forEach(r=>{const m=cv(r,'surat_layanan','no_surat').match(/\/(\d{1,4})\//);if(m)maxNo=Math.max(maxNo,+m[1])});
+  const nowDt=new Date();
+  return fmtNo.replace(/\{NO\}/gi,String(maxNo+1).padStart(3,'0')).replace(/\{BLN\}/gi,romawiBln(nowDt.getMonth()+1)).replace(/\{THN\}/gi,String(nowDt.getFullYear()));
+};
+
+const resolvePejabatByJabatan=jab=>{
+  const jLow=S(jab,1),ds=desa(),prs=(K.db.perangkat||[]).filter(r=>S(cv(r,'perangkat','status'),1)!=='nonaktif');
+  const pr=prs.find(r=>S(cv(r,'perangkat','jabatan'),1)===jLow)||(jLow&&prs.find(r=>S(cv(r,'perangkat','jabatan'),1).includes(jLow)));
+  if(pr)return{nama:cv(pr,'perangkat','nama'),jabatan:cv(pr,'perangkat','jabatan'),nip:cv(pr,'perangkat','nip_niap'),ttd:cv(pr,'perangkat','ttd_foto')};
+  if(/sekretaris|sekdes/i.test(jLow))return{nama:ds.sekdes,jabatan:jab||'Sekretaris Desa',nip:'',ttd:''};
+  return{nama:ds.kades,jabatan:jab||'Kepala Desa',nip:ds.nip_kades,ttd:ds.ttd_kades_foto};
+};
+
+const syncPejabatForm=(changedCol,val)=>{
+  const elJab=Q('[data-col="jabatan_ttd"]',D.fb),elTtd=Q('[data-col="penandatangan"]',D.fb);
+  if(!elJab||!elTtd)return;
+  if(changedCol==='jabatan_ttd'){const p=resolvePejabatByJabatan(val);if(p.nama)elTtd.value=p.nama}
+  else if(changedCol==='penandatangan'){
+    const pr=(K.db.perangkat||[]).find(r=>S(cv(r,'perangkat','nama'),1)===S(val,1));
+    if(pr&&cv(pr,'perangkat','jabatan'))elJab.value=cv(pr,'perangkat','jabatan');
+    else if(S(val,1)===S(desa().sekdes,1))elJab.value='Sekretaris Desa';
+    else if(S(val,1)===S(desa().kades,1))elJab.value='Kepala Desa';
+  }
+};
+
+const isiOtomatisSurat=(kodeJenis,silent=false)=>{
+  const tpl=(K.db.surat_template||[]).find(r=>S(cv(r,'surat_template','kode_jenis'),1)===S(kodeJenis,1));
+  if(!tpl){if(!silent)msg('Pilih kode jenis surat yang valid dari daftar templat.');return}
+  const elNo=Q('[data-col="no_surat"]',D.fb),elNm=Q('[data-col="nama_jenis"]',D.fb),elIsi=Q('[data-col="isi_surat"]',D.fb);
+  const elTtd=Q('[data-col="penandatangan"]',D.fb),elJab=Q('[data-col="jabatan_ttd"]',D.fb),ds=desa();
+  if(elNo&&!elNo.value)elNo.value=generateNomorSurat(kodeJenis);
+  if(elNm)elNm.value=cv(tpl,'surat_template','nama_jenis');
+  const jabVal=S(elJab?.value)||'Kepala Desa';
+  if(elJab&&!elJab.value)elJab.value=jabVal;
+  if(elTtd&&!elTtd.value)elTtd.value=resolvePejabatByJabatan(jabVal).nama||ds.kades;
+  if(elIsi){
+    elIsi.value=repTpl(cv(tpl,'surat_template','template_isi'),{
+      KEPERLUAN:S(Q('[data-col="keperluan"]',D.fb)?.value)||'[Isi Keperluan Pemohon]',
+      DATA_TAMBAHAN:S(Q('[data-col="data_tambahan"]',D.fb)?.value)||'-',
+      JABATAN_TTD:jabVal,NAMA_DESA:ds.nama.replace(/^PEMERINTAH\s+/i,''),KECAMATAN:ds.kec,KABUPATEN:ds.kab
+    });
+    hint(elIsi);
+  }
+  if(!silent)msg(`Templat "${cv(tpl,'surat_template','nama_jenis')}" dimuat. Syarat: ${cv(tpl,'surat_template','syarat_dokumen')||'-'}`);
+};
+
+const buildBiodataNode=nik=>{
+  const p=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(nik,1));
+  if(!p)return mkEl('p',{},[mkEl('i',{text:`(Data NIK ${nik||'-'} belum terdaftar di master penduduk)`})]);
+  const v=k=>cv(p,'penduduk',k);
+  const rows=[
+    ['Nama Lengkap',v('nama').toUpperCase(),1],
+    ['NIK / No. KK',`${v('nik')} / ${v('no_kk')||'-'}`,0],
+    ['Tempat, Tanggal Lahir',`${v('tempat_lahir')||'-'}, ${tglIndo(v('tgl_lahir'))}`,0],
+    ['Jenis Kelamin',S(v('jk'),1)==='p'?'Perempuan':'Laki-laki',0],
+    ['Agama',v('agama')||'-',0],
+    ['Status Perkawinan',v('status_kawin')||'-',0],
+    ['Pekerjaan',v('pekerjaan')||'-',0],
+    ['Alamat Domisili',`${v('dusun')} RT/RW ${v('rt_rw')}, ${desa().nama.replace(/^PEMERINTAH\s+/i,'')}`,0]
+  ];
+  return mkEl('table',{class:'tabel-biodata'},rows.map(([k,val,b])=>mkEl('tr',{},[mkEl('td',{text:k}),mkEl('td',{text:':'}),mkEl('td',{},[b?mkEl('b',{text:val}):document.createTextNode(val)])])));
+};
+
+const buildKeluargaNode=nikOrKk=>{
+  const p=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(nikOrKk,1)||S(cv(r,'penduduk','no_kk'),1)===S(nikOrKk,1));
+  const noKk=p?cv(p,'penduduk','no_kk'):nikOrKk;
+  const members=(K.db.penduduk||[]).filter(r=>noKk&&S(cv(r,'penduduk','no_kk'),1)===S(noKk,1));
+  if(!members.length)return mkEl('p',{},[mkEl('i',{text:`(Anggota Kartu Keluarga ${noKk||'-'} tidak ditemukan)`})]);
+  return mkEl('table',{class:'tabel-grid'},[
+    mkEl('tr',{},['No','NIK','Nama Lengkap','L/P','Tgl Lahir','SHDK'].map(h=>mkEl('th',{text:h}))),
+    ...members.map((m,i)=>mkEl('tr',{},[
+      mkEl('td',{style:'text-align:center',text:String(i+1)}),
+      mkEl('td',{text:cv(m,'penduduk','nik')}),
+      mkEl('td',{text:cv(m,'penduduk','nama')}),
+      mkEl('td',{style:'text-align:center',text:cv(m,'penduduk','jk')}),
+      mkEl('td',{text:tglIndo(cv(m,'penduduk','tgl_lahir'))}),
+      mkEl('td',{text:cv(m,'penduduk','shdk')})
+    ]))
+  ]);
+};
+
+const buildSinglePage=doc=>{
+  const{ds,noSurat,namaJenis,tgl,nik,isi,penandatangan,jabatanTtd,isAnKades,nipStr,verifyCode,qrPayload,ttdImg,isLaporan,denah}=doc;
+  const modeTtd=S(doc.modeTtd||'Goresan + QR',1),isQrOnly=modeTtd==='qr ttd';
+  const showQr=isQrOnly||modeTtd.includes('qr')||modeTtd.includes('keduanya');
+  const showGoresan=!isQrOnly&&(modeTtd.includes('goresan')||modeTtd.includes('keduanya'));
+
+  const kop=mkEl('div',{class:'kop-surat'},[
+    IMG_RE.test(ds.logo)?mkEl('img',{class:'kop-logo',src:ds.logo,alt:'Logo'}):mkEl('div',{class:'kop-logo',style:'border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:9pt;font-weight:bold'},[document.createTextNode('LOGO'),mkEl('br'),document.createTextNode('DESA')]),
+    mkEl('div',{class:'kop-teks'},[mkEl('h4',{text:`PEMERINTAH ${ds.kab}`}),mkEl('h4',{text:ds.kec}),mkEl('h3',{text:ds.nama}),mkEl('p',{text:ds.alamat})]),
+    mkEl('div',{style:'width:64px'})
+  ]);
+
+  const bodyEl=mkEl('div',{class:'isi-surat-body'});
+  if(isLaporan&&doc.tableData){
+    if(isi)bodyEl.appendChild(mkEl('p',{style:'margin-bottom:10px',text:isi}));
+    bodyEl.appendChild(mkEl('table',{class:'tabel-grid'},[
+      mkEl('tr',{},doc.tableData.headers.map(h=>mkEl('th',{text:h}))),
+      ...doc.tableData.rows.map(r=>mkEl('tr',{},r.map(c=>mkEl('td',{text:String(c??'-')}))))
+    ]));
+  }else{
+    isi.split(/(\[BIODATA_PEMOHON\]|\[DATA_KELUARGA\])/i).forEach(part=>{
+      if(/^\[BIODATA_PEMOHON\]$/i.test(part))bodyEl.appendChild(buildBiodataNode(nik));
+      else if(/^\[DATA_KELUARGA\]$/i.test(part))bodyEl.appendChild(buildKeluargaNode(nik));
+      else if(part)bodyEl.appendChild(document.createTextNode(part));
+    });
+  }
+  if(denah){
+    bodyEl.appendChild(mkEl('p',{style:'margin-top:12px;font-weight:bold;text-align:center',text:'SKETSA BATAS BIDANG TANAH'}));
+    bodyEl.appendChild(mkEl('div',{class:'denah-grid'},[
+      mkEl('div'),mkEl('div',{text:`UTARA:\n${denah.utara||'-'}`}),mkEl('div'),
+      mkEl('div',{text:`BARAT:\n${denah.barat||'-'}`}),mkEl('div',{class:'ctr',text:`BIDANG TANAH\n${denah.luas||'-'} m²`}),mkEl('div',{text:`TIMUR:\n${denah.timur||'-'}`}),
+      mkEl('div'),mkEl('div',{text:`SELATAN:\n${denah.selatan||'-'}`}),mkEl('div')
+    ]));
+  }
+
+  const qrUrl=`${location.origin}${location.pathname}#verifikasi/${encodeURIComponent(verifyCode)}`;
+  const qrSvg=showQr?QRGen.toSvg(qrPayload||qrUrl):null;
+  const isApproved=isLaporan||S(doc.status||'selesai',1)==='selesai';
+  const ttdSpaceKids=isApproved?(showGoresan&&IMG_RE.test(ttdImg)?[mkEl('img',{class:'ttd-img',src:ttdImg,alt:'TTD'})]:isQrOnly&&qrSvg?[qrSvg]:[]):[mkEl('span',{style:'font-size:9pt;color:#666;border:1px dashed #999;padding:4px 8px',text:'MENUNGGU APPROVAL TTD PEJABAT'})];
+  const ttd=mkEl('div',{class:'ttd-wrap',style:isQrOnly||!showQr?'justify-content:flex-end':'justify-content:space-between'},[
+    isApproved&&showQr&&!isQrOnly?mkEl('div',{class:'qr-verify'},[qrSvg]):null,
+    mkEl('div',{class:'ttd-box'},[
+      mkEl('p',{text:`${ds.nama.replace(/^PEMERINTAH\s+/i,'')}, ${tglIndo(tgl)}`}),
+      mkEl('p',{},isAnKades?[document.createTextNode('a.n. Kepala Desa'),mkEl('br'),document.createTextNode(jabatanTtd)]:[document.createTextNode(jabatanTtd)]),
+      mkEl('div',{class:'ttd-space',style:isQrOnly?'min-height:84px;margin:10px 0':''},ttdSpaceKids),
+      mkEl('p',{style:'text-decoration:underline;font-weight:bold',text:penandatangan}),
+      nipStr?mkEl('p',{style:'font-size:10pt',text:nipStr}):null
+    ])
+  ]);
+
+  return mkEl('div',{class:'a4-page'},[kop,mkEl('div',{class:'judul-surat'},[mkEl('h4',{text:namaJenis}),noSurat?mkEl('p',{text:`Nomor : ${noSurat}`}):null]),bodyEl,ttd]);
+};
+
+const renderSuratPaper=()=>{
+  D.sp.textContent='';
+  const docs=K.suratDocs?.length?K.suratDocs:(K.suratDoc?[K.suratDoc]:[]);
+  docs.forEach(d=>D.sp.appendChild(buildSinglePage(d)));
+};
+
+const findPejabatInfo=(namaPejabat,jabatanInput='')=>{
+  const ds=desa();
+  const pr=(K.db.perangkat||[]).find(r=>S(cv(r,'perangkat','nama'),1)===S(namaPejabat,1))||(jabatanInput?(K.db.perangkat||[]).find(r=>S(cv(r,'perangkat','jabatan'),1)===S(jabatanInput,1)):null);
+  const isKades=S(jabatanInput||cv(pr,'perangkat','jabatan'),1)==='kepala desa'||S(namaPejabat,1)===S(ds.kades,1);
+  const fPr=pr?cv(pr,'perangkat','ttd_foto'):'';
+  const rawNip=pr?cv(pr,'perangkat','nip_niap'):(isKades?ds.nip_kades:'');
+  return{ttdImg:IMG_RE.test(fPr)?fPr:(isKades&&IMG_RE.test(ds.ttd_kades_foto)?ds.ttd_kades_foto:''),nipStr:rawNip?(/^(nip|niap)/i.test(rawNip)?rawNip:`NIP/NIAP. ${rawNip}`):'',isKades};
+};
+
+const bukaDokumenSurat=async row=>{
+  const ds=desa(),v=k=>cv(row,'surat_layanan',k);
+  const noSurat=v('no_surat')||'-',namaJenis=v('nama_jenis')||'SURAT KETERANGAN',tgl=v('tanggal')||today(),nik=v('nik_pemohon'),status=v('status')||'proses';
+  const jabatanTtd=v('jabatan_ttd')||'Kepala Desa',penandatangan=v('penandatangan')||resolvePejabatByJabatan(jabatanTtd).nama||ds.kades;
+  const isi=repTpl(v('isi_surat'),{KEPERLUAN:v('keperluan')||'-',DATA_TAMBAHAN:v('data_tambahan')||'-',TANGGAL_INDO:tglIndo(tgl),JABATAN_TTD:jabatanTtd,NAMA_DESA:ds.nama.replace(/^PEMERINTAH\s+/i,''),KECAMATAN:ds.kec,KABUPATEN:ds.kab});
+  const pInfo=findPejabatInfo(penandatangan,jabatanTtd),verifyCode=v('tte_hash')||await signSuratRow(row);
+  const pdk=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(nik,1));
+  K.waInfo={hp:pdk?cv(pdk,'penduduk','hp'):'',teks:`*${ds.nama}*\nNomor: ${noSurat}\nPerihal: ${namaJenis}\nPemohon: ${v('nama_pemohon')||'-'} (NIK: ${nik||'-'})\nStatus: ${status.toUpperCase()}\nKode TTE: ${S(status,1)==='selesai'?verifyCode:'Menunggu Approval'}`};
+  K.suratDocs=null;
+  K.suratDoc={idSurat:v('idsurat'),status,ds,noSurat,namaJenis,tgl,nik,isi,penandatangan,jabatanTtd,modeTtd:v('mode_ttd')||'Goresan + QR',isAnKades:!pInfo.isKades&&!/kepala desa/i.test(jabatanTtd),nipStr:pInfo.nipStr,verifyCode,qrPayload:`${location.origin}${location.pathname}#verifikasi/${encodeURIComponent(verifyCode)}`,ttdImg:pInfo.ttdImg};
+  const W2=32,pad=s=>{const t=S(s).slice(0,W2);return' '.repeat((W2-t.length)>>1)+t};
+  K.raw=[pad(ds.nama),pad('RESI PELAYANAN SURAT (TTE)'),'='.repeat(W2),`No Surat: ${noSurat}`,`Jenis   : ${namaJenis}`,`Tanggal : ${tgl}`,`Pemohon : ${v('nama_pemohon')||'-'}`,`NIK     : ${nik||'-'}`,`Pejabat : ${penandatangan}`,`Status  : ${status.toUpperCase()}`,'-'.repeat(W2),`TTE Hash: ${S(status,1)==='selesai'?verifyCode:'MENUNGGU APPROVAL'}`,pad('Pindai QR pada surat untuk'),pad('verifikasi keaslian dokumen')].join('\n');
+  K.notaMode='surat';go('nota');
+};
+
+const bukaKuitansi=(sh,row)=>{
+  const ds=desa(),isPbb=sh==='pajak_pbb';
+  const nik=cv(row,sh,isPbb?'nik_wp':'nik_penerima'),nama=cv(row,sh,isPbb?'nama_wp':'nama_penerima'),dus=cv(row,sh,'dusun');
+  const nom=N(cv(row,sh,isPbb?'ketetapan_pbb':'nominal')),tgl=cv(row,sh,isPbb?'tgl_bayar':'tgl_salur')||today();
+  const refNo=isPbb?`NOP ${cv(row,sh,'nop')} (Thn ${cv(row,sh,'tahun')})`:`${cv(row,sh,'program_bantuan')} (Thn ${cv(row,sh,'tahun')})`;
+  const st=cv(row,sh,isPbb?'status_bayar':'status_salur').toUpperCase()||'SAH';
+  const pdk=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(nik,1));
+  K.waInfo={hp:pdk?cv(pdk,'penduduk','hp'):'',teks:`*${ds.nama}*\n${isPbb?'BUKTI LUNAS PBB-P2':'TANDA TERIMA BANSOS'}\nNama: ${nama} (${nik})\nObjek: ${refNo}\nNominal: Rp ${fmt(nom)}\nStatus: ${st}\nTanggal: ${tglIndo(tgl)}`};
+  K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`KWT/${row[0]||gid('KWT')}`,namaJenis:isPbb?'TANDA BUKTI PELUNASAN PAJAK PBB-P2':'TANDA TERIMA PENYALURAN BANTUAN SOSIAL',tgl,nik,isi:`Telah diterima / disalurkan dana dengan rincian transaksi resmi berikut:\n\n• Nama Warga / Wajib Pajak : ${nama} (NIK: ${nik||'-'})\n• Wilayah / Dusun          : ${dus||'-'}\n• Rincian Program / Objek  : ${refNo}\n• Nominal Transaksi        : Rp ${fmt(nom)},-\n• Status Transaksi         : ${st}\n• Petugas / Kolektor       : ${cv(row,sh,isPbb?'kolektor':'keterangan')||K.u}\n\nBukti ini sah dan tercatat dalam sistem administrasi ${ds.nama}.`,penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`KWT-${row[0]||nik}`,ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\n${isPbb?'BUKTI BAYAR PBB-P2':'TANDA TERIMA BANSOS'}\n================================\nNama   : ${nama}\nNIK    : ${nik||'-'}\nRincian: ${refNo}\nNominal: Rp ${fmt(nom)}\nTanggal: ${tgl}\nStatus : ${st}`;
+  K.notaMode='surat';go('nota');
+};
+
+const bukaDisposisi=row=>{
+  const ds=desa(),v=k=>cv(row,'surat_agenda',k);
+  K.waInfo=null;K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`DISP/${v('no_agenda')||row[0]}`,namaJenis:'LEMBAR DISPOSISI SURAT MASUK',tgl:v('tgl_terima_kirim')||today(),nik:'',isi:`Rincian Surat Masuk & Instruksi Disposisi Pimpinan:\n\n• Surat Dari            : ${v('pengirim_tujuan')||'-'}\n• Nomor & Tgl Surat     : ${v('no_surat')||'-'} (${tglIndo(v('tgl_surat'))})\n• Diterima Tanggal      : ${tglIndo(v('tgl_terima_kirim'))}\n• Perihal               : ${v('perihal')||'-'}\n• Diteruskan Kepada     : [ ] Sekdes  [ ] Kaur Umum  [ ] Kaur Keuangan  [ ] Kasi Pem  [ ] Kasi Kesra  [ ] Kasi Pelayanan\n• Isi Disposisi         : ${v('disposisi')||'-'}`,penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`DISP-${row[0]}`,ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\nLEMBAR DISPOSISI\nNo Agenda: ${v('no_agenda')}\nAsal: ${v('pengirim_tujuan')}\nPerihal: ${v('perihal')}`;
+  K.notaMode='surat';go('nota');
+};
+
+const bukaSketsaTanah=row=>{
+  const ds=desa(),v=k=>cv(row,'pertanahan',k);
+  K.waInfo=null;K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`TNH/${v('no_persil')||row[0]}`,namaJenis:'SURAT KETERANGAN & SKETSA BATAS BIDANG TANAH',tgl:today(),nik:v('nik_pemilik'),isi:`Menerangkan kepemilikan dan penguasaan fisik bidang tanah pada ${ds.nama}:\n\n• Nama Pemilik          : ${v('nama_pemilik')} (NIK: ${v('nik_pemilik')||'-'})\n• No. Persil / Kohir C  : ${v('no_persil')||'-'} / ${v('no_kohir_c')||'-'}\n• Letak Wilayah         : ${v('dusun')||'-'}\n• Jenis & Luas Tanah    : ${v('jenis_tanah')||'-'} — ${fmt(v('luas_m2'))} m²\n• Status Alas Hak       : ${v('status_hak')||'-'}\n• Koordinat GPS         : ${v('koordinat')||'-'}`,denah:{utara:v('batas_utara'),timur:v('batas_timur'),selatan:v('batas_selatan'),barat:v('batas_barat'),luas:fmt(v('luas_m2'))},penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`TNH-${row[0]}`,ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\nKETERANGAN TANAH\nPersil: ${v('no_persil')}\nPemilik: ${v('nama_pemilik')}\nLuas: ${v('luas_m2')} m2`;
+  K.notaMode='surat';go('nota');
+};
+
+const bukaMonografiDesa=()=>{
+  const ds=desa(),st=stats(),nowYr=new Date().getFullYear();
+  const umur={Balita_0_5:0,Sekolah_6_17:0,Produktif_18_59:0,Lansia_60_Plus:0},didik=new Map(),kerja=new Map();
+  (K.db.penduduk||[]).forEach(r=>{
+    if(!okLoc(cv(r,'penduduk','dusun')))return;
+    const sp=S(cv(r,'penduduk','status_penduduk'),1);if(sp==='meninggal'||sp==='pindah')return;
+    const tl=cv(r,'penduduk','tgl_lahir'),age=tl&&/^\d{4}/.test(tl)?Math.max(0,nowYr-+tl.slice(0,4)):25;
+    if(age<=5)umur.Balita_0_5++;else if(age<=17)umur.Sekolah_6_17++;else if(age<=59)umur.Produktif_18_59++;else umur.Lansia_60_Plus++;
+    const pd=cv(r,'penduduk','pendidikan')||'Tidak Tercatat',pk=cv(r,'penduduk','pekerjaan')||'Tidak Tercatat';
+    didik.set(pd,(didik.get(pd)||0)+1);kerja.set(pk,(kerja.get(pk)||0)+1);
+  });
+  const rows=[
+    ['A. DEMOGRAFI UMUM','Jumlah Penduduk Aktif',`${fmt(st.jmlPdk)} Jiwa (${fmt(st.lk)} L / ${fmt(st.pr)} P)`],
+    ['A. DEMOGRAFI UMUM','Jumlah Kepala Keluarga',`${fmt(st.jmlKk)} KK`],
+    ['A. DEMOGRAFI UMUM','Penyandang Disabilitas',`${fmt(st.dis)} Jiwa`],
+    ['B. KELOMPOK USIA','Balita (0 - 5 Tahun)',`${fmt(umur.Balita_0_5)} Jiwa`],
+    ['B. KELOMPOK USIA','Usia Sekolah (6 - 17 Tahun)',`${fmt(umur.Sekolah_6_17)} Jiwa`],
+    ['B. KELOMPOK USIA','Usia Produktif (18 - 59 Tahun)',`${fmt(umur.Produktif_18_59)} Jiwa`],
+    ['B. KELOMPOK USIA','Lansia (60+ Tahun)',`${fmt(umur.Lansia_60_Plus)} Jiwa`],
+    ...[...didik.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>['C. TINGKAT PENDIDIKAN',k,`${fmt(v)} Jiwa`]),
+    ...[...kerja.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>['D. MATA PENCAHARIAN',k,`${fmt(v)} Jiwa`]),
+    ['E. KEUANGAN & ASET','Realisasi APBDes (Masuk / Keluar)',`Rp ${fmt(st.apbMasuk)} / Rp ${fmt(st.apbKeluar)}`],
+    ['E. KEUANGAN & ASET','Realisasi Pajak PBB-P2',`Rp ${fmt(st.pbbLunas)} dari Rp ${fmt(st.pbbTotal)}`],
+    ['E. KEUANGAN & ASET','Total Nilai Inventaris Aset Desa',`Rp ${fmt(st.asetNilai)}`]
+  ];
+  K.waInfo=null;K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`MONO/${romawiBln(new Date().getMonth()+1)}/${nowYr}`,namaJenis:'LAPORAN MONOGRAFI & STATISTIK DEMOGRAFI DESA',tgl:today(),nik:'',isi:`Ikhtisar data monografi kependudukan, sosial, dan keuangan ${ds.nama} wilayah ${K.df.dusun||'Seluruh Dusun'} per ${tglIndo(today())}:`,tableData:{headers:['Kategori','Indikator Monografi','Capaian / Jumlah'],rows},penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`MONO-${nowYr}`,ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\nMONOGRAFI DESA (${today()})\n================================\nPenduduk: ${fmt(st.jmlPdk)} Jiwa (${fmt(st.jmlKk)} KK)\nBalita  : ${fmt(umur.Balita_0_5)} | Sekolah: ${fmt(umur.Sekolah_6_17)}\nProduktif: ${fmt(umur.Produktif_18_59)} | Lansia: ${fmt(umur.Lansia_60_Plus)}`;
+  K.notaMode='surat';go('nota');
+};
+
+const bukaBiodataPenduduk=row=>{
+  const ds=desa(),nik=cv(row,'penduduk','nik'),noKk=cv(row,'penduduk','no_kk'),nama=cv(row,'penduduk','nama');
+  K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`REG-NIK/${nik||'-'}`,namaJenis:'KUTIPAN BIODATA PENDUDUK & ANGGOTA KELUARGA',tgl:today(),nik,isi:`Kutipan database kependudukan ${ds.nama} untuk penduduk atas nama ${nama} (NIK: ${nik}, No. KK: ${noKk||'-'}):\n\n[BIODATA_PEMOHON]\n\nSusunan Anggota dalam Satu Kartu Keluarga (No. KK: ${noKk||'-'}):\n[DATA_KELUARGA]`,penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:nik||gid('BIO'),ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\nKUTIPAN BIODATA PENDUDUK\n================================\nNama  : ${nama}\nNIK   : ${nik}\nNo KK : ${noKk||'-'}\nDusun : ${cv(row,'penduduk','dusun')}\nStatus: ${cv(row,'penduduk','status_penduduk')||'Tetap'}`;
+  K.notaMode='surat';go('nota');
+};
+
+const bukaLaporanTabel=()=>{
+  const ds=desa(),sh=K.cur,cs=COLS[sh]||[],eff=(VIS[sh]||cs).map(c=>ci(sh,c)).filter(i=>i!==-1);
+  let saldoBku=0;
+  const rows=matched(sh).map((idx,no)=>{
+    const r=K.db[sh][idx]||[];
+    const base=[String(no+1),...eff.map(i=>r[i]??'-')];
+    if(sh==='apbdes'){saldoBku+=N(cv(r,'apbdes','realisasi_masuk'))-N(cv(r,'apbdes','realisasi_keluar'));base.push('Rp '+fmt(saldoBku))}
+    return base;
+  });
+  if(!rows.length)return msg('Tidak ada data pada tabel untuk dicetak.');
+  const headers=['No',...eff.map(i=>cs[i].replace(/_/g,' ').toUpperCase())];
+  if(sh==='apbdes')headers.push('SALDO BKU');
+  K.suratDocs=null;
+  K.suratDoc={isLaporan:1,ds,noSurat:`LAP/${sh.toUpperCase()}/${romawiBln(new Date().getMonth()+1)}/${new Date().getFullYear()}`,namaJenis:`LAPORAN REKAPITULASI ${sh.replace(/_/g,' ').toUpperCase()}`,tgl:today(),nik:'',isi:`Rekapitulasi data ${sh.replace(/_/g,' ')} wilayah ${K.df.dusun||'Semua Dusun'} ${K.df.tps?`(${K.df.tps})`:''} per ${tglIndo(today())} (Total: ${rows.length} baris):`,tableData:{headers,rows},penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`LAP-${sh.toUpperCase()}-${rows.length}`,ttdImg:ds.ttd_kades_foto};
+  K.raw=`${ds.nama}\nLAPORAN ${sh.toUpperCase()}\n================================\nTanggal: ${today()}\nJumlah : ${rows.length} baris`;
+  K.notaMode='surat';go('nota');
+};
+
+const showBuktiPilih=r=>{
+  const ds=desa();
+  K.suratDoc=null;K.suratDocs=null;
+  K.raw=`${ds.nama}\nBUKTI HAK PILIH PILKADES\n================================\nNama  : ${cv(r,'penduduk','nama')}\nNIK   : ${cv(r,'penduduk','nik')}\nDusun : ${cv(r,'penduduk','dusun')||'-'}\nTPS   : ${cv(r,'penduduk','tps_pilkades')||'-'}\nWaktu : ${cv(r,'penduduk','jam_hadir')||nowTime()}\nStatus: SAH TERCATAT`;
+  K.notaMode='resi';go('nota');
+};
+
+const masukBilikPilkades=uOrNik=>{
+  const pList=(K.db.penduduk=K.db.penduduk||[]);
+  const ur=uObj(),targetNik=ur?cv(ur,'users','nik'):uOrNik;
+  let idx=pList.findIndex(r=>S(cv(r,'penduduk','nik'),1)===S(targetNik,1)||S(cv(r,'penduduk','nik'),1)===S(uOrNik,1));
+  if(idx===-1){
+    const r=new Array(COLS.penduduk.length).fill('');
+    r[0]=targetNik||uOrNik;r[2]=ur?cv(ur,'users','nama'):uOrNik;r[13]=ur?cv(ur,'users','dusun'):'Dusun Cibagolo';r[17]='Tetap';r[18]=(ur&&cv(ur,'users','tps'))||'TPS-01';r[19]='belum';
+    pList.push(r);save(r,'penduduk',2);persist();idx=pList.length-1;
+  }
+  const row=pList[idx];
+  if(S(cv(row,'penduduk','status_pilih'),1)==='sudah')return showBuktiPilih(row);
+  K.bilikIdx=idx;go('bilik');
+};
+
+const cetakBeritaAcaraPilkades=()=>{
+  const ds=desa(),st=stats(),W2=32,pad=s=>{const t=S(s).slice(0,W2);return' '.repeat((W2-t.length)>>1)+t},lr=(l,r)=>l+' '.repeat(Math.max(1,W2-l.length-String(r).length))+r;
+  K.suratDoc=null;K.suratDocs=null;
+  K.raw=[pad(ds.nama),pad('PANITIA PEMILIHAN KEPALA DESA'),pad('BERITA ACARA & REKAP C1 KWK'),'='.repeat(W2),lr('Tanggal',today()),lr('Waktu',nowTime()),lr('Wilayah',K.df.tps||K.df.dusun||'SEMUA TPS'),'-'.repeat(W2),'I. DATA PEMILIH (DPT)',lr('Total DPT',fmt(st.dpt)),lr('Sudah Memilih',fmt(st.sdh)),lr('Belum Memilih',fmt(st.blm)),lr('Partisipasi',st.part+'%'),'-'.repeat(W2),'II. PEROLEHAN SUARA CALON',...st.calon.flatMap(c=>{const v=st.vm.get(S(cv(c,'pilkades_calon','idcalon')||c[0],1))||0,p=st.totSuara?((v/st.totSuara)*100).toFixed(1):'0.0';return[`No.${cv(c,'pilkades_calon','nourut')} ${cv(c,'pilkades_calon','nama').slice(0,26)}`,lr(` (${p}%)`,`${fmt(v)} suara`)]}),lr(`Golput/Batal (${st.golputPct}%)`,`${fmt(st.batal)} suara`),'-'.repeat(W2),lr('Suara Sah',fmt(st.sah)),lr('Tidak Sah',fmt(st.batal)),lr('Total Suara',fmt(st.totSuara)),'='.repeat(W2),pad(`( ${ds.kades} )`)].join('\n');
+  K.notaMode='resi';go('nota');
+};
+
+let regMode=0,closingNota=0,scStr=null,scTmr=null,_popNav=0,scanMode='default';
+const navStack=[];
+const snapNav=()=>({v:K.v,cur:K.cur,idx:K.idx,slice:K.slice,grid:K.grid,pickBilik:K.pickBilik,bilikIdx:K.bilikIdx,regMode});
+const sameNav=(a,b)=>a&&b&&a.v===b.v&&a.cur===b.cur&&a.idx===b.idx&&a.slice===b.slice&&a.pickBilik===b.pickBilik&&a.regMode===b.regMode;
+const pushNav=prev=>{if(prev&&!sameNav(prev,snapNav())&&!sameNav(prev,navStack[navStack.length-1]))navStack.push(prev)};
+
+const fitBtn=b=>{
+  if(!b?.isConnected||!b.offsetParent)return;
+  const w=b.clientWidth,h=b.clientHeight;if(w<8||h<8)return;
+  const isHdr=b.parentElement===D.h,key=`${w}x${h}:${b.textContent}`;if(b._fk===key)return;b._fk=key;
+  const max=isHdr?Math.min(22,Math.max(12,Math.floor(Math.min(w,h)*0.58))):Math.min(14,Math.max(10,Math.floor(h*0.33)));
+  let lo=6.5,hi=max;b.style.fontSize=hi+'px';
+  if(b.scrollWidth<=w+1&&b.scrollHeight<=h+1)return;
+  for(let i=0;i<7;i++){const mid=(lo+hi)/2;b.style.fontSize=mid+'px';(b.scrollWidth<=w+1&&b.scrollHeight<=h+1)?(lo=mid):(hi=mid)}
+  b.style.fontSize=Math.floor(lo*10)/10+'px';
+};
+const fitBtns=(p=document)=>p.querySelectorAll('button').forEach(fitBtn);
+const _btnRo=new ResizeObserver(es=>{for(const e of es)e.target.isConnected?fitBtn(e.target):_btnRo.unobserve(e.target)});
+const _btnMo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.removedNodes)if(n.nodeType===1)(n.tagName==='BUTTON'?[n]:[...n.querySelectorAll('button')]).forEach(b=>_btnRo.unobserve(b));for(const n of m.addedNodes)if(n.nodeType===1)(n.tagName==='BUTTON'?[n]:[...n.querySelectorAll('button')]).forEach(b=>{_btnRo.observe(b);fitBtn(b)})}});
+
+const spaRoute=()=>!K.u?(regMode?'#daftar':K.v==='verif'?'#verifikasi':'#masuk'):K.idx!==null?`#form/${encodeURIComponent(K.cur)}/${K.idx}`:(K.v==='list'||K.v==='edit')?`#${K.v}/${encodeURIComponent(K.cur)}`:`#${K.v||'dash'}`;
+const syncSpaUrl=(replace=0)=>{const h=spaRoute(),st={...snapNav(),stack:navStack.slice(-20)};try{replace||location.hash===h?history.replaceState(st,'',h):history.pushState(st,'',h)}catch{}};
+const applySpaHash=()=>{
+  const raw=location.hash.replace(/^#\/?/,'').split('/'),seg=S(raw[0],1);
+  if(seg==='verifikasi'&&raw[1]){K.verifInput=decodeURIComponent(raw.slice(1).join('/'));K.v='verif';K.idx=null;return}
+  if(!K.u){regMode=seg==='daftar'?1:0;K.v=seg==='verifikasi'?'verif':'dash';return}
+  if(seg==='form'&&raw[1]){
+    const sh=decodeURIComponent(raw[1]);
+    if(SHS.includes(sh)){K.cur=sh;const n=Number(raw[2]);K.v='form';K.idx=Number.isInteger(n)&&n>=-1&&(n===-1||K.db[sh]?.[n])?n:null;if(K.idx===null)K.v='list'}
+  }else if((seg==='list'||seg==='edit')&&raw[1]){
+    const sh=decodeURIComponent(raw[1]);if(SHS.includes(sh)){K.cur=sh;K.v=seg;K.idx=null}
+  }else if(['dash','menu','nota','warga_home','verif','pilkades','bilik'].includes(seg)){
+    if((seg==='nota'&&!K.raw)||(seg==='bilik'&&K.bilikIdx===null))K.v='dash';
+    else{K.v=seg;K.idx=null}
+  }
+};
+
+const msg=t=>{D.msg.hidden=!t;D.msg.textContent=t||''};
+const go=(v,idx=null,rep=0)=>{
+  const prev=snapNav();
+  resetAcDom();
+  if(D.q.value.trim()){D.q.value='';K.page=1}
+  if(v!=='list')K.pickBilik=0;
+  K.v=v;K.idx=idx;K.conf=null;
+  if(!_popNav){if(!rep)pushNav(prev);syncSpaUrl(rep)}
+  render();
+};
+const askConf=(k,t,r=0)=>{if(K.conf===k)return 1;K.conf=k;r?render():msg(t);return 0};
+
+const uObj=()=>K.u?K.db.users?.find(r=>S(r[0],1)===S(K.u,1)||S(cv(r,'users','nik'),1)===S(K.u,1)):null;
+const role=()=>{if(!K.u)return'';const r=uObj();return r?S(cv(r,'users','role')||'warga',1):'admin'};
+const uDusun=()=>{const r=uObj();return r?S(cv(r,'users','dusun'),1):''};
+const uTps=()=>{const r=uObj();return r?S(cv(r,'users','tps'),1):''};
+const isAdm=(rl=role())=>['admin','sekdes','kades'].includes(rl);
+const canApproveTtd=(jabatanTtd='')=>{
+  const rl=role();if(!K.u||rl==='warga')return 0;
+  if(rl==='admin'||rl==='kades')return 1;
+  const u=uObj()||[],uJab=S(cv(u,'users','jabatan'),1),uNm=S(cv(u,'users','nama'),1),jLow=S(jabatanTtd,1);
+  if(rl==='sekdes'&&(!jLow||/sekretaris|sekdes/i.test(jLow)))return 1;
+  if(uJab&&jLow&&uJab.includes(jLow))return 1;
+  const pTarget=resolvePejabatByJabatan(jabatanTtd);
+  return!!(uNm&&pTarget.nama&&S(pTarget.nama,1)===uNm);
+};
+const okLoc=(d,t)=>{const fd=S(K.df.dusun,1),ft=S(K.df.tps,1);return(!fd||S(d,1).includes(fd))&&(!ft||S(t,1)===ft)};
+const visRow=(r,sh=K.cur)=>{
+  const rl=role();
+  if(rl==='warga'){
+    const uNik=S(cv(uObj(),'users','nik'),1);if(!uNik)return 0;
+    const nc=ci(sh,'nik_pemohon')!==-1?ci(sh,'nik_pemohon'):ci(sh,'nik_pelapor')!==-1?ci(sh,'nik_pelapor'):ci(sh,'nik');
+    return nc!==-1&&S(r[nc],1)===uNik;
+  }
+  if(rl==='kpps'){
+    const ut=uTps();
+    if(ut){const tc=ci(sh,'tps')!==-1?ci(sh,'tps'):ci(sh,'kode_tps')!==-1?ci(sh,'kode_tps'):ci(sh,'tps_pilkades');if(tc!==-1&&r[tc]&&S(r[tc],1)!==ut)return 0}
+    return 1;
+  }
+  if(isAdm(rl)||rl==='kaur_pelayanan')return 1;
+  const ud=uDusun();if(!ud)return 1;
+  const dc=ci(sh,'dusun')!==-1?ci(sh,'dusun'):ci(sh,'lokasi_dusun');
+  return dc===-1||!r[dc]||S(r[dc],1)===ud;
+};
+const roleRow=(rl=role())=>K.db.roles?.find(r=>S(cv(r,'roles','role')||r[0],1)===rl);
+
+const rolePrinterRows=()=>{const rl=role();return(K.db.printer||[]).filter(r=>!cv(r,'printer','role')||S(cv(r,'printer','role'),1)===rl)};
+const savePrinterRow=(id,name,aktif=true)=>{
+  if(!id)return;
+  if(!SHS.includes('printer'))SHS.push('printer');
+  const rl=role()||'admin',ai=ci('printer','aktif'),rows=(K.db.printer=K.db.printer||[]);
+  if(aktif&&ai>-1)rows.forEach(r=>{if(S(cv(r,'printer','role'),1)===rl&&S(r[0],1)!==S(id,1)&&S(r[ai],1)==='ya'){r[ai]='';save(r,'printer',1)}});
+  const i=rows.findIndex(r=>S(r[0],1)===S(id,1)),old=i>=0?rows[i]:[];
+  const row=(COLS.printer||[]).map((c,idx)=>({idprinter:id,nama:name||old[idx]||id,role:old[idx]||rl,aktif:aktif?'ya':''}[c]??old[idx]??''));
+  rows[i>=0?i:rows.length]=row;
+  save(row,'printer',i>=0?1:2);persist();
+};
+const syncPrinterRows=()=>PrinterBLE.init(
+  st=>{if(K.v==='nota'||(K.cur==='printer'&&K.v==='list')){render();if(st.status)msg(st.status)}},
+  rolePrinterRows().map(r=>({id:cv(r,'printer','idprinter')||r[0]||'',name:cv(r,'printer','nama')||'',aktif:S(cv(r,'printer','aktif'),1)==='ya'}))
+).catch(()=>{});
+
+const can=(k,s=K.cur)=>{
+  const key=S(k,1);if(!SHS.includes(key)&&!['add','del','edit','imp','clear'].includes(key))return 1;
+  if(!K.u)return 0;const rl=role();if(rl==='admin')return 1;
+  if(rl==='warga')return['surat_layanan','pengaduan','add'].includes(key);
+  const h=S(cv(roleRow(rl),'roles','hide'),1);if(!h)return 1;
+  const l=h.split(',').map(x=>S(x,1)),sh=S(s,1);
+  return!(l.includes('all')||l.includes('*')||l.includes(key)||(s&&(l.includes(`${sh}.${key}`)||l.includes(sh))));
+};
+
+const validRow=(row,sh=K.cur)=>{
+  const rules=S(cv(roleRow(),'roles','validasi'));if(!rules)return'';
+  for(const part of rules.split(',')){
+    const[target,rule]=part.trim().split(':');if(!rule)continue;
+    const[tSh,col]=target.includes('.')?target.split('.'):[sh,target];
+    if(S(tSh,1)!==S(sh,1))continue;
+    const val=cv(row,sh,col);
+    if(rule==='req'&&!S(val))return`${col} wajib diisi`;
+    if(rule.startsWith('min')&&N(val)<N(rule.slice(3)))return`${col} min ${rule.slice(3)}`;
+  }
+  return'';
+};
+
+const addBtn=(a,txt,sh=K.cur,ex='',p=D.ft)=>{
+  if(!can(a,sh))return;
+  const bs=[...p.children].filter(e=>e.tagName==='BUTTON'),sel=Q('select[data-a="enum"]',p),isCam=ex.includes('data-cam="1"'),isPri=ex.includes('data-primary="1"');
+  if(bs.length<4&&!sel){const d={a};if(isCam)d.cam='1';if(isPri)d.primary='1';return p.appendChild(mkEl('button',{type:'button',text:txt,dataset:d}))}
+  const mkOpt=(actVal,label,cam)=>mkEl('option',{value:actVal,text:label,dataset:cam?{cam:'1'}:{}});
+  if(sel)return sel.appendChild(mkOpt(a,txt,isCam));
+  const b4=bs[3],m4=b4.dataset.cam==='1';b4.remove();
+  p.appendChild(mkEl('select',{dataset:{a:'enum'}},[mkEl('option',{value:'',disabled:true,selected:true,text:'Lainnya'}),mkOpt(b4.dataset.a,b4.textContent,m4),mkOpt(a,txt,isCam)]));
+};
+
+const lblText=c=>c.replace(/_/g,' ').toUpperCase();
+const inpBox=(tag,attrs,val='')=>mkEl('div',{class:'fld-wrap'},[mkEl(tag,tag==='textarea'?{...attrs,text:val}:attrs),mkEl('div')]);
+const pwBox=attrs=>mkEl('div',{class:'fld-wrap'},[mkEl('div',{class:'pw-w'},[mkEl('input',{type:'password',...attrs}),mkEl('button',{type:'button','aria-label':'Lihat',text:'👁',dataset:{a:'tpw'}})]),mkEl('div')]);
+const readForm=cs=>{const row=new Array(cs.length).fill('');QA('[data-col]').forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});return row};
+
+const hint=(inp,txt)=>{
+  if(!inp)return;
+  const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;
+  if(b?.tagName==='DIV'){
+    b.textContent='';
+    if(txt!==undefined)b.textContent=txt;
+    else if(!/nik|no_kk|nip|nop/i.test(c)&&v&&(PIC_RE.test(c)||IMG_RE.test(v))){const im=mkEl('img',{src:v,width:'160'});im.onerror=()=>im.remove();b.appendChild(im)}
+  }
+};
+
+const buildSigPadBox=colName=>{
+  const cvs=mkEl('canvas',{width:'340',height:'120'});
+  const ctx=cvs.getContext('2d');
+  ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#000';
+  let draw=false;
+  const pos=e=>{const r=cvs.getBoundingClientRect(),t=e.touches?.[0]||e;return[(t.clientX-r.left)*(cvs.width/r.width),(t.clientY-r.top)*(cvs.height/r.height)]};
+  const start=e=>{draw=true;const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};
+  const move=e=>{if(!draw)return;e.preventDefault();const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};
+  const end=()=>{if(!draw)return;draw=false;const ti=Q(`[data-col="${colName}"]`,D.fb);if(ti){ti.value=cvs.toDataURL('image/png');hint(ti)}};
+  cvs.addEventListener('pointerdown',start);cvs.addEventListener('pointermove',move);addEventListener('pointerup',end,{once:false});
+  const btnClr=mkEl('button',{type:'button',text:'Hapus Goresan TTD'});
+  btnClr.onclick=()=>{ctx.clearRect(0,0,cvs.width,cvs.height);const ti=Q(`[data-col="${colName}"]`,D.fb);if(ti){ti.value='';hint(ti)}};
+  return mkEl('div',{class:'sig-pad-box'},[cvs,btnClr]);
+};
+
+const parseQrPayload=raw=>{
+  const s=S(raw);
+  const hashMatch=s.match(/#verifikasi\/([^&\s]+)/i);
+  if(hashMatch)return{hash:decodeURIComponent(hashMatch[1]),no_surat:decodeURIComponent(hashMatch[1])};
+  if(s.startsWith('SIDESA|')){const[,kd,no,nik,hash]=s.split('|');return{kode_desa:kd,no_surat:no,nik,hash}}
+  return{hash:s,no_surat:s};
+};
+
+const stopScan=()=>{clearInterval(scTmr);scTmr=null;scStr?.getTracks().forEach(t=>t.stop());scStr=null;D.sv.srcObject=null;D.sb.hidden=1;scanMode='default'};
+const startScan=(mode='default')=>{
+  if(scStr)return stopScan();
+  if(!('BarcodeDetector' in window))return msg('Kamera pemindai QR tidak didukung browser ini.');
+  scanMode=mode;
+  const det=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13']});
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{
+    scStr=s;D.sv.srcObject=s;D.sv.play();D.sb.hidden=0;
+    scTmr=setInterval(async()=>{try{const cs=await det.detect(D.sv);if(cs?.length){
+      const raw=S(cs[0].rawValue),curMode=scanMode;stopScan();
+      if(curMode==='presensi'){
+        const p=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(raw,1));
+        const pRow=COLS.presensi.map(c=>({idpresensi:gid('PRS-'),tanggal:today(),nama_kegiatan:S(D.q.value)||'Rapat / Kegiatan Desa',nik:p?cv(p,'penduduk','nik'):raw,nama:p?cv(p,'penduduk','nama'):'Peserta Scan QR',jabatan_unsur:p?cv(p,'penduduk','dusun'):'Warga',jam_hadir:nowTime(),keterangan:'Hadir via Scan QR'}[c]||''));
+        (K.db.presensi=K.db.presensi||[]).push(pRow);save(pRow,'presensi',2);persist();msg(`Presensi tercatat: ${pRow[4]}`);return render();
+      }
+      if(raw.includes('#verifikasi/')||raw.startsWith('SIDESA|')||K.v==='verif'||!K.u){
+        const p=parseQrPayload(raw);K.verifInput=p.hash||p.no_surat||raw;
+        return go('verif');
+      }
+      const di=(K.db.penduduk||[]).findIndex(r=>S(cv(r,'penduduk','nik'),1)===S(raw,1));
+      if(di!==-1){
+        if(K.v==='pilkades'||K.pickBilik){
+          const ur=K.db.penduduk[di];
+          if(S(cv(ur,'penduduk','status_pilih'),1)==='sudah')return showBuktiPilih(ur);
+          K.bilikIdx=di;return go('bilik');
+        }
+        const prev=snapNav();K.cur='penduduk';pushNav(prev);go('form',di,1);
+      }else{D.q.value=raw;K.page=1;render()}
+    }}catch{}},250);
+  }).catch(()=>msg('Izin kamera ditolak'));
+};
+
+const matched=(sh=K.cur)=>{
+  const rows=K.db[sh]||[],qw=S(D.q.value,1).split(/\s+/).filter(Boolean),res=[];
+  rows.forEach((r,i)=>{
+    if(!visRow(r,sh)||!okLoc(cv(r,sh,'dusun')||cv(r,sh,'lokasi_dusun'),cv(r,sh,'tps')||cv(r,sh,'kode_tps')||cv(r,sh,'tps_pilkades')))return;
+    if(K.slice&&sh==='penduduk'){
+      const jk=S(cv(r,'penduduk','jk'),1),ds=S(cv(r,'penduduk','disabilitas'),1),st=S(cv(r,'penduduk','status_penduduk'),1),sp=S(cv(r,'penduduk','status_pilih'),1),tp=S(cv(r,'penduduk','tps_pilkades'),1);
+      if((K.slice==='laki'&&jk!=='l')||(K.slice==='perempuan'&&jk!=='p')||(K.slice==='disabilitas'&&(!ds||ds==='tidak'))||(K.slice==='tetap'&&st&&st!=='tetap'))return;
+      if(K.slice==='dpt'&&(!tp||(st&&st!=='tetap')))return;
+      if(K.slice==='sudah'&&(!tp||sp!=='sudah'))return;
+      if(K.slice==='belum'&&(!tp||sp==='sudah'||(st&&st!=='tetap')))return;
+    }
+    if(K.slice&&sh==='surat_layanan'&&S(cv(r,'surat_layanan','status'),1)!==K.slice)return;
+    if(K.slice&&sh==='pajak_pbb'&&S(cv(r,'pajak_pbb','status_bayar'),1)!==K.slice)return;
+    if(K.slice&&sh==='pilkades_suara'){const j=S(cv(r,'pilkades_suara','jenis'),1);if((K.slice==='sah'&&j!=='sah')||(K.slice==='tidak_sah'&&j==='sah'))return}
+    if(!qw.length||qw.every(w=>r.join(' ').toLowerCase().includes(w)))res.push(i);
+  });
+  return res;
+};
+
+const stats=()=>{
+  let jmlPdk=0,lk=0,pr=0,dis=0,srtTotal=0,srtSelesai=0,srtProses=0,apbMasuk=0,apbKeluar=0,bansosTotal=0,asetNilai=0,pbbLunas=0,pbbTotal=0,bumdesPad=0,zakatUang=0,zakatBeras=0;
+  let dpt=0,sdh=0,blm=0,sah=0,batal=0;
+  const calon=(K.db.pilkades_calon||[]).slice().sort((a,b)=>N(cv(a,'pilkades_calon','nourut'))-N(cv(b,'pilkades_calon','nourut')));
+  const vm=new Map(calon.map(c=>[S(cv(c,'pilkades_calon','idcalon')||c[0],1),0]));
+
+  (K.db.penduduk||[]).forEach(r=>{
+    if(!visRow(r,'penduduk')||!okLoc(cv(r,'penduduk','dusun'),cv(r,'penduduk','tps_pilkades')))return;
+    const st=S(cv(r,'penduduk','status_penduduk'),1);if(st==='meninggal'||st==='pindah')return;
+    jmlPdk++;S(cv(r,'penduduk','jk'),1)==='p'?pr++:lk++;
+    const ds=S(cv(r,'penduduk','disabilitas'),1);if(ds&&ds!=='tidak')dis++;
+    if(S(cv(r,'penduduk','tps_pilkades'))){dpt++;S(cv(r,'penduduk','status_pilih'),1)==='sudah'?sdh++:blm++}
+  });
+  const evTps=new Set();
+  (K.db.pilkades_suara||[]).forEach(s=>{
+    if(!visRow(s,'pilkades_suara')||!okLoc(cv(s,'pilkades_suara','dusun'),cv(s,'pilkades_suara','tps')))return;
+    evTps.add(S(cv(s,'pilkades_suara','tps'),1));
+    if(S(cv(s,'pilkades_suara','jenis'),1)!=='sah')batal++;
+    else{sah++;const id=S(cv(s,'pilkades_suara','idcalon'),1);if(vm.has(id))vm.set(id,vm.get(id)+1)}
+  });
+  let tpsIn=evTps.size;
+  (K.db.pilkades_rekap||[]).forEach(rk=>{const tc=cv(rk,'pilkades_rekap','tps');if(visRow(rk,'pilkades_rekap')&&okLoc(cv(rk,'pilkades_rekap','dusun'),tc)&&!evTps.has(S(tc,1))){tpsIn++;sah+=N(cv(rk,'pilkades_rekap','suara_sah'));batal+=N(cv(rk,'pilkades_rekap','suara_tidak_sah'))}});
+  (K.db.surat_layanan||[]).forEach(r=>{if(!visRow(r,'surat_layanan'))return;srtTotal++;S(cv(r,'surat_layanan','status'),1)==='selesai'?srtSelesai++:srtProses++});
+  (K.db.apbdes||[]).forEach(r=>{apbMasuk+=N(cv(r,'apbdes','realisasi_masuk'));apbKeluar+=N(cv(r,'apbdes','realisasi_keluar'))});
+  (K.db.bansos||[]).forEach(r=>{if(okLoc(cv(r,'bansos','dusun')))bansosTotal+=N(cv(r,'bansos','nominal'))});
+  (K.db.aset_desa||[]).forEach(r=>{asetNilai+=N(cv(r,'aset_desa','nilai_aset'))});
+  (K.db.pajak_pbb||[]).forEach(r=>{if(!okLoc(cv(r,'pajak_pbb','dusun')))return;const nom=N(cv(r,'pajak_pbb','ketetapan_pbb'));pbbTotal+=nom;if(S(cv(r,'pajak_pbb','status_bayar'),1)==='lunas')pbbLunas+=nom});
+  (K.db.bumdes||[]).forEach(r=>{bumdesPad+=N(cv(r,'bumdes','pad_desa'))});
+  (K.db.zakat_sosial||[]).forEach(r=>{if(okLoc(cv(r,'zakat_sosial','dusun'))&&S(cv(r,'zakat_sosial','jenis_transaksi'),1)==='penerimaan'){zakatUang+=N(cv(r,'zakat_sosial','uang_rp'));zakatBeras+=N(cv(r,'zakat_sosial','beras_kg'))}});
+
+  const jmlKk=(K.db.keluarga||[]).filter(r=>okLoc(cv(r,'keluarga','dusun'))).length;
+  const pctLk=jmlPdk?((lk/jmlPdk)*100).toFixed(1):'0.0',pctPr=jmlPdk?((pr/jmlPdk)*100).toFixed(1):'0.0',pctSerap=apbMasuk?Math.min(100,(apbKeluar/apbMasuk)*100).toFixed(1):'0.0';
+  const totSuara=sah+batal,part=dpt?((Math.max(sdh,totSuara)/dpt)*100).toFixed(1):'0.0',golputPct=totSuara?((batal/totSuara)*100).toFixed(1):'0.0';
+  const totTps=(K.db.pilkades_tps||[]).filter(t=>okLoc(cv(t,'pilkades_tps','dusun'),cv(t,'pilkades_tps','kode_tps'))).length;
+  return{jmlPdk,lk,pr,dis,jmlKk,srtTotal,srtSelesai,srtProses,apbMasuk,apbKeluar,saldoApb:apbMasuk-apbKeluar,bansosTotal,asetNilai,pbbLunas,pbbTotal,bumdesPad,zakatUang,zakatBeras,pctLk,pctPr,pctSerap,dpt,sdh,blm,calon,vm,sah,batal,totSuara,part,golputPct,tpsIn,totTps};
+};
+
+async function autoFillPenduduk(nik,prefix=''){
+  const clean=String(nik||'').replace(/\D/g,''),ni=Q(`[data-col="${prefix||'nik'}"]`,D.fb);if(clean.length!==16)return;
+  let d=null;
+  if(API.dukcapil)try{const r=await fetch(API.dukcapil,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nik:clean}),signal:AbortSignal.timeout?.(8e3)});const j=await r.json();if(j?.ok&&j.data)d=j.data}catch{}
+  const p=(K.db.penduduk||[]).find(r=>cv(r,'penduduk','nik')===clean);
+  if(p){
+    d=Object.fromEntries(COLS.penduduk.map(k=>[k,cv(p,'penduduk',k)]));
+    const mapFields=prefix==='nik_pemohon'?{nama_pemohon:d.nama}:prefix==='nik_penerima'?{nama_penerima:d.nama,no_kk:d.no_kk,dusun:d.dusun}:prefix==='nik_pelapor'?{nama_pelapor:d.nama,hp:d.hp,dusun:d.dusun}:prefix==='nik_wp'?{nama_wp:d.nama,dusun:d.dusun}:prefix==='nik_pemilik'?{nama_pemilik:d.nama,dusun:d.dusun}:d;
+    for(const[k,v]of Object.entries(mapFields)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&(!el.value||k.startsWith('nama_')))el.value=v}
+    return hint(ni,`Terdaftar: ${d.nama} (${d.dusun})`);
+  }
+  if(!d){
+    let dd=+clean.slice(6,8),mm=+clean.slice(8,10),yy=+clean.slice(10,12),jk='L';if(dd>40){dd-=40;jk='P'}
+    const yr=(yy<=new Date().getFullYear()%100?2e3:1900)+yy,tgl=`${yr}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+    if(dd>=1&&dd<=31&&mm>=1&&mm<=12)d={jk,tgl_lahir:tgl,dusun:K.db.wilayah?.[0]?cv(K.db.wilayah[0],'wilayah','dusun'):'Dusun Cibagolo'};
+  }
+  if(!d)return hint(ni,'NIK tidak ditemukan di master penduduk');
+  for(const[k,v]of Object.entries(d)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&!el.value)el.value=v}
+  hint(ni,`Valid Format NIK (${d.jk}/${d.tgl_lahir||''})`);
+}
+
+const clearViewNodes=()=>[D.fb,D.ft,D.bnft,D.db,D.bb,D.ls,D.tp,D.sp].forEach(n=>{n.textContent=''});
+const setSelOpts=(sel,opts,keyAttr,keyVal)=>{if(sel.dataset[keyAttr]!==keyVal){sel.textContent='';opts.forEach(([v,t])=>sel.appendChild(mkEl('option',{value:v,text:t})));sel.dataset[keyAttr]=keyVal}};
+const navTable=(sh,slice='')=>{const prev=snapNav();K.cur=sh;K.grid=['aset_desa','pembangunan','perangkat','pertanahan','pilkades_calon'].includes(sh)?1:0;K.page=1;K.slice=slice;pushNav(prev);go('list',null,1)};
+
+function render(){
+  resetAcDom();D.act.value='';clearViewNodes();
+  document.body.dataset.grid=K.grid?'1':'0';
+  if(K.v!=='nota'&&D.bn.open){closingNota=1;D.bn.close();closingNota=0}
+
+  if(!K.u&&K.v!=='verif'){
+    D.h.hidden=D.tl.hidden=D.db.hidden=D.bb.hidden=D.ls.hidden=1;D.fb.hidden=0;
+    const ds=desa();
+    document.title=`${regMode?'Daftar Warga':'Masuk'} — ${ds.nama}`;
+    D.fb.appendChild(mkEl('h3',{text:(regMode?'PENDAFTARAN AKUN & BIODATA WARGA — ':'PORTAL LAYANAN & PILKADES — ')+ds.nama}));
+    if(regMode){
+      [
+        ['user','Username Akun','',''],
+        ['password','Kata Sandi','password',''],
+        ['nik','NIK (16 Digit)','number',''],
+        ['no_kk','Nomor KK (16 Digit)','number',''],
+        ['nama','Nama Lengkap Sesuai KTP','',''],
+        ['jk','Jenis Kelamin (L / P)','','jk'],
+        ['tempat_lahir','Tempat Lahir','',''],
+        ['tgl_lahir','Tanggal Lahir (YYYY-MM-DD)','date',''],
+        ['agama','Agama','','agama'],
+        ['pendidikan','Pendidikan Terakhir','','pendidikan'],
+        ['pekerjaan','Pekerjaan','','pekerjaan'],
+        ['status_kawin','Status Perkawinan','','status_kawin'],
+        ['shdk','Status Hubungan Dalam Keluarga (SHDK)','','shdk'],
+        ['nama_ayah','Nama Lengkap Ayah','',''],
+        ['nama_ibu','Nama Lengkap Ibu','',''],
+        ['dusun','Wilayah / Dusun','','wilayah:dusun'],
+        ['rt_rw','RT / RW (Contoh: 001/001)','','wilayah:rt_rw'],
+        ['gol_darah','Golongan Darah (A/B/AB/O)','','gol_darah'],
+        ['disabilitas','Status Disabilitas','','disabilitas'],
+        ['hp','Nomor HP / WhatsApp','tel','']
+      ].forEach(([c,lb,tp,ac])=>{
+        if(c==='password')D.fb.appendChild(pwBox({placeholder:lb,dataset:{col:c}}));
+        else{const a={placeholder:lb,dataset:{col:c}};if(tp)a.type=tp;if(ac)a.dataset.ac=ac;D.fb.appendChild(inpBox('input',a))}
+      });
+      addBtn('reg','Daftar Akun & Biodata',K.cur,'data-primary="1"');addBtn('t-reg','< Kembali Masuk');
+    }else{
+      D.fb.append(inpBox('input',{placeholder:'Username atau NIK (16 Digit)',dataset:{f:'user'}}),pwBox({placeholder:'Kata Sandi',dataset:{f:'password'}}));
+      addBtn('login','Masuk',K.cur,'data-primary="1"');addBtn('t-reg','Daftar Warga');addBtn('v-verif','Verifikasi QR');addBtn('bypass','Demo Admin');
+    }
+    return fitBtns();
+  }
+
+  if(K.kiosk){
+    D.h.hidden=D.tl.hidden=D.db.hidden=D.bb.hidden=D.ls.hidden=1;D.fb.hidden=0;
+    const ds=desa();
+    D.fb.append(
+      mkEl('h3',{text:`ANJUNGAN PELAYANAN MANDIRI (APM) — ${ds.nama}`}),
+      inpBox('input',{placeholder:'NIK Pemohon (16 Digit)',type:'number',dataset:{col:'nik_pemohon'}}),
+      inpBox('input',{placeholder:'Nama Lengkap Pemohon',dataset:{col:'nama_pemohon'}}),
+      inpBox('input',{placeholder:'Kode Jenis Surat (SKU / SKTM / SKD / SKCK_P / ...)',dataset:{col:'kode_jenis',ac:'surat_template:kode_jenis'}}),
+      inpBox('input',{placeholder:'Keperluan Pengajuan Surat',dataset:{col:'keperluan',ac:'keperluan'}}),
+      inpBox('textarea',{placeholder:'Keterangan Tambahan / Data Usaha / Alamat Tujuan',dataset:{col:'data_tambahan'}})
+    );
+    addBtn('kiosk-submit','Ajukan & Cetak Resi Antrean',K.cur,'data-primary="1"');
+    addBtn('kiosk-exit','Keluar Mode Kiosk');
+    return fitBtns();
+  }
+
+  const m=K.v==='verif'?'verif':K.v==='menu'?'menu':K.v==='warga_home'?'warga_home':K.v==='pilkades'?'pilkades':K.v==='bilik'?'bilik':K.v==='dash'?'dash':K.v==='nota'?'nota':K.idx!==null?'form':K.v==='edit'?'edit':'list';
+  document.title=`SIDESA ULTRA — ${m==='dash'?'Beranda Desa':m==='pilkades'?'Hitung Cepat Pilkades':m==='bilik'?'Bilik Suara Pilkades':m==='warga_home'?'Layanan Warga':m==='verif'?'Verifikasi TTE':m==='nota'?'Pratinjau Dokumen':m==='menu'?'Menu':K.cur.replace(/_/g,' ').toUpperCase()}`;
+  D.h.hidden=m==='form'||m==='nota'||m==='verif'||m==='bilik';D.tl.hidden=m!=='list'&&m!=='edit';D.fb.hidden=m!=='form'&&m!=='menu'&&m!=='verif';D.db.hidden=m!=='dash'&&m!=='warga_home'&&m!=='pilkades';D.bb.hidden=m!=='bilik';D.ls.hidden=m!=='list'&&m!=='edit';
+
+  const alw=SHS.filter(s=>can(s));
+  setSelOpts(D.sh,alw.map(s=>[s,s.replace(/_/g,' ').toUpperCase()]),'s',alw.join(','));
+  if(!alw.includes(K.cur)&&alw.length)K.cur=alw[0];
+  D.sh.value=K.cur;
+  const cs=COLS[K.cur]||[];
+  setSelOpts(D.st,[['0','Urutkan...'],...cs.map((c,i)=>[String(i+1),c.replace(/_/g,' ')])],'c',K.cur);
+  D.st.value=String(K.sort);
+  const ab=Q('[data-a="add"]',D.h);if(ab)ab.hidden=m!=='list'||!can('add',K.cur);
+
+  const nav=(p=D.ft)=>{
+    if(role()==='warga'){if(m!=='warga_home')addBtn('v-warga','Beranda Warga',K.cur,'',p);return addBtn('logout','Keluar',K.cur,'',p)}
+    if(m!=='dash')addBtn('v-dash','Beranda Desa',K.cur,'',p);
+    if(m!=='pilkades')addBtn('v-pilkades','Pilkades',K.cur,'',p);
+    if(m!=='list'||K.cur!=='surat_layanan')addBtn('nav-surat','Buat Surat',K.cur,'',p);
+    addBtn('v-verif','Verifikasi QR',K.cur,'',p);
+  };
+
+  if(m==='verif'){
+    const rawQ=S(K.verifInput),parsed=parseQrPayload(rawQ),qHash=S(parsed.hash||rawQ,1),qNo=S(parsed.no_surat||rawQ,1);
+    const found=(K.db.surat_layanan||[]).find(r=>(qHash&&S(cv(r,'surat_layanan','tte_hash'),1)===qHash)||(qNo&&S(cv(r,'surat_layanan','no_surat'),1)===qNo));
+    D.fb.append(mkEl('h3',{text:'VERIFIKASI KEASLIAN SURAT & TTE SHA-256'}),inpBox('input',{placeholder:'Masukkan Kode Hash TTE (16 digit) / Nomor Surat / Scan QR...',value:rawQ,dataset:{f:'verif_code'}}));
+    if(rawQ){
+      const box=mkEl('div',{class:'verif-card',style:'border:1px solid var(--bd)'});
+      if(found){
+        const v=k=>cv(found,'surat_layanan',k),isSah=S(v('status'),1)==='selesai';
+        box.append(mkEl('b',{text:isSah?'✓ DOKUMEN SAH & TERDAFTAR DI DATABASE DESA':'⏳ DOKUMEN TERDAFTAR (MENUNGGU APPROVAL TTD)'}),mkEl('p',{text:`Jenis Surat : ${v('nama_jenis')}`}),mkEl('p',{text:`Nomor Surat : ${v('no_surat')}`}),mkEl('p',{text:`Tanggal     : ${tglIndo(v('tanggal'))}`}),mkEl('p',{text:`Pemohon     : ${v('nama_pemohon')} (NIK: ${v('nik_pemohon')})`}),mkEl('p',{text:`Penandatangan: ${v('penandatangan')} (${v('jabatan_ttd')})`}),mkEl('p',{text:`Status      : ${v('status').toUpperCase()}`}),mkEl('p',{text:`SHA-256 Hash: ${v('tte_hash')||'-'}`}));
+      }else box.append(mkEl('b',{text:'✕ DOKUMEN TIDAK DITEMUKAN / TIDAK VALID'}),mkEl('p',{text:'Pastikan kode hash atau nomor surat sesuai dengan yang tertera pada dokumen resmi desa.'}));
+      D.fb.appendChild(box);
+    }
+    K.u?addBtn('back','< Kembali'):addBtn('v-login','< Ke Halaman Masuk');
+    addBtn('cek-verif','Cek Keaslian',K.cur,'data-primary="1"');
+    addBtn('scan','Pindai QR Kamera');
+  }else if(m==='menu'){
+    D.fb.append(mkEl('h3',{text:`PENGATURAN SISTEM — ${desa().nama}`}),pwBox({placeholder:'Token Sinkronisasi (D1 / GAS)',value:getSyncTok(),dataset:{f:'token'}}));
+    addBtn('back','< Kembali');addBtn('save-tok','Simpan Token');addBtn('backup-json','Backup JSON');addBtn('restore-json','Restore JSON');addBtn('kiosk-on','Mode Kiosk APM');addBtn('v-pilkades','Pilkades');addBtn('reset','Atur Ulang DB');addBtn('logout','Keluar');
+  }else if(m==='warga_home'){
+    msg();
+    const u=uObj()||[],nik=cv(u,'users','nik'),srtCount=(K.db.surat_layanan||[]).filter(r=>S(cv(r,'surat_layanan','nik_pemohon'),1)===S(nik,1)).length;
+    const pdk=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===S(nik,1));
+    const hasDpt=pdk&&S(cv(pdk,'penduduk','tps_pilkades')),sudahPilih=pdk&&S(cv(pdk,'penduduk','status_pilih'),1)==='sudah';
+    D.db.append(mkEl('div',{},[mkEl('h3',{text:`SELAMAT DATANG, ${S(cv(u,'users','nama')||K.u).toUpperCase()}`}),mkEl('p',{text:`NIK: ${nik||'-'} • Wilayah: ${cv(u,'users','dusun')||'-'}${hasDpt?` • TPS: ${cv(pdk,'penduduk','tps_pilkades')}`:''}`})]),mkEl('div',{},[mkEl('p',{text:'Layanan mandiri administrasi kependudukan, pengajuan surat resmi, pengaduan warga, serta hak pilih Pilkades.'})]));
+    [
+      ['Ajukan Surat Baru','new-surat'],
+      ['Riwayat Surat Saya ('+srtCount+')','my-surat'],
+      hasDpt?[sudahPilih?'Bukti Hak Pilih Pilkades':'Bilik Suara Pilkades ('+cv(pdk,'penduduk','tps_pilkades')+')','warga-bilik']:null,
+      ['Pengaduan & Aspirasi','new-adu'],
+      ['Verifikasi QR Dokumen','v-verif']
+    ].filter(Boolean).forEach(([l,a])=>D.db.appendChild(mkEl('button',{type:'button',text:l,dataset:{a}})));
+    addBtn('logout','Keluar');
+  }else if(m==='pilkades'){
+    msg();
+    const tpsList=[...new Set((K.db.pilkades_tps||[]).map(t=>cv(t,'pilkades_tps','kode_tps')).filter(Boolean))],st=stats();
+    const flt=mkEl('div'),selT=mkEl('select',{dataset:{df:'tps'}});
+    selT.appendChild(mkEl('option',{value:'',text:'Semua TPS Pilkades'}));
+    tpsList.forEach(t=>{const o=mkEl('option',{value:t,text:t});if(K.df.tps===t)o.selected=true;selT.appendChild(o)});
+    flt.append(selT,mkEl('input',{placeholder:'Filter Dusun...',value:K.df.dusun,dataset:{df:'dusun'}}));
+
+    const barsBox=mkEl('div'),addBar=(lbl,pctStr,pctNum)=>{const p=mkEl('p');p.append(mkEl('b',{text:lbl}),document.createTextNode(` — ${pctStr}`),mkEl('br'),mkEl('progress',{max:'100',value:pctNum}));barsBox.appendChild(p)};
+    st.calon.forEach(c=>{const v=st.vm.get(S(cv(c,'pilkades_calon','idcalon')||c[0],1))||0,pct=st.totSuara?((v/st.totSuara)*100).toFixed(1):'0.0';addBar(`No.${cv(c,'pilkades_calon','nourut')} ${cv(c,'pilkades_calon','nama')}`,`${fmt(v)} (${pct}%)`,pct)});
+    addBar('Golput / Tidak Sah',`${fmt(st.batal)} (${st.golputPct}%)`,st.golputPct);
+    D.db.append(flt,barsBox);
+
+    [
+      ['Total DPT Pilkades',fmt(st.dpt),'penduduk','dpt'],
+      ['Sudah Memilih',fmt(st.sdh),'penduduk','sudah'],
+      ['Belum Memilih',fmt(st.blm),'penduduk','belum'],
+      ['Partisipasi',st.part+'%','penduduk','dpt'],
+      ['Suara Sah',fmt(st.sah),'pilkades_suara','sah'],
+      ['Golput / Batal',fmt(st.batal),'pilkades_suara','tidak_sah'],
+      ['Calon Kades',st.calon.length,'pilkades_calon',''],
+      ['TPS Masuk',`${st.tpsIn}/${st.totTps||'-'}`,'pilkades_tps',''],
+      ['Rekap C1 KWK',fmt((K.db.pilkades_rekap||[]).length),'pilkades_rekap',''],
+      ['Saksi Paslon',fmt((K.db.pilkades_saksi||[]).length),'pilkades_saksi','']
+    ].forEach(([l,v,s,sl])=>{
+      if(!can(s))return;
+      const btn=mkEl('button',{type:'button',dataset:{a:'nav',s,slice:sl}});
+      btn.append(document.createTextNode(l+': '),mkEl('b',{text:String(v)}));
+      D.db.appendChild(btn);
+    });
+    addBtn('v-bilik','Bilik Suara','penduduk','data-primary="1"');
+    addBtn('cetak-ba','Berita Acara C1');
+    nav();
+  }else if(m==='bilik'){
+    msg();
+    const ur=K.bilikIdx!==null?K.db.penduduk?.[K.bilikIdx]:null;if(!ur)return go('pilkades',null,1);
+    const tps=cv(ur,'penduduk','tps_pilkades')||uTps()||'TPS-01';
+    const calon=(K.db.pilkades_calon||[]).filter(c=>S(cv(c,'pilkades_calon','status'),1)!=='gugur').sort((a,b)=>N(cv(a,'pilkades_calon','nourut'))-N(cv(b,'pilkades_calon','nourut')));
+    D.bb.appendChild(mkEl('div',{},[mkEl('h3',{text:'BILIK SUARA ELEKTRONIK — '+tps}),mkEl('b',{text:`Pemilih: ${cv(ur,'penduduk','nama')} (NIK: ${cv(ur,'penduduk','nik')})`})]));
+    calon.forEach((c,i)=>{
+      const id=cv(c,'pilkades_calon','idcalon')||c[0],no=cv(c,'pilkades_calon','nourut')||(i+1),nm=cv(c,'pilkades_calon','nama'),pg=cv(c,'pilkades_calon','panggilan'),ft=IMG_RE.test(cv(c,'pilkades_calon','foto'))?cv(c,'pilkades_calon','foto'):'';
+      const card=mkEl('div',{},[mkEl('h4',{text:'CALON NO. '+no})]);
+      if(ft){const im=mkEl('img',{src:ft,width:'140'});im.onerror=()=>im.remove();card.append(im,mkEl('br'))}
+      card.appendChild(mkEl('b',{text:nm}));
+      if(pg)card.append(document.createTextNode(' '),mkEl('small',{text:`(${pg})`}));
+      card.append(mkEl('br'),mkEl('button',{type:'button',text:K.conf===`v-${id}`?'KONFIRMASI PILIHAN':`COBLOS NO. ${no}`,dataset:{a:'cast',id,primary:K.conf===`v-${id}`?'1':''}}));
+      D.bb.appendChild(card);
+    });
+    D.bb.appendChild(mkEl('div',{},[mkEl('h4',{text:'GOLPUT / TIDAK SAH'}),mkEl('button',{type:'button',text:K.conf==='v-BATAL'?'KONFIRMASI GOLPUT':'GOLPUT',dataset:{a:'cast',id:'BATAL'}})]));
+    role()!=='warga'?addBtn('back','< Kembali'):addBtn('v-warga','< Batal');
+    if(K.conf?.startsWith('v-'))addBtn('cancel-vote','Batal Konfirmasi');
+  }else if(m==='dash'){
+    msg();
+    const dusuns=[...new Set((K.db.wilayah||[]).map(w=>cv(w,'wilayah','dusun')).filter(Boolean))],st=stats();
+    const flt=mkEl('div'),selD=mkEl('select',{dataset:{df:'dusun'}});
+    selD.appendChild(mkEl('option',{value:'',text:'Semua Wilayah / Dusun'}));
+    dusuns.forEach(d=>{const o=mkEl('option',{value:d,text:d});if(K.df.dusun===d)o.selected=true;selD.appendChild(o)});
+    flt.appendChild(selD);
+
+    const barsBox=mkEl('div'),addBar=(lbl,pctStr,pctNum)=>{const p=mkEl('p');p.append(mkEl('b',{text:lbl}),document.createTextNode(` — ${pctStr}`),mkEl('br'),mkEl('progress',{max:'100',value:pctNum}));barsBox.appendChild(p)};
+    addBar('Penduduk Laki-laki',`${fmt(st.lk)} Jiwa (${st.pctLk}%)`,st.pctLk);
+    addBar('Penduduk Perempuan',`${fmt(st.pr)} Jiwa (${st.pctPr}%)`,st.pctPr);
+    addBar('Realisasi Belanja APBDes',`Rp ${fmt(st.apbKeluar)} / Rp ${fmt(st.apbMasuk)} (${st.pctSerap}%)`,st.pctSerap);
+    D.db.append(flt,barsBox);
+
+    [
+      ['Penduduk Aktif',`${fmt(st.jmlPdk)} Jiwa`,'penduduk','tetap'],
+      ['Kepala Keluarga',`${fmt(st.jmlKk)} KK`,'keluarga',''],
+      ['Surat Terbit',`${fmt(st.srtSelesai)} / ${fmt(st.srtTotal)}`,'surat_layanan',''],
+      ['Surat Diproses',`${fmt(st.srtProses)} Berkas`,'surat_layanan','proses'],
+      ['Templat Surat',`${fmt((K.db.surat_template||[]).length)} Jenis`,'surat_template',''],
+      ['Agenda Surat',`${fmt((K.db.surat_agenda||[]).length)} Berkas`,'surat_agenda',''],
+      ['DPT Pilkades',`${fmt(st.sdh)}/${fmt(st.dpt)} (${st.part}%)`,'penduduk','dpt'],
+      ['Suara Pilkades',`${fmt(st.totSuara)} Suara`,'pilkades_suara',''],
+      ['Perdes & SK',`${fmt((K.db.peraturan_desa||[]).length)} Produk`,'peraturan_desa',''],
+      ['Mutasi Penduduk',`${fmt((K.db.mutasi_penduduk||[]).length)} Catatan`,'mutasi_penduduk',''],
+      ['Saldo APBDes','Rp '+fmt(st.saldoApb),'apbdes',''],
+      ['PAD BUMDes','Rp '+fmt(st.bumdesPad),'bumdes',''],
+      ['PBB Lunas',`Rp ${fmt(st.pbbLunas)} / ${fmt(st.pbbTotal)}`,'pajak_pbb',''],
+      ['Penyaluran Bansos','Rp '+fmt(st.bansosTotal),'bansos',''],
+      ['Pertanahan / C',`${fmt((K.db.pertanahan||[]).length)} Bidang`,'pertanahan',''],
+      ['Nilai Aset Desa','Rp '+fmt(st.asetNilai),'aset_desa',''],
+      ['Pembangunan',`${fmt((K.db.pembangunan||[]).length)} Paket`,'pembangunan',''],
+      ['Posyandu & Gizi',`${fmt((K.db.posyandu||[]).length)} Pemeriksaan`,'posyandu',''],
+      ['Lembaga Desa',`${fmt((K.db.lembaga_desa||[]).length)} Lembaga`,'lembaga_desa',''],
+      ['Siskamling / Ronda',`${fmt((K.db.siskamling||[]).length)} Jadwal`,'siskamling',''],
+      ['Buku Tamu',`${fmt((K.db.buku_tamu||[]).length)} Tamu`,'buku_tamu',''],
+      ['Presensi Rapat',`${fmt((K.db.presensi||[]).length)} Hadir`,'presensi',''],
+      ['Zakat & Sosial',`Rp ${fmt(st.zakatUang)} / ${fmt(st.zakatBeras)} Kg`,'zakat_sosial',''],
+      ['Pengaduan Warga',`${fmt((K.db.pengaduan||[]).length)} Laporan`,'pengaduan',''],
+      ['Perangkat Desa',`${fmt((K.db.perangkat||[]).length)} Orang`,'perangkat','']
+    ].forEach(([l,v,s,sl])=>{
+      if(!can(s))return;
+      const btn=mkEl('button',{type:'button',dataset:{a:'nav',s,slice:sl}});
+      btn.append(document.createTextNode(l+': '),mkEl('b',{text:String(v)}));
+      D.db.appendChild(btn);
+    });
+    nav();
+  }else if(m==='nota'){
+    const isSurat=K.notaMode==='surat'&&(K.suratDoc||K.suratDocs?.length);
+    D.tp.hidden=isSurat;D.sp.hidden=!isSurat;
+    isSurat?renderSuratPaper():(D.sp.textContent='',D.tp.textContent=K.raw);
+    if(!D.bn.open)D.bn.showModal();
+    const ble=PrinterBLE.getState(),ak=ble.printers.find(p=>p.id===ble.aktifId);
+    addBtn('back','< Tutup',K.cur,'',D.bnft);
+    if(isSurat&&K.suratDoc&&!K.suratDoc.isLaporan&&S(K.suratDoc.status,1)!=='selesai'&&canApproveTtd(K.suratDoc.jabatanTtd))addBtn('approve-ttd','Approve TTD',K.cur,'data-primary="1"',D.bnft);
+    if(isSurat&&K.suratDoc)addBtn('cycle-ttd',`TTD: ${K.suratDoc.modeTtd||'Goresan + QR'}`,K.cur,'',D.bnft);
+    if(K.suratDoc||K.suratDocs?.length)addBtn('toggle-nota',isSurat?'Mode Resi':'Mode Surat',K.cur,'',D.bnft);
+    addBtn('pdf',isSurat?'Simpan PDF':'PDF',K.cur,'data-primary="1"',D.bnft);
+    if(K.waInfo)addBtn('share-wa','Kirim WA',K.cur,'',D.bnft);
+    addBtn('print',isSurat?'Cetak':'Print',K.cur,'',D.bnft);
+    addBtn('ble-print',ak?`Cetak (${ak.name})`:'Termal BLE',K.cur,'',D.bnft);
+    if(!isSurat)addBtn('jpg','Gambar',K.cur,'',D.bnft);
+  }else if(m==='form'){
+    const row=K.idx>=0?K.db[K.cur][K.idx]||[]:[],fCols=FORMS[K.cur]?.length?FORMS[K.cur].filter(c=>cs.includes(c)):cs,dlMap=DLS[K.cur]||{},tpMap=TYPES[K.cur]||{};
+    const noAutoId=['skema','penduduk','keluarga','surat_template'].includes(K.cur);
+    D.fb.appendChild(mkEl('h3',{text:K.cur.replace(/_/g,' ').toUpperCase()}));
+    fCols.filter(c=>can(c,K.cur)).forEach(col=>{
+      let v=K.idx===-1&&cs.indexOf(col)===0&&!noAutoId?gid():(row[cs.indexOf(col)]??'');
+      if(K.idx===-1&&!v){
+        if(/tanggal|tgl_/i.test(col))v=today();
+        else if(/waktu|jam/i.test(col))v=nowTime();
+        else if(/tahun/i.test(col))v=String(new Date().getFullYear());
+        else if(/petugas|user/i.test(col))v=K.u;
+        else if(col==='aktif')v=(K.cur==='thema'?'tidak':'ya');
+        else if(col==='mode')v='light';
+        else if(col==='mode_ttd')v='Goresan + QR';
+        else if(col==='jabatan_ttd')v='Kepala Desa';
+        else if(col==='penandatangan')v=resolvePejabatByJabatan('Kepala Desa').nama;
+        else if(col==='status')v=(K.cur==='surat_layanan'?'proses':K.cur==='peraturan_desa'?'berlaku':K.cur==='pilkades_calon'?'sah':'aktif');
+        else if(col==='status_penduduk')v='Tetap';
+        else if(col==='status_pilih')v='belum';
+        else if(col==='hadir')v='hadir';
+        else if(col==='status_bayar')v='belum_lunas';
+        else if(col==='status_aman')v='aman';
+        else if(col==='role')v=(K.cur==='printer'?(role()||'admin'):'warga');
+        else if(col==='jabatan'&&K.cur==='users')v='Warga Desa';
+        else if(role()==='warga'&&(col==='nik_pemohon'||col==='nik_pelapor'))v=cv(uObj(),'users','nik');
+        else if(role()==='warga'&&(col==='nama_pemohon'||col==='nama_pelapor'))v=cv(uObj(),'users','nama');
+      }
+      const tp=(tpMap[col]||'').toLowerCase(),lg=tp==='textarea';
+      if(tp==='password'||(!tp&&col==='password'))return D.fb.appendChild(pwBox({placeholder:lblText(col),value:String(v),dataset:{col}}));
+      const isCol=tp==='color',attrs={placeholder:lblText(col),dataset:{col}};
+      if(!lg&&/^(text|number|date|tel|url|email|time|datetime-local|color)$/.test(tp))attrs.type=tp;
+      if(!lg)attrs.value=isCol&&!/^#[0-9a-f]{6}$/i.test(v)?'#000000':String(v);
+      if(!isCol&&dlMap[col])attrs.dataset.ac=dlMap[col];
+      if(col==='status'&&K.cur==='surat_layanan'&&!canApproveTtd(row[cs.indexOf('jabatan_ttd')]||'Kepala Desa'))attrs.disabled=true;
+      D.fb.appendChild(inpBox(lg?'textarea':'input',attrs,lg?String(v):''));
+    });
+    const ttdCol=cs.find(c=>/^ttd_.*foto$/i.test(c));
+    if(ttdCol&&can(ttdCol,K.cur))D.fb.appendChild(buildSigPadBox(ttdCol));
+    QA('[data-col]').forEach(el=>hint(el));
+    addBtn('back','< Kembali');addBtn('save','Simpan',K.cur,'data-primary="1"');
+    if(K.cur==='surat_layanan'){
+      addBtn('load-tpl','Muat Templat');
+      if(K.idx>=0&&S(cv(row,'surat_layanan','status'),1)!=='selesai'&&canApproveTtd(cv(row,'surat_layanan','jabatan_ttd')))addBtn('approve-ttd','Approve TTD',K.cur,'data-primary="1"');
+      if(K.idx>=0)addBtn('cetak-surat','Pratinjau Surat');
+    }
+    if(K.cur==='surat_agenda'&&K.idx>=0)addBtn('cetak-disp','Lembar Disposisi');
+    if(K.cur==='pertanahan'&&K.idx>=0)addBtn('cetak-tanah','Sketsa Tanah');
+    if(K.cur==='penduduk'&&K.idx>=0){
+      addBtn('cetak-bio','Cetak Biodata & KK');
+      if(S(cv(row,'penduduk','tps_pilkades')))S(cv(row,'penduduk','status_pilih'),1)!=='sudah'?addBtn('to-bilik','Bilik Suara'):addBtn('bukti-pilih','Bukti Pilih');
+    }
+    if((K.cur==='pajak_pbb'||K.cur==='bansos')&&K.idx>=0)addBtn('cetak-kwt','Cetak Kuitansi');
+    if(K.idx>=0&&!noAutoId)addBtn('dup','Salin');
+    if(K.cur==='thema'&&K.idx>=0)addBtn('use-thema','Aktifkan Tema');
+    if(K.cur==='printer'){addBtn('ble-add','Pindai BLE');if(K.idx>=0)addBtn('ble-use','Aktifkan')}
+    if(cs.some(k=>PIC_RE.test(k))){addBtn('file','Kamera',K.cur,'data-cam="1"');addBtn('file','Galeri Foto')}
+    if(cs.includes('koordinat')){addBtn('gps','Ambil GPS');if(cv(row,K.cur,'koordinat'))addBtn('open-map','Buka Peta')}
+    if(K.idx>=0)addBtn('del',K.conf==='del'?'Konfirmasi Hapus':'Hapus');
+    nav();
+  }else{
+    if(K.pickBilik&&K.cur==='penduduk')msg('Pilih pemilih DPT untuk masuk ke Bilik Suara Pilkades');
+    else if(K.cur!=='printer')msg();
+    const rows=K.db[K.cur]||[],res=matched();
+    if(K.sort>0&&K.sort<=cs.length){const c2=K.sort-1;res.sort((a,b)=>String(rows[a]?.[c2]||'').localeCompare(String(rows[b]?.[c2]||''),undefined,{numeric:1})*K.dir)}
+    else if(K.dir===-1)res.reverse();
+    const eff=(VIS[K.cur]||cs).map(c=>ci(K.cur,c)).filter(i=>i!==-1),imgI=cs.findIndex(c=>PIC_RE.test(c)),lim=Math.min(K.page*30,res.length);
+    const expCol=cs.find(c=>['masa_jabatan','masa_bakti','jatuh_tempo'].includes(c));
+    for(let k=0;k<lim;k++){
+      const idx=res[k],r=rows[idx]||[],el=mkEl('div',{dataset:{idx:String(idx)}});
+      if(m==='edit'){el.contentEditable='plaintext-only';el.textContent=r.join('|')}
+      else{
+        if(K.grid&&imgI!==-1&&IMG_RE.test(r[imgI])){const im=mkEl('img',{src:r[imgI],width:'120'});im.onerror=()=>im.remove();el.appendChild(im)}
+        const warn=expCol&&isExpired(cv(r,K.cur,expCol))&&S(cv(r,K.cur,'status_bayar')||cv(r,K.cur,'status'),1)!=='lunas'?' [JATUH TEMPO]':'';
+        const txtSpan=mkEl('span',{text:(eff.map(i=>{const val=r[i];if(!val)return'';if(cs[i]==='nourut')return`[No.${val}]`;if(cs[i]==='status_pilih')return val==='sudah'?'SUDAH PILIH':'BELUM PILIH';if(cs[i]==='aktif'&&K.cur==='thema')return S(val,1)==='ya'?'[AKTIF]':'';if(/nominal|nilai_aset|anggaran|realisasi|ketetapan_pbb|modal_awal|omzet|laba|pad_desa|uang_rp/i.test(cs[i]))return'Rp '+fmt(val);return val}).filter(Boolean).join(' • ')||'-')+warn});
+        el.appendChild(txtSpan);
+        if(K.cur==='surat_layanan')el.appendChild(mkEl('button',{type:'button',text:'Cetak',style:'flex:none;width:64px;height:34px',dataset:{a:'row-surat',idx:String(idx)}}));
+        else if(K.cur==='penduduk'&&!K.pickBilik)el.appendChild(mkEl('button',{type:'button',text:'Biodata',style:'flex:none;width:72px;height:34px',dataset:{a:'row-bio',idx:String(idx)}}));
+        else if(K.cur==='pajak_pbb'||K.cur==='bansos')el.appendChild(mkEl('button',{type:'button',text:'Kuitansi',style:'flex:none;width:74px;height:34px',dataset:{a:'row-kwt',sh:K.cur,idx:String(idx)}}));
+      }
+      D.ls.appendChild(el);
+    }
+    if(!res.length&&m!=='edit')D.ls.appendChild(mkEl('div',{text:'Belum ada data'}));
+    if(m==='edit')addBtn('back','< Batal'),addBtn('s-bulk','Simpan Massal');
+    else{if(K.cur==='printer')addBtn('ble-add','+ Printer BLE','printer');if(K.cur==='presensi')addBtn('scan-hadir','Scan Hadir QR','presensi');nav()}
+    if(lim<res.length)addBtn('more',`Muat +${res.length-lim}`);
+  }
+  fitBtns();
+}
+
+const act={
+  closemsg:()=>{K.conf=null;msg();render()},
+  grid:()=>{K.grid=K.grid?0:1;persist();render()},
+  dir:()=>{K.dir=-K.dir;K.page=1;render()},
+  more:()=>{K.page++;render()},
+  refresh:()=>{syn(1);render()},
+  'save-tok':()=>{const v=S(Q('[data-f="token"]',D.fb)?.value);setSyncTok(v);msg(v?'Token sinkronisasi disimpan.':'Token kosong.');syn(1)},
+  scan:()=>startScan('default'),
+  'scan-hadir':()=>startScan('presensi'),
+  'stop-scan':stopScan,
+  'cancel-vote':()=>act.closemsg(),
+  print:()=>print(),
+  pdf:()=>{
+    const prevTitle=document.title;
+    const rawNm=K.suratDoc?`${K.suratDoc.namaJenis}_${K.suratDoc.noSurat}`:`${K.cur}_${today()}`;
+    document.title=rawNm.replace(/[^a-z0-9_-]+/gi,'_').replace(/^_|_$/g,'');
+    print();
+    setTimeout(()=>{document.title=prevTitle},500);
+  },
+  'approve-ttd':async()=>{
+    let targetRow=null;
+    if(K.v==='nota'&&K.suratDoc?.idSurat)targetRow=(K.db.surat_layanan||[]).find(r=>S(r[0],1)===S(K.suratDoc.idSurat,1));
+    else if(K.cur==='surat_layanan'&&K.idx>=0)targetRow=K.db.surat_layanan?.[K.idx];
+    if(!targetRow)return msg('Data surat tidak ditemukan.');
+    const jab=cv(targetRow,'surat_layanan','jabatan_ttd')||'Kepala Desa';
+    if(!canApproveTtd(jab))return msg(`Hanya ${jab} / pejabat berwenang yang dapat menyetujui TTD.`);
+    const stIdx=ci('surat_layanan','status'),hIdx=ci('surat_layanan','tte_hash');
+    if(stIdx!==-1)targetRow[stIdx]='selesai';
+    if(hIdx!==-1)targetRow[hIdx]=await signSuratRow(targetRow);
+    save(targetRow,'surat_layanan',1);logAudit('APPROVE_TTD','surat_layanan',targetRow[0],`Approval TTD ${cv(targetRow,'surat_layanan','no_surat')}`);persist();
+    msg(`TTD disetujui oleh ${K.u}.`);
+    bukaDokumenSurat(targetRow);
+  },
+  'toggle-nota':()=>{K.notaMode=K.notaMode==='surat'?'resi':'surat';render()},
+  'cycle-ttd':()=>{
+    if(!K.suratDoc)return;
+    const modes=['Goresan + QR','Goresan TTD','QR TTD'],cur=K.suratDoc.modeTtd||'Goresan + QR';
+    const next=modes[(modes.findIndex(x=>S(x,1)===S(cur,1))+1)%modes.length];
+    K.suratDoc.modeTtd=next;
+    const sr=(K.db.surat_layanan||[]).find(r=>S(r[0],1)===S(K.suratDoc.idSurat,1));
+    if(sr){const mi=ci('surat_layanan','mode_ttd');if(mi!==-1){sr[mi]=next;save(sr,'surat_layanan',1);persist()}}
+    render();
+  },
+  'load-tpl':()=>isiOtomatisSurat(S(Q('[data-col="kode_jenis"]',D.fb)?.value)),
+  'cetak-surat':async()=>{const row=readForm(COLS.surat_layanan);if(!cv(row,'surat_layanan','tte_hash')&&S(cv(row,'surat_layanan','status'),1)==='selesai')row[ci('surat_layanan','tte_hash')]=await signSuratRow(row);bukaDokumenSurat(row)},
+  'cetak-disp':()=>bukaDisposisi(readForm(COLS.surat_agenda)),
+  'cetak-tanah':()=>bukaSketsaTanah(readForm(COLS.pertanahan)),
+  'cetak-bio':()=>bukaBiodataPenduduk(readForm(COLS.penduduk)),
+  'cetak-kwt':()=>bukaKuitansi(K.cur,readForm(COLS[K.cur])),
+  'row-surat':b=>{const row=K.db.surat_layanan?.[+b.dataset.idx];if(row)bukaDokumenSurat(row)},
+  'row-bio':b=>{const row=K.db.penduduk?.[+b.dataset.idx];if(row)bukaBiodataPenduduk(row)},
+  'row-kwt':b=>{const sh=b.dataset.sh||K.cur,row=K.db[sh]?.[+b.dataset.idx];if(row)bukaKuitansi(sh,row)},
+  'share-wa':()=>{
+    if(!K.waInfo)return;
+    const rawHp=String(K.waInfo.hp||'').replace(/\D/g,'');
+    const waHp=rawHp.startsWith('0')?'62'+rawHp.slice(1):rawHp;
+    const url=waHp?`https://wa.me/${waHp}?text=${encodeURIComponent(K.waInfo.teks)}`:`https://wa.me/?text=${encodeURIComponent(K.waInfo.teks)}`;
+    window.open(url,'_blank','noopener,noreferrer');
+  },
+  'open-map':()=>{const c=S(Q('[data-col="koordinat"]',D.fb)?.value);if(c)window.open(`https://www.google.com/maps?q=${encodeURIComponent(c)}`,'_blank','noopener,noreferrer')},
+  'kiosk-on':()=>{K.kiosk=1;persist();render()},
+  'kiosk-exit':()=>{K.kiosk=0;persist();go('dash',null,1)},
+  'kiosk-submit':()=>{
+    const d=Object.fromEntries(QA('[data-col]').map(i=>[i.dataset.col,S(i.value)]));
+    if(!d.nik_pemohon||!d.kode_jenis)return msg('NIK dan Kode Jenis Surat wajib diisi');
+    const tpl=(K.db.surat_template||[]).find(t=>S(cv(t,'surat_template','kode_jenis'),1)===S(d.kode_jenis,1));
+    const no=generateNomorSurat(d.kode_jenis);
+    const ds=desa();
+    const row=COLS.surat_layanan.map(c=>({idsurat:gid('SRT-'),no_surat:no,tanggal:today(),kode_jenis:d.kode_jenis.toUpperCase(),nama_jenis:tpl?cv(tpl,'surat_template','nama_jenis'):d.kode_jenis,nik_pemohon:d.nik_pemohon,nama_pemohon:d.nama_pemohon||'Warga',keperluan:d.keperluan||'Administrasi',data_tambahan:d.data_tambahan,isi_surat:tpl?cv(tpl,'surat_template','template_isi'):'',penandatangan:ds.kades,jabatan_ttd:'Kepala Desa',mode_ttd:'Goresan + QR',status:'proses',petugas:'APM-KIOSK'}[c]||''));
+    (K.db.surat_layanan=K.db.surat_layanan||[]).push(row);save(row,'surat_layanan',2);logAudit('KIOSK_SURAT','surat_layanan',row[0],`Pengajuan mandiri ${no}`);persist();
+    K.suratDoc=null;K.suratDocs=null;
+    K.raw=`${ds.nama}\nRESI ANJUNGAN PELAYANAN MANDIRI\n================================\nNo Surat : ${no}\nTanggal  : ${today()} ${nowTime()}\nPemohon  : ${d.nama_pemohon||'-'}\nNIK      : ${d.nik_pemohon}\nJenis    : ${tpl?cv(tpl,'surat_template','nama_jenis'):d.kode_jenis}\nStatus   : MENUNGGU APPROVAL TTD\n================================\nTunjukkan resi ini ke loket desa.`;
+    K.notaMode='resi';go('nota');
+  },
+  'backup-json':()=>dl(JSON.stringify({app:'SIDESA_ULTRA',exported_at:new Date().toISOString(),db:K.db},null,2),`backup_sidesa_${today()}.json`,'application/json'),
+  'restore-json':()=>D.fj.click(),
+  'v-pilkades':()=>{K.slice='';K.bilikIdx=null;go('pilkades')},
+  'v-bilik':()=>{const prev=snapNav();K.cur='penduduk';K.grid=0;K.slice='belum';K.page=1;K.pickBilik=1;pushNav(prev);go('list',null,1)},
+  'warga-bilik':()=>masukBilikPilkades(K.u),
+  'to-bilik':()=>{const r=K.db.penduduk[K.idx];if(S(cv(r,'penduduk','status_pilih'),1)==='sudah')return msg('Pemilih ini sudah menggunakan hak pilihnya.');K.bilikIdx=K.idx;go('bilik')},
+  'bukti-pilih':()=>showBuktiPilih(K.db.penduduk[K.idx]),
+  'cetak-ba':cetakBeritaAcaraPilkades,
+  cast:b=>{
+    const id=b.dataset.id;if(!askConf(`v-${id}`,'',1))return;
+    const ur=K.bilikIdx!==null?K.db.penduduk?.[K.bilikIdx]:null;if(!ur)return go('pilkades');
+    const tps=cv(ur,'penduduk','tps_pilkades')||uTps()||'TPS-01',dus=cv(ur,'penduduk','dusun'),bt=id==='BATAL';
+    const cl=!bt?(K.db.pilkades_calon||[]).find(c=>S(cv(c,'pilkades_calon','idcalon')||c[0],1)===S(id,1)):null;
+    const sr=[gid('SR-'),tps,dus,bt?'BATAL':(cv(cl,'pilkades_calon','idcalon')||id),bt?'0':cv(cl,'pilkades_calon','nourut'),bt?'GOLPUT / TIDAK SAH':cv(cl,'pilkades_calon','nama'),bt?'tidak_sah':'sah',nowTime(),K.u,Math.random().toString(36).slice(2,10).toUpperCase()];
+    (K.db.pilkades_suara=K.db.pilkades_suara||[]).push(sr);save(sr,'pilkades_suara',2);
+    const stI=ci('penduduk','status_pilih'),jmI=ci('penduduk','jam_hadir');
+    if(stI!==-1)ur[stI]='sudah';
+    if(jmI!==-1)ur[jmI]=nowTime();
+    save(ur,'penduduk',1);K.bilikIdx=null;
+    logAudit('COBLOS','pilkades_suara',sr[0],`Suara masuk di ${tps}`);
+    persist();showBuktiPilih(ur);
+  },
+  'v-verif':()=>{go('verif')},
+  'v-login':()=>{K.v='dash';regMode=0;go('dash',null,1)},
+  'cek-verif':()=>{K.verifInput=S(Q('[data-f="verif_code"]',D.fb)?.value);render()},
+  logout:()=>{stopScan();navStack.length=0;K.u=L.u='';K.v='dash';K.idx=null;K.slice='';K.bilikIdx=null;K.pickBilik=0;K.kiosk=0;K.suratDoc=null;K.suratDocs=null;regMode=0;clearAcCache();D.q.value='';clearViewNodes();persist();syncSpaUrl(1);render()},
+  file:b=>{b.dataset.cam?D.fc.setAttribute('capture','environment'):D.fc.removeAttribute('capture');D.fc.click()},
+  'v-dash':()=>{K.slice='';go('dash')},
+  'v-warga':()=>{K.slice='';go('warga_home')},
+  'nav-surat':()=>navTable('surat_layanan'),
+  'new-surat':()=>{K.cur='surat_layanan';go('form',-1)},
+  'my-surat':()=>navTable('surat_layanan'),
+  'new-adu':()=>{K.cur='pengaduan';go('form',-1)},
+  nav:b=>navTable(b.dataset.s,b.dataset.slice||''),
+  add:()=>{if(can('add',K.cur))go('form',-1)},
+  menu:()=>{go(K.v==='menu'?'dash':'menu')},
+  'use-thema':()=>{const r=K.db.thema?.[K.idx];if(!r)return;activateThemaRow(r);persist();msg(`Tema "${cv(r,'thema','nama')||r[0]}" aktif`);go('list')},
+  demo:async()=>{await seed();go('dash')},
+  't-reg':()=>{regMode=regMode?0:1;msg();syncSpaUrl();render()},
+  tpw:b=>{const i=b.previousElementSibling;if(i){const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁'}},
+  login:()=>{
+    const u=S(Q('[data-f="user"]',D.fb)?.value,1),p=S(Q('[data-f="password"]',D.fb)?.value);
+    if(!u)return msg('Username / NIK wajib diisi');
+    const f=K.db.users?.find(r=>S(r[0],1)===u||S(cv(r,'users','nik'),1)===u);
+    if(f){
+      if(S(cv(f,'users','aktif'),1)==='tidak')return msg('Akun dinonaktifkan');
+      const pw=cv(f,'users','password');if(pw&&pw!==p)return msg('Kata sandi salah');
+      K.u=L.u=f[0];
+    }else if(!K.db.users?.length&&u==='admin'){
+      const a=new Array(COLS.users.length).fill('');a[0]='admin';a[1]='admin';a[2]='admin';a[9]='ya';
+      K.db.users=[a];save(a,'users',2);K.u=L.u='admin';
+    }else return msg('Akun tidak ditemukan');
+    navStack.length=0;persist();syncPrinterRows();syn(0);msg();
+    const rl=role();
+    rl==='warga'?go('warga_home',null,1):rl==='kpps'?go('pilkades',null,1):go('dash',null,1);
+  },
+  reg:()=>{
+    const d=Object.fromEntries(QA('[data-col]').map(i=>[i.dataset.col,S(i.value)]));
+    if(!d.user||!d.nama)return msg('Username & Nama Lengkap wajib diisi');
+    if(d.nik.replace(/\D/g,'').length!==16)return msg('NIK wajib 16 digit');
+    if(d.no_kk&&d.no_kk.replace(/\D/g,'').length!==16)return msg('Nomor KK harus 16 digit jika diisi');
+    if((K.db.users||[]).some(r=>S(r[0],1)===S(d.user,1)||S(cv(r,'users','nik'),1)===S(d.nik,1)))return msg('Username / NIK sudah terdaftar');
+    d.role='warga';d.jabatan='Warga Desa';d.aktif='ya';d.status_penduduk='Tetap';d.status_pilih='belum';
+    if(!d.jk)d.jk='L';if(!d.agama)d.agama='Islam';if(!d.status_kawin)d.status_kawin='Belum Kawin';if(!d.shdk)d.shdk='Anak';if(!d.disabilitas)d.disabilitas='Tidak';
+    const row=COLS.users.map(c=>d[c]||'');
+    (K.db.users=K.db.users||[]).push(row);save(row,'users',2);
+    const pdkList=(K.db.penduduk=K.db.penduduk||[]);
+    const pIdx=pdkList.findIndex(r=>S(cv(r,'penduduk','nik'),1)===S(d.nik,1));
+    const pRow=COLS.penduduk.map((c,i)=>d[c]||(pIdx>=0?pdkList[pIdx][i]:''));
+    pIdx>=0?(pdkList[pIdx]=pRow,save(pRow,'penduduk',1)):(pdkList.push(pRow),save(pRow,'penduduk',2));
+    if(d.no_kk){
+      const kkList=(K.db.keluarga=K.db.keluarga||[]);
+      if(!kkList.some(r=>S(cv(r,'keluarga','no_kk'),1)===S(d.no_kk,1))){
+        const kkRow=COLS.keluarga.map(c=>({no_kk:d.no_kk,kepala_keluarga:d.nama,nik_kk:d.nik,dusun:d.dusun,rt_rw:d.rt_rw,alamat:`${d.dusun||''} RT/RW ${d.rt_rw||'-'}`.trim(),jml_anggota:'1',kategori_sejahtera:'Sejahtera Mandiri',status_kk:'Aktif'}[c]||''));
+        kkList.push(kkRow);save(kkRow,'keluarga',2);
+      }
+      recalcAnggotaKK(d.no_kk);
+    }
+    K.u=L.u=row[0];regMode=0;navStack.length=0;persist();syncPrinterRows();syn(0);msg();go('warga_home',null,1);
+  },
+  bypass:async()=>{if(!K.db.users?.length&&!K.db.penduduk?.length)await seed();K.u=L.u='admin';regMode=0;navStack.length=0;persist();syncPrinterRows();syn(0);go('dash',null,1)},
+  back:()=>{
+    stopScan();K.conf=null;
+    while(navStack.length){
+      const t=navStack.pop();
+      if(t.v==='bilik'&&(t.bilikIdx===null||!K.db.penduduk?.[t.bilikIdx]))continue;
+      if(t.v==='nota'&&!K.raw)continue;
+      if((t.v==='list'||t.v==='edit'||t.v==='form')&&!SHS.includes(t.cur))continue;
+      if(t.v==='form'&&t.idx!==null&&t.idx>=0&&!K.db[t.cur]?.[t.idx])continue;
+      Object.assign(K,{v:t.v,cur:t.cur,idx:t.idx,slice:t.slice,grid:t.grid,pickBilik:t.pickBilik,bilikIdx:t.bilikIdx});
+      regMode=t.regMode?1:0;
+      if(D.q.value.trim()){D.q.value='';K.page=1}
+      syncSpaUrl(1);return render();
+    }
+    K.bilikIdx=null;K.slice='';go(role()==='warga'?'warga_home':role()==='kpps'?'pilkades':'dash',null,1);
+  },
+  dup:()=>{
+    if(!(K.idx>=0)||!can('add',K.cur))return;
+    const row=readForm(COLS[K.cur]);row[0]=gid();
+    if(K.cur==='surat_layanan'){row[ci('surat_layanan','no_surat')]=generateNomorSurat(cv(row,'surat_layanan','kode_jenis'));row[ci('surat_layanan','tte_hash')]='';row[ci('surat_layanan','status')]='proses'}
+    if(K.cur==='thema'){const ia=ci('thema','aktif');if(ia!==-1)row[ia]='tidak'}
+    (K.db[K.cur]=K.db[K.cur]||[]).push(row);save(row,K.cur,2);persist();go('form',K.db[K.cur].length-1);
+  },
+  save:async()=>{
+    const cs=COLS[K.cur],base=(K.idx>=0&&K.db[K.cur][K.idx])?K.db[K.cur][K.idx].slice():new Array(cs.length).fill('');
+    const row=readForm(cs).map((v,i)=>v||base[i]||'');
+    const noAutoId=['skema','penduduk','keluarga','surat_template'].includes(K.cur);
+    if(!row[0]&&!noAutoId)row[0]=gid();
+    if(K.cur==='skema'){
+      row[0]=S(row[0],1);
+      if(!/^[a-z0-9_]+$/.test(row[0]))return msg('Nama sheet wajib huruf/angka/_');
+      if(!S(row[1]))return msg('Kolom wajib diisi');
+      if(!S(row[2]))row[2]=row[1].split(',').slice(0,4).join(',');
+    }
+    if((K.cur==='penduduk'||K.cur==='keluarga')&&row[0].replace(/\D/g,'').length!==16)return msg('NIK / Nomor KK wajib 16 digit');
+    const err=validRow(row,K.cur);if(err)return msg(err);
+    if((K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID / Kode sudah terdaftar');
+    if(K.cur==='surat_layanan'){
+      const stIdx=ci('surat_layanan','status'),hIdx=ci('surat_layanan','tte_hash'),jab=cv(row,'surat_layanan','jabatan_ttd');
+      if(S(row[stIdx],1)==='selesai'&&!canApproveTtd(jab)){row[stIdx]='proses';msg(`Status disimpan sebagai PROSES (butuh approval TTD ${jab}).`)}
+      if(hIdx!==-1)row[hIdx]=S(row[stIdx],1)==='selesai'?await signSuratRow(row):'';
+    }
+    const isNew=K.idx===-1;
+    isNew?(K.db[K.cur].push(row),save(row,K.cur,2)):(K.db[K.cur][K.idx]=row,save(row,K.cur,1));
+    logAudit(isNew?'TAMBAH':'UBAH',K.cur,row[0],`${isNew?'Tambah':'Ubah'} data pada ${K.cur}`);
+    if(K.cur==='penduduk')recalcAnggotaKK(cv(row,'penduduk','no_kk'));
+    if(K.cur==='mutasi_penduduk'){
+      const mNik=S(cv(row,'mutasi_penduduk','nik'),1),mJns=S(cv(row,'mutasi_penduduk','jenis_mutasi'),1),pRow=(K.db.penduduk||[]).find(r=>S(cv(r,'penduduk','nik'),1)===mNik);
+      if(pRow){const stI=ci('penduduk','status_penduduk');if(stI!==-1){pRow[stI]=mJns.includes('mati')?'Meninggal':mJns.includes('keluar')?'Pindah':'Tetap';save(pRow,'penduduk',1);recalcAnggotaKK(cv(pRow,'penduduk','no_kk'))}}
+    }
+    if(K.cur==='thema'&&S(cv(row,'thema','aktif'),1)==='ya')activateThemaRow(row);
+    persist();
+    if(K.cur==='printer'){
+      const did=cv(row,'printer','idprinter')||row[0],isAct=S(cv(row,'printer','aktif'),1)==='ya';
+      if(isAct&&did)savePrinterRow(did,cv(row,'printer','nama')||did,true);
+      syncPrinterRows();
+      if(isAct&&did)PrinterBLE.pilih(did).catch(()=>{});
+    }
+    if(K.cur==='surat_layanan')return bukaDokumenSurat(row);
+    act.back();
+  },
+  del:()=>{if(!askConf('del','Konfirmasi hapus data ini?'))return;const r=K.db[K.cur][K.idx];logAudit('HAPUS',K.cur,r?.[0],`Hapus data pada ${K.cur}`);delRow(K.cur,r);persist();act.back()},
+  reset:()=>{if(!askConf('reset','Konfirmasi atur ulang seluruh database lokal?'))return;stopScan();navStack.length=0;idb('kv','readwrite',s=>s.clear());idb('mut','readwrite',s=>s.clear());SHS.forEach(s=>K.db[s]=[]);L.vs='[]';persist();syncPrinterRows();render()},
+  's-bulk':()=>{const n=COLS[K.cur].length;QA('[data-idx]',D.ls).forEach(d=>{const i=+d.dataset.idx;if(K.db[K.cur][i]){const p=d.textContent.split('|').map(x=>S(x));while(p.length<n)p.push('');K.db[K.cur][i]=p.slice(0,n);save(K.db[K.cur][i],K.cur,1)}});persist();if(K.cur==='printer')syncPrinterRows();act.back()},
+  'ble-add':async()=>{
+    try{
+      const targetId=K.v==='form'&&K.cur==='printer'?S(Q('[data-col="idprinter"]',D.fb)?.value):'';
+      const e=await PrinterBLE.tambah(targetId);
+      if(K.v==='form'&&K.cur==='printer'){
+        const idi=Q('[data-col="idprinter"]',D.fb),ni=Q('[data-col="nama"]',D.fb),ri=Q('[data-col="role"]',D.fb),ai=Q('[data-col="aktif"]',D.fb);
+        if(idi&&!idi.value)idi.value=e.id;if(ni&&!ni.value)ni.value=e.name;if(ri&&!ri.value)ri.value=role()||'admin';if(ai)ai.value='ya';
+      }else{savePrinterRow(e.id,e.name,true);render()}
+    }catch(err){if(err?.name!=='NotFoundError')msg(err?.message||'Gagal hubungkan printer')}
+  },
+  'ble-use':async()=>{const r=K.db.printer?.[K.idx];if(!r)return;const did=cv(r,'printer','idprinter')||r[0];try{savePrinterRow(did,cv(r,'printer','nama')||did,true);await PrinterBLE.pilih(did);act.back()}catch(err){msg(err?.message||'Gagal pilih printer')}},
+  'ble-print':async()=>{
+    if(!K.raw)return;
+    try{
+      const prevId=PrinterBLE.getState().aktifId;
+      await PrinterBLE.cetakTeksOtomatis(K.raw);
+      const st=PrinterBLE.getState(),ak=st.printers.find(p=>p.id===st.aktifId);
+      if(ak&&st.aktifId!==prevId)savePrinterRow(ak.id,ak.name,true);
+    }catch(err){if(err?.name!=='NotFoundError')msg(err?.message||'Gagal cetak')}
+  },
+  jpg:()=>{if(!K.raw)return;const ls=K.raw.split('\n'),c=document.createElement('canvas'),x=c.getContext('2d');x.font='13px monospace';c.width=Math.ceil(Math.max(280,...ls.map(l=>x.measureText(l).width)))+16;c.height=ls.length*18+16;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='13px monospace';x.textBaseline='top';ls.forEach((l,i)=>x.fillText(l,8,i*18+8));c.toBlob(b=>b&&dl(b,`sidesa_resi_${Date.now()}.png`,'image/png'))},
+  gps:()=>{const t=Q('[data-col="koordinat"]',D.fb);navigator.geolocation?.getCurrentPosition(p=>{if(t)t.value=`${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`},()=>msg('Gagal mengambil koordinat GPS'),{enableHighAccuracy:1,timeout:5e3})},
+  sh:e=>navTable(e.value),
+  st:e=>{K.sort=+e.value||0;K.page=1;render()},
+  enum:e=>{const o=e.selectedOptions[0],a=e.value;e.value='';if(a)act[a]?.(o)},
+  act:e=>{
+    const a=e.value;e.value='';
+    if(['edit','imp','clear'].includes(a)&&!can(a,K.cur))return msg('Akses ditolak');
+    if(a==='edit')go(K.v==='edit'?'list':'edit');
+    else if(a==='tsv')dl([COLS[K.cur].join('\t'),...(K.db[K.cur]||[]).map(r=>r.join('\t'))].join('\n'),`${K.cur}_${today()}.tsv`,'text/tab-separated-values');
+    else if(a==='imp')D.fi.click();
+    else if(a==='rekap')bukaLaporanTabel();
+    else if(a==='monografi')bukaMonografiDesa();
+    else if(a==='audit'){
+      const pds=K.db.penduduk||[],seen=new Set(),dup=[];
+      pds.forEach(r=>{const nk=cv(r,'penduduk','nik');if(seen.has(nk))dup.push(nk);else seen.add(nk)});
+      const noKk=pds.filter(r=>!S(cv(r,'penduduk','no_kk'))).length;
+      const kkTanpaKpl=(K.db.keluarga||[]).filter(k=>!pds.some(p=>cv(p,'penduduk','no_kk')===cv(k,'keluarga','no_kk')&&/kepala/i.test(cv(p,'penduduk','shdk')))).length;
+      msg(`Audit Integritas: ${dup.length} NIK ganda, ${noKk} penduduk tanpa No. KK, ${kkTanpaKpl} KK tanpa Kepala Keluarga.`);
+    }else if(a==='mailmerge'){
+      const idxs=matched().slice(0,25);if(!idxs.length)return msg('Data kosong untuk undangan massal');
+      const ds=desa(),tpl=(K.db.surat_template||[]).find(t=>S(cv(t,'surat_template','kode_jenis'),1)==='UNDANGAN');
+      const noUnd=generateNomorSurat('UNDANGAN'),tgl=today();
+      K.suratDoc=null;K.waInfo=null;
+      K.suratDocs=idxs.map(ri=>{
+        const r=K.db[K.cur][ri]||[];
+        const nama=cv(r,K.cur,'nama')||cv(r,K.cur,'ketua')||r[1]||r[0];
+        const isi=repTpl(tpl?cv(tpl,'surat_template','template_isi'):'Kepada Yth. {{DATA_TAMBAHAN}}\n\nMohon kehadiran pada: {{KEPERLUAN}}',{
+          DATA_TAMBAHAN:nama,KEPERLUAN:S(D.q.value)||`Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) pada ${tglIndo(tgl)} pukul 09.00 WIB di Aula Kantor ${ds.nama}`,JABATAN_TTD:'Kepala Desa',NAMA_DESA:ds.nama.replace(/^PEMERINTAH\s+/i,''),KECAMATAN:ds.kec,KABUPATEN:ds.kab
+        });
+        return{isLaporan:1,ds,noSurat:noUnd,namaJenis:tpl?cv(tpl,'surat_template','nama_jenis'):'UNDANGAN MUSYAWARAH DESA',tgl,nik:'',isi,penandatangan:ds.kades,jabatanTtd:'Kepala Desa',isAnKades:false,nipStr:ds.nip_kades?`NIP. ${ds.nip_kades}`:'',verifyCode:`UND-${ri+1}`,ttdImg:ds.ttd_kades_foto};
+      });
+      K.raw=`${ds.nama}\nUNDANGAN MASSAL (${K.suratDocs.length} penerima)\nNo: ${noUnd}`;
+      K.notaMode='surat';go('nota');
+    }else if(a==='demo')act.demo();
+    else if(a==='clear'){
+      const idxs=matched();if(!idxs.length)return msg('Data kosong');
+      if(!askConf('clear',`Hapus ${idxs.length} baris terfilter?`))return;
+      idxs.map(i=>K.db[K.cur]?.[i]).filter(Boolean).forEach(r=>delRow(K.cur,r));
+      K.conf=null;persist();render();
+    }
+  }
+};
+
+const AC_PRESETS={
+  jk:['L','P'],
+  agama:['Islam','Kristen','Katolik','Hindu','Buddha','Khonghucu','Kepercayaan Terhadap Tuhan YME'],
+  pendidikan:['Tidak/Belum Sekolah','Belum Tamat SD/Sederajat','Tamat SD/Sederajat','SLTP/Sederajat','SLTA/Sederajat','Diploma I/II','Akademi/Diploma III/Sarjana Muda','Diploma IV/Strata I','Strata II','Strata III'],
+  pekerjaan:['Belum/Tidak Bekerja','Mengurus Rumah Tangga','Pelajar/Mahasiswa','Pensiunan','Pegawai Negeri Sipil (PNS)','TNI / POLRI','Petani/Pekebun','Peternak','Nelayan/Perikanan','Wiraswasta','Pedagang','Karyawan Swasta','Karyawan BUMN/BUMD','Buruh Harian Lepas','Buruh Tani/Perkebunan','Perangkat Desa','Guru / Dosen','Tenaga Kesehatan / Bidan / Perawat','Sopir / Transportasi','Tukang Bangunan / Kayu'],
+  status_kawin:['Belum Kawin','Kawin','Kawin Tercatat','Kawin Belum Tercatat','Cerai Hidup','Cerai Mati'],
+  shdk:['Kepala Keluarga','Suami','Istri','Anak','Menantu','Cucu','Orang Tua','Mertua','Famili Lain','Pembantu','Lainnya'],
+  gol_darah:['A','B','AB','O','A+','A-','B+','B-','AB+','AB-','O+','O-','-'],
+  disabilitas:['Tidak','Fisik','Netra','Rungu','Wicara','Mental','Intelektual','Ganda','Lansia'],
+  status_penduduk:['Tetap','Pendatang','Pindah','Meninggal','Hilang'],
+  status_pilih:['belum','sudah'],
+  jenis:['sah','tidak_sah'],
+  hadir:['hadir','tidak_hadir','izin'],
+  jenis_mutasi:['Kelahiran','Kematian','Pindah Datang','Pindah Keluar','Perubahan Data KK'],
+  kategori_sejahtera:['Sejahtera Mandiri','Pra-Sejahtera (DTKS)','Sangat Miskin (Desil 1)','Rentan Miskin (Desil 2-3)'],
+  jenis_agenda:['Surat Masuk','Surat Keluar'],
+  jenis_produk:['Peraturan Desa (Perdes)','Peraturan Kepala Desa (Perkades)','Keputusan Kepala Desa (SK Kades)','Peraturan Bersama Kepala Desa','Surat Edaran Kepala Desa'],
+  jabatan:['Kepala Desa','Sekretaris Desa','Kaur Tata Usaha & Umum','Kaur Keuangan','Kaur Perencanaan','Kasi Pemerintahan','Kasi Kesejahteraan','Kasi Pelayanan','Kepala Dusun','Staf Operator Desa'],
+  jabatan_ttd:['Kepala Desa','Sekretaris Desa','Kasi Pemerintahan','Kasi Kesejahteraan','Kasi Pelayanan','Kaur Tata Usaha & Umum'],
+  keperluan:['Pengajuan Kredit Usaha Rakyat (KUR) Perbankan','Persyaratan Melamar Pekerjaan / CPNS / PPPK','Pengurusan Administrasi Kependudukan di Disdukcapil','Persyaratan Beasiswa Pendidikan / KIP Kuliah','Pengajuan Bantuan Sosial / Keringanan Biaya RS','Persyaratan Pendaftaran Nikah di KUA','Pengurusan Sertifikat / Balik Nama Tanah','Persyaratan Pembuatan SKCK di Kepolisian','Pencairan Dana Bank / Asuransi / BPJS','Administrasi Umum Lainnya'],
+  kategori:['Infrastruktur & PJU','Administrasi & Pelayanan','Bantuan Sosial & DTKS','Keamanan & Ketertiban','Kebersihan & Lingkungan','Air Bersih & Irigasi','Kesehatan & Posyandu'],
+  singkatan:['BPD','LPM','PKK','Karang Taruna','Posyandu','Linmas','KPMD','Gapoktan','Pokdarwis','BUMDes'],
+  jenis_transaksi:['Penerimaan','Belanja','Pembiayaan'],
+  bidang:['Penyelenggaraan Pemerintahan','Pelaksanaan Pembangunan','Pembinaan Kemasyarakatan','Pemberdayaan Masyarakat','Penanggulangan Bencana, Keadaan Darurat & Mendesak'],
+  sumber_dana:['APBN (Dana Desa)','ADD (Alokasi Dana Desa)','PADes (Pendapatan Asli Desa)','Bantuan Keuangan Provinsi','Bantuan Keuangan Kabupaten','Bagi Hasil Pajak & Retribusi (BHPR)','Swadaya & Hibah Pihak Ketiga'],
+  program_bantuan:['BLT Dana Desa','PKH (Program Keluarga Harapan)','BPNT / Sembako','PIP Pendidikan','KIS / PBI JK','Bantuan Rutilahu / Bedah Rumah','Bantuan Stunting & Ibu Hamil'],
+  status_salur:['tersalurkan','belum_salur','ditunda','dialihkan'],
+  status_bayar:['lunas','belum_lunas','bebas_pajak','keberatan'],
+  jenis_tanah:['Tanah Darat / Pekarangan','Tanah Sawah Irigasi','Tanah Sawah Tadah Hujan','Tanah Kebun / Tegalan','Tanah Kas Desa / Bengkok','Tanah Wakaf / Fasilitas Umum'],
+  status_hak:['Sertifikat Hak Milik (SHM)','Letter C / Girik / Petok D','Akta Jual Beli (AJB)','Hibah / Waris','Hak Pakai / Tanah Negara'],
+  sasaran:['Balita (0-59 Bulan)','Ibu Hamil','Ibu Menyusui','Lansia (60+ Tahun)','Remaja Putri'],
+  status_gizi:['Gizi Baik (Normal)','Gizi Kurang','Risiko Stunting','Stunting','Gizi Lebih / Obesitas'],
+  kondisi:['Baik','Rusak Ringan','Rusak Berat','Hilang / Dihapuskan'],
+  asal_usul:['APBDes / Dana Desa','Hibah Pemerintah','Swadaya Masyarakat','Inventaris Lama / Kekayaan Asli Desa'],
+  status_aman:['aman','waspada','gangguan'],
+  jenis_dana:['Zakat Fitrah','Zakat Mal','Infaq / Shadaqah','Dana Sosial Desa'],
+  mode_ttd:['Goresan + QR','Goresan TTD','QR TTD'],
+  aktif:['ya','tidak'],
+  mode:['light','dark']
+};
+
+const _dbSig=d=>{if(!d)return'';let s='';for(const k in d){const r=d[k];let h=r?.length||0;if(r)for(let i=0;i<r.length;i++){const row=r[i];if(!row||typeof row!=='object'){h=(h*31+String(row).length)|0;continue}let v='';for(let j=0;j<row.length;j++)v+=String(row[j]??'')+'\x1f';h=(h*31+v.length+(v.charCodeAt(0)||0)+(v.charCodeAt(v.length>>1)||0)+(v.charCodeAt(v.length-1)||0))|0}s+=`${k}:${h}|`}return s};
+const _appendOpts=(el,vals)=>{const fg=document.createDocumentFragment();for(const v of vals)fg.appendChild(mkEl('option',{value:v}));el.appendChild(fg)};
+const _syncAc=inp=>{const dl=$('_ac');if(!dl)return;const pair=_ac.get(_k),len=inp.value.trim().length,mode=len===0?1:len>=2?2:0;if(!pair||_full===mode)return;if(mode===0)(dl.textContent='',_full=0);else if(mode===1)(dl.textContent='',_appendOpts(dl,pair[0]),_full=1);else if(_full===1&&pair[1].length)(_appendOpts(dl,pair[1]),_full=2);else(dl.textContent='',_appendOpts(dl,[...pair[0],...pair[1]]),_full=2)};
+
+if(!globalThis._acBound){
+  globalThis._acBound=1;
+  addEventListener('focusin',({target:inp})=>{
+    if(inp?.tagName!=='INPUT')return;
+    resetAcDom();
+    const col=inp.dataset.col||inp.name,src=inp.dataset.ac?.trim()||'',sh=regMode?'penduduk':(K?.cur||''),isNum=inp.type==='number';
+    if(!D.fb.contains(inp)||!K?.db||(!src&&(K?.idx===null||!K?.u))||inp.readOnly||inp.disabled||!/^(|text|search|tel|url|email|number)$/.test(inp.type)||(!col&&!src)||(!src&&(!sh||PIC_RE.test(col))))return;
+    const key=`${isNum?'n:':''}${src?`s:${src}`:`c:${sh}:${col}`}`;
+    const sig=_dbSig(K.db);if(_sig!==sig)(_sig=sig,clearAcCache());
+    const dl=document.body.appendChild(mkEl('datalist',{id:'_ac'}));
+    inp.setAttribute('list','_ac');
+    if(!_ac.has(key)){
+      const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);
+      const presetKey=p<0&&src?src:col;
+      if(AC_PRESETS[presetKey])for(const v of AC_PRESETS[presetKey])freq.set(v.toLowerCase(),[v,999]);
+      if(p>=0||!src){
+        for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){
+          const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;
+          if(rows?.length&&idx>=0)for(const row of rows){
+            const s=String(row?.[idx]??'').trim();
+            if(s&&(!isNum||Number.isFinite(+s))){const low=s.toLowerCase(),h=freq.get(low);h?h[1]++:freq.set(low,[s,1])}
+          }
+        }
+      }
+      const vals=[...freq.values()].sort((a,b)=>(b[1]-a[1])||(a[0]>b[0])||-1).map(([v])=>v);
+      _ac.set(key,[vals.slice(0,12),vals.slice(12)]);
+    }
+    _k=key;_full=-1;_syncAc(inp);
+  });
+  addEventListener('focusout',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac')resetAcDom()});
+  addEventListener('input',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac'&&D.fb.contains(inp)&&_k)_syncAc(inp)});
+}
+
+if(!globalThis._uiBound){
+  globalThis._uiBound=1;
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-a]');
+    if(b&&b.tagName!=='SELECT'){const a=b.dataset.a;if(!['del','act','reset'].includes(a)&&!a.startsWith('cast')&&K.conf){K.conf=null;msg()}return act[a]?.(b)}
+    const r=e.target.closest('#list>[data-idx]');
+    if(r&&K.v==='list'&&K.idx===null){
+      const idx=+r.dataset.idx;
+      if(K.pickBilik&&K.cur==='penduduk'){
+        const ur=K.db.penduduk?.[idx];
+        if(S(cv(ur,'penduduk','status_pilih'),1)==='sudah')return showBuktiPilih(ur);
+        K.bilikIdx=idx;return go('bilik');
+      }
+      go('form',idx);
+    }
+  });
+  document.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.id==='q'){K.page=1;return render()}
+    if(t.dataset.df){const k=t.dataset.df;K.df[k]=t.value;persist();render();const nx=Q(`[data-df="${k}"]`,D.db);if(nx)nx.focus();return}
+    const c=t.dataset.col;
+    if(['nik','nik_pemohon','nik_penerima','nik_pelapor','nik_wp','nik_pemilik'].includes(c)){if(t.value.replace(/\D/g,'').length===16)return autoFillPenduduk(t.value,c)}
+    if(c==='kode_jenis'&&K.cur==='surat_layanan'){const tpl=(K.db.surat_template||[]).find(r=>S(cv(r,'surat_template','kode_jenis'),1)===S(t.value,1));if(tpl)isiOtomatisSurat(t.value,true)}
+    if((c==='jabatan_ttd'||c==='penandatangan')&&K.cur==='surat_layanan')syncPejabatForm(c,t.value);
+    if(c)hint(t);
+  });
+  document.addEventListener('change',e=>{
+    const t=e.target;if(t.dataset.a)act[t.dataset.a]?.(t);
+    const f=t.files?.[0];if(!f)return;
+    const rd=new FileReader();
+    if(t===D.fc){rd.onload=ev=>{const im=new Image();im.onload=()=>{const s=im.width>480?480/im.width:1,c=document.createElement('canvas'),cx=c.getContext('2d');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0,c.width,c.height);const ti=QA('[data-col]').find(i=>PIC_RE.test(i.dataset.col));if(ti){ti.value=c.toDataURL('image/jpeg',.72);hint(ti)}};im.src=ev.target.result};rd.readAsDataURL(f)}
+    else if(t===D.fi){rd.onload=ev=>{const ls=ev.target.result.split(/\r?\n/).filter(Boolean);if(!ls.length)return;const sp=ls[0].includes('\t')?'\t':ls[0].includes(';')?';':',',cs=COLS[K.cur],st=ls[0].split(sp).map(x=>S(x,1)).every(h=>cs.includes(h))?1:0;for(let i=st;i<ls.length;i++){const p=ls[i].split(sp).map(x=>S(x)),r=new Array(cs.length).fill('');for(let j=0;j<Math.min(p.length,cs.length);j++)r[j]=p[j];if(!r[0])r[0]=gid();(K.db[K.cur]=K.db[K.cur]||[]).push(r);save(r,K.cur,2)}persist();if(K.cur==='printer')syncPrinterRows();render()};rd.readAsText(f)}
+    else if(t===D.fj){rd.onload=ev=>{try{const p=JSON.parse(ev.target.result),src=p?.db&&typeof p.db==='object'?p.db:p;if(!src||typeof src!=='object')throw 0;for(const[k,rows]of Object.entries(src))if(Array.isArray(rows)){K.db[k]=rows;rows.forEach(r=>Array.isArray(r)&&r[0]&&save(r,k,2))}persist();syncPrinterRows();msg('Database JSON berhasil dipulihkan.');go('dash')}catch{msg('Format file backup JSON tidak valid.')}};rd.readAsText(f)}
+    t.value='';
+  });
+  D.bn.addEventListener('close',()=>{if(!closingNota&&K.v==='nota')act.back()});
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&D.fb.contains(e.target)){e.preventDefault();(!K.u?(regMode?act.reg:K.v==='verif'?act['cek-verif']:act.login):K.v==='menu'?act['save-tok']:K.kiosk?act['kiosk-submit']:act.save)()}else if(e.key==='Escape')!D.sb.hidden?stopScan():act.back()});
+  addEventListener('popstate',e=>{stopScan();K.conf=null;_popNav=1;if(e.state&&typeof e.state==='object'){if(Array.isArray(e.state.stack)){navStack.length=0;navStack.push(...e.state.stack)}Object.assign(K,{v:e.state.v||K.v,cur:e.state.cur||K.cur,idx:e.state.idx??null,slice:e.state.slice||'',grid:e.state.grid?1:0,pickBilik:e.state.pickBilik?1:0,bilikIdx:e.state.bilikIdx??K.bilikIdx});regMode=e.state.regMode?1:0}else applySpaHash();render();_popNav=0});
+  addEventListener('hashchange',()=>{if(_popNav)return;stopScan();K.conf=null;_popNav=1;applySpaHash();render();_popNav=0});
+  addEventListener('online',()=>syn(1));
+  addEventListener('resize',()=>fitBtns());
+}
+
+(() => {
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./offline_service_worker.js?v=sidesa-v1').catch(()=>{});
+  paintThema(L.theme==='dark'?'dark':'light');
+  try{const d=JSON.parse(L.sp_st||'null');if(d){if(d.cur&&SHS.includes(d.cur))K.cur=d.cur;if(d.u)K.u=L.u=d.u;if(d.df)Object.assign(K.df,d.df);K.grid=d.grid?1:0;K.kiosk=d.kiosk?1:0}}catch{}
+  document.querySelectorAll('button').forEach(b=>_btnRo.observe(b));
+  _btnMo.observe(document.body,{childList:true,subtree:true});
+  initDB(()=>{if(K.u){const rl=role();if(rl==='warga'&&K.v==='dash')K.v='warga_home';else if(rl==='kpps'&&K.v==='dash')K.v='pilkades'}applySpaHash();syncSpaUrl(1);render()});
+})();
+  </script>
 </body>
 </html>
